@@ -8,13 +8,15 @@
 
 ## Xem trước
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Vấn đề được giải quyết
 
@@ -60,7 +62,7 @@ Hướng dẫn chứa các liên kết công khai gắn với phiên bản cụ 
 
 ## Phạm vi hiện tại (0.1.x)
 
-Bản phát hành này triển khai trung tâm cấu hình, xác minh/xem trước bootstrap máy chủ, thiết lập thủ công, quản lý ảnh cục bộ, xoá cấu hình, URL tài liệu công khai, mục ủng hộ và giao diện đa ngôn ngữ đầy đủ. **Chưa được triển khai**: đăng nhập OAuth và lưu trữ token, đồng bộ entitlements, định tuyến mô hình và mô hình mặc định, gắn MCP động, phân phối kỹ năng, hiển thị thương hiệu và áp dụng khả năng hiển thị tài khoản trên giao diện. Đừng coi những khả năng sắp tới này là đã có trong bản phát hành này.
+Bản phát hành này triển khai trung tâm cấu hình, xác minh/xem trước bootstrap máy chủ, thiết lập thủ công, quản lý ảnh cục bộ, xoá cấu hình, URL tài liệu công khai, mục ủng hộ và giao diện đa ngôn ngữ đầy đủ. **Chưa được triển khai**: đăng nhập OAuth và lưu trữ token, đồng bộ entitlements, định tuyến mô hình và mô hình mặc định, gắn MCP động, phân phối kỹ năng, áp dụng khả năng hiển thị tài khoản trên giao diện. Đừng coi những khả năng sắp tới này là đã có trong bản phát hành này. Thương hiệu giao diện chính của DSH đã được áp dụng: logo và tên ở thanh bên cùng biểu tượng màn hình phiên mới tuân theo cấu hình đang hoạt động; khi xóa cấu hình, thương hiệu chính thức của DSH sẽ được khôi phục.
 
 ## Phát triển
 

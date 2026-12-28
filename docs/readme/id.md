@@ -8,13 +8,15 @@
 
 ## Pratinjau
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Masalah yang diselesaikan
 
@@ -60,7 +62,7 @@ Panduan ini berisi tautan publik yang disematkan versinya ke kontrak lengkap dan
 
 ## Cakupan saat ini (0.1.x)
 
-Rilis ini mengimplementasikan pusat konfigurasi, validasi/pratinjau bootstrap server, pengaturan manual, gambar lokal terkelola, penghapusan konfigurasi, URL dokumen publik, entri dukungan, dan antarmuka multibahasa lengkap. **Belum diimplementasikan**: login OAuth dan penyimpanan token, sinkronisasi entitlements, perutean model dan model bawaan, pemasangan MCP dinamis, pengiriman skill, rendering merek, dan penerapan visibilitas UI akun. Jangan menganggap kemampuan yang direncanakan ini sudah tersedia dalam rilis ini.
+Rilis ini mengimplementasikan pusat konfigurasi, validasi/pratinjau bootstrap server, pengaturan manual, gambar lokal terkelola, penghapusan konfigurasi, URL dokumen publik, entri dukungan, dan antarmuka multibahasa lengkap. **Belum diimplementasikan**: login OAuth dan penyimpanan token, sinkronisasi entitlements, perutean model dan model bawaan, pemasangan MCP dinamis, pengiriman skill, dan penerapan visibilitas UI akun. Jangan menganggap kemampuan yang direncanakan ini sudah tersedia dalam rilis ini. Branding antarmuka utama DSH kini diterapkan: logo dan nama sidebar serta ikon layar sesi baru mengikuti konfigurasi aktif; menghapus konfigurasi memulihkan merek resmi DSH.
 
 ## Pengembangan
 

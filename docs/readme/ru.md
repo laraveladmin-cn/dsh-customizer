@@ -8,13 +8,15 @@
 
 ## Предпросмотр
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Какую задачу это решает
 
@@ -60,7 +62,7 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## Текущий охват (0.1.x)
 
-В этой версии реализованы центр настройки, проверка и предпросмотр bootstrap сервера, ручная настройка, управляемые локальные изображения, удаление конфигурации, публичный URL документации, запись поддержки проекта и полноценный многоязычный интерфейс. **Пока не реализовано**: вход OAuth и хранение токенов, синхронизация entitlements, маршрутизация моделей и модели по умолчанию, динамическое подключение MCP, доставка навыков, применение бренда и управление видимостью интерфейса аккаунта. Не считайте эти планируемые возможности уже доступными в текущей версии.
+В этой версии реализованы центр настройки, проверка и предпросмотр bootstrap сервера, ручная настройка, управляемые локальные изображения, удаление конфигурации, публичный URL документации, запись поддержки проекта и полноценный многоязычный интерфейс. **Пока не реализовано**: вход OAuth и хранение токенов, синхронизация entitlements, маршрутизация моделей и модели по умолчанию, динамическое подключение MCP, доставка навыков, управление видимостью интерфейса аккаунта. Не считайте эти планируемые возможности уже доступными в текущей версии. Брендинг основного интерфейса DSH теперь применяется: логотип и название на боковой панели и знак экрана новой сессии следуют активной конфигурации; после удаления конфигурации восстанавливается официальный бренд DSH.
 
 ## Разработка
 

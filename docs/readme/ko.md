@@ -8,13 +8,15 @@
 
 ## 미리보기
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## 해결하는 문제
 
@@ -60,7 +62,7 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 현재 범위(0.1.x)
 
-이 릴리스는 설정 센터, 서버 bootstrap 검증/미리 보기, 수동 설정, 관리되는 로컬 이미지, 설정 제거, 공개 문서 URL, 후원 진입점, 전체 다국어 UI를 구현합니다. **아직 구현되지 않음**: OAuth 로그인 및 토큰 저장, 권한 동기화, 모델 라우팅 및 기본 모델, MCP 동적 마운트, 스킬 전달, 브랜드 렌더링, 계정 UI 표시/숨김 적용. 이러한 예정된 기능을 이 릴리스에서 이미 제공되는 기능으로 간주하지 마세요.
+이 릴리스는 설정 센터, 서버 bootstrap 검증/미리 보기, 수동 설정, 관리되는 로컬 이미지, 설정 제거, 공개 문서 URL, 후원 진입점, 전체 다국어 UI를 구현합니다. **아직 구현되지 않음**: OAuth 로그인 및 토큰 저장, 권한 동기화, 모델 라우팅 및 기본 모델, MCP 동적 마운트, 스킬 전달, 계정 UI 표시/숨김 적용. 이러한 예정된 기능을 이 릴리스에서 이미 제공되는 기능으로 간주하지 마세요. DSH 기본 인터페이스 브랜딩이 적용됩니다: 사이드바 로고와 이름, 새 세션 첫 화면 표시가 활성 설정을 따르며, 설정을 제거하면 DSH 공식 브랜드로 복원됩니다.
 
 ## 개발
 

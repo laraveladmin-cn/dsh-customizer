@@ -8,13 +8,15 @@
 
 ## ตัวอย่าง
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## ช่วยแก้ปัญหาอะไร
 
@@ -60,7 +62,7 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## ขอบเขตปัจจุบัน (0.1.x)
 
-เวอร์ชันนี้ใช้งานศูนย์การตั้งค่า การตรวจสอบ/แสดงตัวอย่าง bootstrap จากเซิร์ฟเวอร์ การตั้งค่าด้วยตนเอง การจัดการรูปภาพในเครื่อง การลบการตั้งค่า URL เอกสารสาธารณะ รายการสนับสนุน และอินเทอร์เฟซแบบหลายภาษาที่สมบูรณ์ **ยังไม่ได้ใช้งาน**: การเข้าสู่ระบบ OAuth และการจัดเก็บโทเค็น การซิงค์ entitlements การกำหนดเส้นทางโมเดลและโมเดลเริ่มต้น การเมานต์ MCP แบบไดนามิก การส่งมอบทักษะ การเรนเดอร์แบรนด์ และการนำการแสดงผลบัญชีในอินเทอร์เฟซไปใช้ โปรดอย่าถือว่าความสามารถในอนาคตเหล่านี้มีอยู่แล้วในเวอร์ชันนี้
+เวอร์ชันนี้ใช้งานศูนย์การตั้งค่า การตรวจสอบ/แสดงตัวอย่าง bootstrap จากเซิร์ฟเวอร์ การตั้งค่าด้วยตนเอง การจัดการรูปภาพในเครื่อง การลบการตั้งค่า URL เอกสารสาธารณะ รายการสนับสนุน และอินเทอร์เฟซแบบหลายภาษาที่สมบูรณ์ **ยังไม่ได้ใช้งาน**: การเข้าสู่ระบบ OAuth และการจัดเก็บโทเค็น การซิงค์ entitlements การกำหนดเส้นทางโมเดลและโมเดลเริ่มต้น การเมานต์ MCP แบบไดนามิก การส่งมอบทักษะ การนำการแสดงผลบัญชีในอินเทอร์เฟซไปใช้ โปรดอย่าถือว่าความสามารถในอนาคตเหล่านี้มีอยู่แล้วในเวอร์ชันนี้ ตอนนี้แบรนด์ของอินเทอร์เฟซหลัก DSH ถูกนำไปใช้แล้ว: โลโก้และชื่อในแถบด้านข้างและสัญลักษณ์หน้าเซสชันใหม่จะเป็นไปตามการตั้งค่าที่ใช้งานอยู่ และเมื่อลบการตั้งค่าจะกลับไปใช้แบรนด์ทางการของ DSH
 
 ## การพัฒนา
 

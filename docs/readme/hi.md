@@ -8,13 +8,15 @@
 
 ## पूर्वावलोकन
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## यह किस समस्या का समाधान करता है
 
@@ -60,7 +62,7 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## वर्तमान दायरा (0.1.x)
 
-इस रिलीज़ में कॉन्फ़िगरेशन केंद्र, सर्वर bootstrap सत्यापन/पूर्वावलोकन, मैनुअल सेटअप, प्रबंधित स्थानीय छवियाँ, कॉन्फ़िगरेशन हटाना, सार्वजनिक दस्तावेज़ URL, प्रोजेक्ट समर्थन प्रविष्टि और पूरा बहुभाषी इंटरफ़ेस शामिल हैं। **अभी लागू नहीं**: OAuth लॉगिन और टोकन संग्रहण, entitlements सिंक, मॉडल राउटिंग और डिफ़ॉल्ट मॉडल, गतिशील MCP माउंटिंग, skill वितरण, ब्रांड रेंडरिंग और अकाउंट UI दृश्यता लागू करना। इन नियोजित क्षमताओं को इस रिलीज़ में पहले से उपलब्ध न मानें।
+इस रिलीज़ में कॉन्फ़िगरेशन केंद्र, सर्वर bootstrap सत्यापन/पूर्वावलोकन, मैनुअल सेटअप, प्रबंधित स्थानीय छवियाँ, कॉन्फ़िगरेशन हटाना, सार्वजनिक दस्तावेज़ URL, प्रोजेक्ट समर्थन प्रविष्टि और पूरा बहुभाषी इंटरफ़ेस शामिल हैं। **अभी लागू नहीं**: OAuth लॉगिन और टोकन संग्रहण, entitlements सिंक, मॉडल राउटिंग और डिफ़ॉल्ट मॉडल, गतिशील MCP माउंटिंग, skill वितरण, अकाउंट UI दृश्यता लागू करना। इन नियोजित क्षमताओं को इस रिलीज़ में पहले से उपलब्ध न मानें। DSH मुख्य इंटरफ़ेस ब्रांडिंग अब लागू होती है: साइडबार लोगो और नाम तथा नए सत्र की मुख्य स्क्रीन का चिह्न सक्रिय कॉन्फ़िगरेशन का अनुसरण करते हैं; कॉन्फ़िगरेशन हटाने पर DSH का आधिकारिक ब्रांड बहाल हो जाता है।
 
 ## विकास
 

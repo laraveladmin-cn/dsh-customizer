@@ -15,7 +15,8 @@ test('market screenshots are valid, lightweight raster images declared for the c
   assert.ok(Array.isArray(list))
   assert.ok(list.length >= 1 && list.length <= 8)
   assert.equal(new Set(list).size, list.length)
-  assert.equal(list[0], 'docs/images/market/config.en.webp')
+  assert.equal(list[0], 'docs/images/market/applied.zh.webp')
+  assert.ok(list.slice(0, 4).every((image) => image.includes('/applied.')), 'applied main-UI screenshots lead the catalog')
   let total = 0
   for (const relative of list) {
     assert.match(relative, RASTER)
@@ -33,9 +34,10 @@ test('market screenshots are valid, lightweight raster images declared for the c
 
 test('README and every localized detail doc embed existing effect previews', async () => {
   const zhReadme = await readFile(path.join(root, 'README.md'), 'utf8')
-  assert.ok(zhReadme.includes('docs/images/market/config.zh.webp'))
+  assert.ok(zhReadme.includes('docs/images/market/applied.zh.webp'))
+  assert.ok(zhReadme.indexOf('docs/images/market/applied.zh.webp') < zhReadme.indexOf('docs/images/market/config.zh.webp'))
   const enReadme = await readFile(path.join(root, 'docs/readme/en.md'), 'utf8')
-  assert.ok(enReadme.includes('../images/market/config.en.webp'))
+  assert.ok(enReadme.includes('../images/market/applied.en.webp'))
   for (const locale of SUPPORTED_LOCALES) {
     const file = locale === 'zh' ? 'README.md' : `docs/readme/${locale}.md`
     const full = path.join(root, file)
@@ -44,6 +46,7 @@ test('README and every localized detail doc embed existing effect previews', asy
       .map((match) => match[1])
       .filter((link) => link.endsWith('.webp'))
     assert.ok(images.length >= 1, `${locale} README preview image`)
+    assert.ok(images[0].endsWith(locale === 'zh' || locale === 'zh-Hant' ? '/applied.zh.webp' : '/applied.en.webp'), `${locale} README must lead with the applied main UI`)
     for (const image of images) {
       assert.match(image, /^\.\.?\/images\/market\/|^docs\/images\/market\//)
       await stat(path.resolve(path.dirname(full), image))
@@ -59,6 +62,7 @@ test('README and every localized detail doc embed existing effect previews', asy
       .map((match) => match[1])
       .filter((link) => /^images\/market\//.test(link))
     assert.ok(images.length >= 3, `${locale} detail previews`)
+    assert.ok(images[0].endsWith(locale === 'zh' || locale === 'zh-Hant' ? '/applied.zh.webp' : '/applied.en.webp'), `${locale} detail must lead with the applied main UI`)
     for (const image of images) {
       await stat(path.resolve(path.dirname(full), image))
     }

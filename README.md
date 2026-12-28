@@ -15,6 +15,7 @@
 
 - **服务端自动配置**：填写完整的 bootstrap URL，插件拉取并校验契约 1.x 响应，先展示预览，确认后才保存。失败时明确显示原因，不静默回退手动配置。
 - **手动设置**：设置品牌名称、页面标题、Logo/Favicon、左下角账号入口、官方账号设置开关、同步周期，以及可选的 OAuth/能力同步端点。登录与同步端点不完整时仍可保存品牌与界面配置。
+- **DSH 主界面品牌位**：保存有效配置后，通过 DSH 公开 slot 替换 `sidebar.brand.mark`、`sidebar.brand.name` 与 `conversation.hero.brand.mark`，显示已配置的 Logo（或品牌首字母）和本地化品牌名称。Logo 按明暗主题选择对应变体；界面语言切换时重新解析品牌名；移除配置或卸载插件后恢复 DSH 官方品牌。
 - **受管本机图片**：支持 PNG/JPEG/WebP Logo 与 PNG/ICO/静态 SVG Favicon；Host 校验格式、尺寸与大小，通过内容寻址存入插件数据目录，配置只保存 `asset:<id>` 引用，不记录原始本机路径。
 - **公开接入文档 URL**：配置页的“服务端接入文档”只展示一个公开发布文档地址，提供“复制文档地址”和“打开文档”。服务端智能体直接读取该 URL，即可找到接入说明、完整契约与 OpenAPI；不再复制提示词全文或插件目录里的相对路径。
 - **主题与动效**：配置页使用 DSH 的 `--dsw-alias-*` 主题 token，跟随 DSH 明暗主题；两个配置来源以带简短说明的选项卡卡片呈现，选中态清晰并有内容淡入动效，尊重系统“减少动态效果”。
@@ -24,15 +25,17 @@
 
 ## 效果预览
 
-以下截图来自真实 DSH 插件设置页（演示配置；界面文案和配色会跟随 DSH 语言与主题变化）：
+以下截图来自真实 DSH（演示品牌“星桥 CRM”与本机上传 Logo）。首图是配置生效后的 DSH 主界面：侧边栏品牌图形、品牌名称和新会话首屏品牌图形均已替换；其余图片展示英文/暗色界面、插件设置页与支持项目弹窗。
 
-![服务端自动配置与当前生效摘要](docs/images/market/config.zh.webp)
+![应用品牌后的 DSH 主界面：侧边栏品牌图形、品牌名称与新会话首屏品牌图形](docs/images/market/applied.zh.webp)
 
-| 手动设置与本机 Logo | 支持项目弹窗 |
+| 英文界面（亮色） | 暗色主题（中文） |
 | --- | --- |
-| ![手动设置](docs/images/market/manual.zh.webp) | ![支持项目弹窗](docs/images/market/support.zh.webp) |
+| ![英文应用界面](docs/images/market/applied.en.webp) | ![暗色应用界面](docs/images/market/applied.dark.zh.webp) |
 
-![暗色主题](docs/images/market/dark.en.webp)
+| 插件设置页（手动配置） | 支持项目弹窗 |
+| --- | --- |
+| ![插件设置页](docs/images/market/config.zh.webp) | ![支持项目弹窗](docs/images/market/support.zh.webp) |
 
 ## 安装
 
@@ -63,7 +66,7 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 当前范围（0.1.x）
 
-本版本实现配置中心、服务端 bootstrap 校验/预览、手动配置、本机图片管理、配置移除、公开接入文档地址、支持项目入口和完整多语言界面。**尚未实现**：OAuth 登录与令牌存储、entitlements 同步、模型路由与默认模型、MCP 动态挂载、技能下发、品牌应用与账号界面隐藏逻辑。请不要把这些后续能力当作本版本已有功能。
+本版本实现配置中心、服务端 bootstrap 校验/预览、手动配置、本机图片管理、配置移除、公开接入文档地址、支持项目入口和完整多语言界面。DSH 主界面品牌位已经应用：侧边栏品牌图形与名称、新会话首屏品牌图形会跟随当前配置；移除配置后恢复 DSH 官方品牌。**尚未实现**：OAuth 登录与令牌存储、entitlements 同步、模型路由与默认模型、MCP 动态挂载、技能下发、页面标题与 favicon 应用、左下角自定义账号入口，以及官方账号设置显隐。请不要把这些后续能力当作本版本已有功能。
 
 ## 开发
 

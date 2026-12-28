@@ -4,13 +4,15 @@ CRM のブランディングとデプロイ設定で DeepSeek Harness をカス�
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · **日本語** · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 ## 機能
 
@@ -38,7 +40,7 @@ CRM のブランディングとデプロイ設定で DeepSeek Harness をカス�
 
 ## 現在の範囲（0.1.x）
 
-このリリースでは、設定センター、サーバー bootstrap の検証/プレビュー、手動設定、ローカル画像、公開ドキュメント URL、プロジェクト支援の入口、19 言語の UI を実装しています。**未実装**：OAuth + PKCE ログインと認証情報、権限同期、モデルルーティング、MCP のマウント、スキル配信、ブランドの描画、アカウント UI の表示/非表示の適用。今後のリリースは、これらの機能に同じ設定を利用します。
+このリリースでは、設定センター、サーバー bootstrap の検証/プレビュー、手動設定、ローカル画像、公開ドキュメント URL、プロジェクト支援の入口、19 言語の UI を実装しています。**未実装**：OAuth + PKCE ログインと認証情報、権限同期、モデルルーティング、MCP のマウント、スキル配信、アカウント UI の表示/非表示の適用。今後のリリースは、これらの機能に同じ設定を利用します。 DSH メイン画面のブランド表示を適用します：サイドバーのロゴと名前、新規セッションのヒーローマークは現在の設定に従い、設定を削除すると DSH 公式ブランドに戻ります。
 
 ## データと権限
 

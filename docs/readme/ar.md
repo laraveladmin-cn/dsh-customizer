@@ -8,13 +8,15 @@
 
 ## معاينة
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## ما الذي يحله
 
@@ -60,7 +62,7 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## النطاق الحالي (0.1.x)
 
-يقدّم هذا الإصدار مركز الإعدادات، والتحقق من تمهيد الخادم ومعاينته، والإعداد اليدوي، والصور المحلية المُدارة، وإزالة الإعدادات، وعنوان URL العام للوثائق، ومدخل الدعم، والواجهة الكاملة متعددة اللغات. **لم يُنفَّذ بعد**: تسجيل الدخول عبر OAuth وتخزين الرموز، ومزامنة الاستحقاقات (entitlements)، وتوجيه النماذج والنماذج الافتراضية، والتركيب الديناميكي لـ MCP، وتسليم المهارات (skills)، وعرض الهوية البصرية، وتطبيق ظهور واجهة الحساب. لا تعتبر هذه القدرات المخطط لها متاحة بالفعل في هذا الإصدار.
+يقدّم هذا الإصدار مركز الإعدادات، والتحقق من تمهيد الخادم ومعاينته، والإعداد اليدوي، والصور المحلية المُدارة، وإزالة الإعدادات، وعنوان URL العام للوثائق، ومدخل الدعم، والواجهة الكاملة متعددة اللغات. **لم يُنفَّذ بعد**: تسجيل الدخول عبر OAuth وتخزين الرموز، ومزامنة الاستحقاقات (entitlements)، وتوجيه النماذج والنماذج الافتراضية، والتركيب الديناميكي لـ MCP، وتسليم المهارات (skills)، وتطبيق ظهور واجهة الحساب. لا تعتبر هذه القدرات المخطط لها متاحة بالفعل في هذا الإصدار. تم تطبيق هوية واجهة DSH الرئيسية: تتبع علامة الشريط الجانبي واسمه وعلامة الشاشة الرئيسية للجلسة الجديدة الإعداد النشط، ويؤدي إزالة الإعداد إلى استعادة هوية DSH الرسمية.
 
 ## التطوير
 

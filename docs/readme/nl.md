@@ -8,13 +8,15 @@
 
 ## Voorbeeld
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Wat het oplost
 
@@ -60,7 +62,7 @@ De gids bevat openbare links met vastgezette versie naar het volledige contract 
 
 ## Huidige omvang (0.1.x)
 
-Deze release implementeert het configuratiecentrum, validatie/voorbeeld van server-bootstrap, handmatige instellingen, beheerde lokale afbeeldingen, verwijderen van configuratie, openbare documentatie-URL, ondersteuningsitem en de volledig meertalige interface. **Nog niet geïmplementeerd**: OAuth-login en tokenopslag, entitlements-synchronisatie, modelroutering en standaardmodellen, dynamisch koppelen van MCP, levering van skills, merkweergave en toepassing van de zichtbaarheid van de account-UI. Beschouw deze geplande mogelijkheden niet als al beschikbaar in deze release.
+Deze release implementeert het configuratiecentrum, validatie/voorbeeld van server-bootstrap, handmatige instellingen, beheerde lokale afbeeldingen, verwijderen van configuratie, openbare documentatie-URL, ondersteuningsitem en de volledig meertalige interface. **Nog niet geïmplementeerd**: OAuth-login en tokenopslag, entitlements-synchronisatie, modelroutering en standaardmodellen, dynamisch koppelen van MCP, levering van skills, toepassing van de zichtbaarheid van de account-UI. Beschouw deze geplande mogelijkheden niet als al beschikbaar in deze release. De branding van de DSH-hoofdinterface wordt nu toegepast: het logo en de naam in de zijbalk en het merkteken van het nieuwe sessiescherm volgen de actieve configuratie; na verwijdering van de configuratie keert de officiële DSH-branding terug.
 
 ## Ontwikkeling
 

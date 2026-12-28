@@ -1,6 +1,8 @@
 import React from 'react'
 
 import { PACKAGE_NAME } from '../shared/constants.js'
+import { createBrandingStore } from './branding-store.js'
+import { registerBrandingSlots } from './branding/registration.js'
 import { ConfigPage } from './pages/ConfigPage.jsx'
 import css from './styles/config.css'
 import controlsCss from './styles/controls.css'
@@ -39,6 +41,26 @@ export function apply(ctx) {
       }
     }
   }, 'dsh-customizer: locale')
+
+  ctx.effect(() => {
+    const readLocale = () => {
+      if (typeof ctx.locale.getSnapshot === 'function') return ctx.locale.getSnapshot().active
+      if (typeof ctx.locale.getLocale === 'function') return ctx.locale.getLocale().active
+      return ''
+    }
+    const runtime = createBrandingStore({
+      getLocale: readLocale,
+      subscribeLocale: typeof ctx.locale.subscribe === 'function'
+        ? (listener) => ctx.locale.subscribe(listener)
+        : undefined,
+    })
+    const disposeSlots = registerBrandingSlots(ctx, runtime)
+    void runtime.start()
+    return () => {
+      disposeSlots()
+      runtime.dispose()
+    }
+  }, 'dsh-customizer: applied branding')
 
   function BoundConfigPage(props) {
     const activeLocale = ctx.locale.getSnapshot().active

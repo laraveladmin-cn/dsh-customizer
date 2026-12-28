@@ -4,13 +4,15 @@ CRM 브랜딩과 배포 설정으로 DeepSeek Harness를 사용자 지정합니�
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · **한국어** · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 ## 기능
 
@@ -38,7 +40,7 @@ CRM 브랜딩과 배포 설정으로 DeepSeek Harness를 사용자 지정합니�
 
 ## 현재 범위(0.1.x)
 
-이 릴리스는 설정 센터, 서버 bootstrap 검증/미리 보기, 수동 설정, 로컬 이미지, 공개 문서 URL, 후원 진입점, 19개 언어 UI를 구현합니다. **아직 구현되지 않음**: OAuth + PKCE 로그인 및 자격 증명, 권한 동기화, 모델 라우팅, MCP 마운트, 스킬 전달, 브랜드 렌더링, 계정 UI 표시/숨김 적용. 후속 릴리스에서는 해당 기능에 동일한 설정을 사용합니다.
+이 릴리스는 설정 센터, 서버 bootstrap 검증/미리 보기, 수동 설정, 로컬 이미지, 공개 문서 URL, 후원 진입점, 19개 언어 UI를 구현합니다. **아직 구현되지 않음**: OAuth + PKCE 로그인 및 자격 증명, 권한 동기화, 모델 라우팅, MCP 마운트, 스킬 전달, 계정 UI 표시/숨김 적용. 후속 릴리스에서는 해당 기능에 동일한 설정을 사용합니다. DSH 기본 인터페이스 브랜딩이 적용됩니다: 사이드바 로고와 이름, 새 세션 첫 화면 표시가 활성 설정을 따르며, 설정을 제거하면 DSH 공식 브랜드로 복원됩니다.
 
 ## 데이터 및 권한
 

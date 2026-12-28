@@ -4,13 +4,15 @@
 
 [简体中文](DETAIL.md) · **繁體中文** · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer 配置页：服务端自动配置与当前生效摘要](images/market/config.zh.webp)
+![套用品牌後的 DSH 主介面：側邊欄品牌圖形、品牌名稱與新工作階段首屏品牌圖形](images/market/applied.zh.webp)
 
-| 手动设置与本机 Logo | 支持项目弹窗 |
+| 英文介面（亮色） | 深色主題（中文） |
 | --- | --- |
-| ![手动设置](images/market/manual.zh.webp) | ![支持项目弹窗](images/market/support.zh.webp) |
+| ![英文套用介面](images/market/applied.en.webp) | ![深色套用介面](images/market/applied.dark.zh.webp) |
 
-![暗色主题](images/market/dark.en.webp)
+| 外掛設定頁（手動設定） | 支持專案彈窗 |
+| --- | --- |
+| ![外掛設定頁](images/market/config.zh.webp) | ![支持專案彈窗](images/market/support.zh.webp) |
 
 ## 功能
 
@@ -38,7 +40,7 @@
 
 ## 目前範圍（0.1.x）
 
-本版本實作設定中心、伺服器 bootstrap 驗證／預覽、手動設定、本機圖片、公開文件 URL、支持入口與 19 語言介面。**尚未實作**：OAuth + PKCE 登入與憑證、權益同步、模型路由、MCP 掛載、技能派送、品牌渲染，以及帳號介面顯示狀態的套用。後續版本會沿用同一份設定來實作這些能力。
+本版本實作設定中心、伺服器 bootstrap 驗證／預覽、手動設定、本機圖片、公開文件 URL、支持入口與 19 語言介面。**尚未實作**：OAuth + PKCE 登入與憑證、權益同步、模型路由、MCP 掛載、技能派送、以及帳號介面顯示狀態的套用。後續版本會沿用同一份設定來實作這些能力。 DSH 主介面品牌位已經套用：側邊欄品牌圖形與名稱、新工作階段首屏品牌圖形會跟隨目前設定；移除設定後恢復 DSH 官方品牌。
 
 ## 資料與權限
 

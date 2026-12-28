@@ -1,7 +1,7 @@
 # dsh-customizer 代码结构与实施规划
 
 - **日期**：2026-12-28
-- **状态**：实施中（第一批配置中心）
+- **状态**：实施中（配置中心 + DSH 主界面品牌位）
 - **规则来源**：[AGENTS.md](../AGENTS.md)
 - **插件包名**：`@laraveladmin/dsh-customizer`（npm 与插件市场发布目标；`dsh-customizer` 已被其它包占用）
 
@@ -14,6 +14,7 @@
 3. 两种来源互斥、保存校验、错误反馈、当前生效配置展示与移除配置；
 4. 配置页只展示/复制版本化的公开接入文档 URL，服务端智能体从该 URL 直接读取指南、契约与 OpenAPI；
 5. 全程跟随 DSH 主题 token 与 19 种 Client locale，不增加插件级主题/语言控件；页签有清晰选中态和切滑动效。
+6. 有效配置下的 DSH 主界面品牌渲染：通过公开 slot 替换侧边栏品牌图形/名称和新会话首屏品牌图形，支持明暗 Logo 与品牌首字母回退；无配置时保留 DSH 官方品牌。
 
 本批**不把 OAuth 登录、模型路由、MCP/技能下发伪装成已完成**；这些能力按第 6 节分批实现，Host 与 Client 的分层已经为它们预留模块。
 
@@ -56,7 +57,8 @@ dsh-customizer/
 │  │  ├─ image-meta.js               # PNG/JPEG/WebP/ICO/SVG 魔数与尺寸解析、格式限制
 │  │  ├─ config-model.js             # 插件配置归一化、手动模式校验、effective 配置
 │  │  ├─ bootstrap.js                # 服务端 bootstrap 响应校验（契约 1.x）
-│  │  └─ public-docs.js              # 集中解析版本化公开文档 URL 与占位符展开
+│  │  ├─ public-docs.js              # 集中解析版本化公开文档 URL 与占位符展开
+│  │  └─ branding.js                 # 从 effective 配置派生主界面品牌快照、校验图片引用
 │  ├─ host/
 │  │  ├─ index.js                    # Host 入口；注册 routes/effects
 │  │  ├─ paths.js                    # 插件数据目录与缓存文件位置
@@ -70,6 +72,11 @@ dsh-customizer/
 │  └─ client/
 │     ├─ index.jsx                   # ModuleLoader 工厂 + slot/locale 注册
 │     ├─ api.js                      # Host 路由 fetch 封装、asset URL 构造
+│     ├─ branding-store.js           # 应用级品牌状态、locale 订阅与保存/焦点刷新
+│     ├─ branding/
+│     │  ├─ BrandingSlots.jsx        # 侧边栏品牌图形/名称与首屏品牌图形组件
+│     │  ├─ occupant.js              # 动态 occupant 注册/释放规则（JSX-free，可单测）
+│     │  └─ registration.js          # 三个公开 slot 的注入与组件绑定
 │     ├─ i18n/                       # 19 种语言字典与注册
 │     ├─ styles/config.css           # 表单/状态等基础样式
 │     ├─ styles/controls.css         # 页签动效、公开文档 URL、支持项目
@@ -79,6 +86,7 @@ dsh-customizer/
 │        ├─ ServerPanel.jsx          # 服务端地址、trustedOrigins、验证/预览/应用
 │        ├─ ManualPanel.jsx          # 手动品牌/界面/更多设置表单
 │        ├─ ImageField.jsx           # URL/本机图片二选一、上传、预览、移除
+│        ├─ use-image-source.js      # 受管 asset 与安全远程 URL 的统一图片加载
 │        ├─ ConfigSummary.jsx        # 可复用的配置摘要（当前生效/候选）
 │        ├─ GuidePanel.jsx           # 默认折叠的「配置说明」
 │        ├─ ServerDocsPanel.jsx      # 仅展示/复制公开接入文档 URL
@@ -129,7 +137,7 @@ dsh-customizer/
 
 | 阶段 | 内容 | 新增主要模块 |
 |---|---|---|
-| 2 | 品牌与账号界面落地：sidebar/hero 品牌位、账号入口与 Settings 显隐、managed asset 解析；标题/favicon 继续遵守 P1-12 的平台约束 | `src/host/branding-service.js`、`src/client/branding/` 等 |
+| 2 | **部分完成**：sidebar/hero 品牌位与 managed asset 解析已实现（`branding-store.js`、`branding/`）；账号入口、Settings 显隐、标题/favicon 仍未实现，继续遵守 P1-12 的平台约束 | `src/client/branding-store.js`、`src/client/branding/`、`src/shared/branding.js` |
 | 3 | OAuth 2.0 + PKCE、Host 凭证存储、token 刷新、退出登录（sessionRevokeUrl） | `src/host/auth/`、`src/client/account/` |
 | 4 | entitlements 同步、模型路由与默认模型、MCP 动态挂载、技能 provider | `src/host/sync/`、`src/host/model/`、`src/host/mcp/`、`src/host/skills/` |
 | 5 | 账号状态页、同步/刷新生命周期、卸载清理、完整验收与真实 DSH/Desktop 验证 | `src/host/state/`、`src/client/account/`、端到端测试 |

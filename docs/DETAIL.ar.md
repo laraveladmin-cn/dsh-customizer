@@ -2,13 +2,15 @@
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · **العربية** · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 خصّص DeepSeek Harness بهوية CRM وإعدادات النشر: أدِر الإعداد المُدار من الخادم أو الإعداد اليدوي المحلي من صفحة إعدادات الإضافة، وسلّم عنوان URL لوثيقة تكامل عامة إلى وكيل الخادم مباشرة.
 
@@ -38,7 +40,7 @@
 
 ## النطاق الحالي (0.1.x)
 
-يقدّم هذا الإصدار مركز الإعدادات، والتحقق من تمهيد الخادم ومعاينته، والإعداد اليدوي، والصور المحلية، وعنوان URL العام للوثائق، ومدخل الدعم، وواجهة بـ 19 لغة. **لم يُنفَّذ بعد**: تسجيل الدخول عبر OAuth + PKCE وبيانات الاعتماد، ومزامنة الاستحقاقات، وتوجيه النماذج، وتركيب MCP، وتسليم المهارات، وعرض الهوية البصرية، وتطبيق ظهور واجهة الحساب. ستستهلك الإصدارات اللاحقة الإعدادات نفسها لتلك القدرات.
+يقدّم هذا الإصدار مركز الإعدادات، والتحقق من تمهيد الخادم ومعاينته، والإعداد اليدوي، والصور المحلية، وعنوان URL العام للوثائق، ومدخل الدعم، وواجهة بـ 19 لغة. **لم يُنفَّذ بعد**: تسجيل الدخول عبر OAuth + PKCE وبيانات الاعتماد، ومزامنة الاستحقاقات، وتوجيه النماذج، وتركيب MCP، وتسليم المهارات، وتطبيق ظهور واجهة الحساب. ستستهلك الإصدارات اللاحقة الإعدادات نفسها لتلك القدرات. تم تطبيق هوية واجهة DSH الرئيسية: تتبع علامة الشريط الجانبي واسمه وعلامة الشاشة الرئيسية للجلسة الجديدة الإعداد النشط، ويؤدي إزالة الإعداد إلى استعادة هوية DSH الرسمية.
 
 ## البيانات والأذونات
 

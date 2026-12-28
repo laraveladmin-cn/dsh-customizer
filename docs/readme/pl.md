@@ -8,13 +8,15 @@
 
 ## Podgląd
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Co rozwiązuje
 
@@ -60,7 +62,7 @@ Przewodnik zawiera linki publiczne do pełnego kontraktu i OpenAPI z przypiętą
 
 ## Zakres bieżący (0.1.x)
 
-To wydanie implementuje centrum konfiguracji, weryfikację i podgląd bootstrapu serwera, konfigurację ręczną, zarządzane obrazy lokalne, usuwanie konfiguracji, publiczny adres dokumentacji, wpis wsparcia i pełny wielojęzyczny interfejs. **Jeszcze nie zaimplementowano**: logowania OAuth i przechowywania tokenów, synchronizacji entitlements, routingu modeli i domyślnych modeli, dynamicznego montowania MCP, dostarczania umiejętności, renderowania marki oraz sterowania widocznością interfejsu konta. Nie traktuj tych planowanych możliwości jako już dostępnych w tym wydaniu.
+To wydanie implementuje centrum konfiguracji, weryfikację i podgląd bootstrapu serwera, konfigurację ręczną, zarządzane obrazy lokalne, usuwanie konfiguracji, publiczny adres dokumentacji, wpis wsparcia i pełny wielojęzyczny interfejs. **Jeszcze nie zaimplementowano**: logowania OAuth i przechowywania tokenów, synchronizacji entitlements, routingu modeli i domyślnych modeli, dynamicznego montowania MCP, dostarczania umiejętności, sterowania widocznością interfejsu konta. Nie traktuj tych planowanych możliwości jako już dostępnych w tym wydaniu. Branding głównego interfejsu DSH jest teraz stosowany: logo i nazwa na pasku bocznym oraz znak ekranu nowej sesji podążają za aktywną konfiguracją; usunięcie konfiguracji przywraca oficjalną markę DSH.
 
 ## Rozwój
 

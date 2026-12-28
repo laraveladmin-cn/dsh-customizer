@@ -8,13 +8,15 @@
 
 ## Vorschau
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Welches Problem es löst
 
@@ -60,7 +62,7 @@ Die Anleitung enthält versionsgebundene öffentliche Links zum vollständigen V
 
 ## Aktueller Umfang (0.1.x)
 
-Dieses Release implementiert das Konfigurationszentrum, die Validierung und Vorschau des Server-Bootstraps, die manuelle Einrichtung, verwaltete lokale Bilder, das Entfernen der Konfiguration, die öffentliche Dokument-URL, den Support-Eintrag und die vollständig mehrsprachige Oberfläche. **Noch nicht implementiert**: OAuth-Login und Token-Speicherung, Entitlements-Synchronisierung, Modell-Routing und Standardmodelle, dynamisches MCP-Mounting, Skill-Auslieferung, Marken-Darstellung und die Anwendung der Sichtbarkeit der Konto-Oberfläche. Betrachten Sie diese geplanten Funktionen nicht als in diesem Release bereits verfügbar.
+Dieses Release implementiert das Konfigurationszentrum, die Validierung und Vorschau des Server-Bootstraps, die manuelle Einrichtung, verwaltete lokale Bilder, das Entfernen der Konfiguration, die öffentliche Dokument-URL, den Support-Eintrag und die vollständig mehrsprachige Oberfläche. **Noch nicht implementiert**: OAuth-Login und Token-Speicherung, Entitlements-Synchronisierung, Modell-Routing und Standardmodelle, dynamisches MCP-Mounting, Skill-Auslieferung, die Anwendung der Sichtbarkeit der Konto-Oberfläche. Betrachten Sie diese geplanten Funktionen nicht als in diesem Release bereits verfügbar. Die Markenanzeige der DSH-Hauptoberfläche ist jetzt aktiv: Seitenleisten-Symbol und -Name sowie das Markenbild des neuen Sitzungsbildschirms folgen der aktiven Konfiguration; nach dem Entfernen wird das offizielle DSH-Branding wiederhergestellt.
 
 ## Entwicklung
 

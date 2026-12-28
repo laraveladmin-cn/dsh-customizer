@@ -2,13 +2,15 @@
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · **Português** · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 Personalize o DeepSeek Harness com marca CRM e configuração de implantação: gerencie a configuração do servidor ou a configuração manual local na página de configurações do plugin e entregue uma URL pública do documento de integração diretamente a um agente de servidor.
 
@@ -38,7 +40,7 @@ Idiomas suportados: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `
 
 ## Escopo atual (0.1.x)
 
-Esta versão implementa o centro de configuração, validação/prévia de bootstrap do servidor, configuração manual, imagens locais, URL pública da documentação, entrada de apoio e interface em 19 idiomas. **Ainda não implementado**: login OAuth + PKCE e credenciais, sincronização de entitlements, roteamento de modelos, montagem de MCP, entrega de habilidades, renderização de marca e aplicação da visibilidade da interface da conta. Versões futuras consumirão a mesma configuração para esses recursos.
+Esta versão implementa o centro de configuração, validação/prévia de bootstrap do servidor, configuração manual, imagens locais, URL pública da documentação, entrada de apoio e interface em 19 idiomas. **Ainda não implementado**: login OAuth + PKCE e credenciais, sincronização de entitlements, roteamento de modelos, montagem de MCP, entrega de habilidades, aplicação da visibilidade da interface da conta. Versões futuras consumirão a mesma configuração para esses recursos. A marca da interface principal do DSH agora é aplicada: o logotipo e o nome da barra lateral e o símbolo da tela de nova sessão seguem a configuração ativa; remover a configuração restaura a marca oficial do DSH.
 
 ## Dados e permissões
 

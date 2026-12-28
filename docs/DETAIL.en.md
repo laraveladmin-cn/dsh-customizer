@@ -2,13 +2,15 @@
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · **English** · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 Customize DeepSeek Harness with CRM branding and deployment configuration: manage server-managed or local manual setup from the plugin settings page and hand a public integration-document URL directly to a server agent.
 
@@ -17,6 +19,7 @@ Customize DeepSeek Harness with CRM branding and deployment configuration: manag
 - **Configuration center**: two option cards with short descriptions switch the same page between **Server configuration** and **Manual setup**, with a clear selected state and a content fade transition.
 - **Server configuration**: enter the full bootstrap URL, validate and preview it, then apply it. Failures use stable localized error codes.
 - **Manual setup**: brand name, page title, logo/favicon, account entry, official account-settings visibility, sync interval, login copy, and OAuth/sync endpoints. Usernames, passwords, and model/MCP tokens are never entered here.
+- **DSH main-interface branding**: with an active configuration, DSH's public slots replace the sidebar mark and name and the new-session hero mark with the configured logo (or brand initial) and localized brand name. The logo follows light/dark themes, the name follows the active UI locale, and removing the configuration or unloading the plugin restores DSH's official brand.
 - **Local images**: the Host validates PNG/JPEG/WebP logos and PNG/ICO/static SVG favicons, stores them by content address in the plugin data directory, and configuration keeps only managed references or HTTPS URLs.
 - **Public integration docs**: one public “Server integration docs” URL with copy and open actions. That document links to the full contract and OpenAPI; the page does not copy the prompt body or local relative paths.
 - **Theme, language, and motion**: follows DSH theme and locale, supports 19 languages (including Arabic RTL) and the reduced-motion preference.
@@ -38,7 +41,7 @@ Supported locales: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `i
 
 ## Current scope (0.1.x)
 
-This release implements the configuration center, server bootstrap validation/preview, manual setup, local images, public docs URL, support entry, and 19-language interface. **Not yet implemented**: OAuth + PKCE login and credentials, entitlements sync, model routing, MCP mounting, skill delivery, brand rendering, and account-UI visibility application. Later releases will consume the same configuration for those capabilities.
+This release implements the configuration center, server bootstrap validation/preview, manual setup, local images, public docs URL, support entry, and 19-language interface. DSH main-interface branding is applied: the sidebar brand mark/name and the new-session hero mark follow the active configuration, and removing the configuration restores DSH's official brand. **Not yet implemented**: OAuth + PKCE login and credentials, entitlements sync, model routing, MCP mounting, skill delivery, page-title/favicon application, the lower-left custom account entry, and official account-settings visibility. Later releases will consume the same configuration for those capabilities.
 
 ## Data and permissions
 

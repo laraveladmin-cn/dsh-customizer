@@ -4,13 +4,15 @@ Pas DeepSeek Harness aan met CRM-branding en implementatieconfiguratie: beheer d
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · **Nederlands** · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 ## Functies
 
@@ -38,7 +40,7 @@ Ondersteunde locales: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`,
 
 ## Huidige omvang (0.1.x)
 
-Deze release implementeert het configuratiecentrum, validatie/voorbeeld van server-bootstrap, handmatige instelling, lokale afbeeldingen, openbare documentatie-URL, ondersteuningsitem en de interface in 19 talen. **Nog niet geïmplementeerd**: OAuth + PKCE-login en inloggegevens, entitlements-synchronisatie, modelroutering, MCP-koppeling, levering van skills, merkweergave en toepassing van de zichtbaarheid van de account-UI. Latere releases gebruiken dezelfde configuratie voor die mogelijkheden.
+Deze release implementeert het configuratiecentrum, validatie/voorbeeld van server-bootstrap, handmatige instelling, lokale afbeeldingen, openbare documentatie-URL, ondersteuningsitem en de interface in 19 talen. **Nog niet geïmplementeerd**: OAuth + PKCE-login en inloggegevens, entitlements-synchronisatie, modelroutering, MCP-koppeling, levering van skills, toepassing van de zichtbaarheid van de account-UI. Latere releases gebruiken dezelfde configuratie voor die mogelijkheden. De branding van de DSH-hoofdinterface wordt nu toegepast: het logo en de naam in de zijbalk en het merkteken van het nieuwe sessiescherm volgen de actieve configuratie; na verwijdering van de configuratie keert de officiële DSH-branding terug.
 
 ## Gegevens en machtigingen
 

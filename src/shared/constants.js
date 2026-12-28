@@ -52,6 +52,7 @@ export const BCP47_PATTERN = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/
 export const BOOTSTRAP_CACHE_FILE = 'server-cache.json'
 export const ASSETS_DIR_NAME = 'assets'
 export const DATA_DIR_NAME = 'dsh-customizer'
+export const CONFIG_CHANGED_EVENT = 'dsh-customizer:config-changed'
 export const SUPPORTED_LOCALES = [
   'zh',
   'zh-Hant',

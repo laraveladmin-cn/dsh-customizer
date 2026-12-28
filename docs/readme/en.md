@@ -15,6 +15,7 @@ When an organization deploys DSH, branding, the login entry, and sync endpoints 
 
 - **Server-managed configuration**: enter the full bootstrap URL; the plugin fetches and validates a contract 1.x response, shows a preview, and saves only after confirmation. Failures show the reason and never fall back silently to manual setup.
 - **Manual setup**: brand name, page title, logo/favicon, account entry in the lower-left corner, official account-settings visibility, sync interval, and optional OAuth/entitlements endpoints. Brand and interface settings can still be saved when the login and sync endpoints are incomplete.
+- **DSH main-interface branding**: with an active configuration, DSH's public slots replace `sidebar.brand.mark`, `sidebar.brand.name`, and `conversation.hero.brand.mark` with the configured logo (or brand initial) and localized brand name. The logo follows the light/dark theme, the name follows the active UI locale, and removing the configuration or unloading the plugin restores DSH's official brand.
 - **Managed local images**: PNG/JPEG/WebP logos and PNG/ICO/static SVG favicons. The Host checks format, dimensions, and size, stores the content in the plugin data directory by content hash, and saves only an `asset:<id>` reference in configuration — never the original local path.
 - **Public integration document URL**: the “Server integration docs” section displays one publicly released document URL with **Copy docs URL** and **Open docs**. A server agent can read that URL to reach the integration guide, full contract, and OpenAPI; the page no longer copies the full prompt or relative plugin-install paths.
 - **Theme and motion**: the page uses DSH `--dsw-alias-*` theme tokens and follows DSH light/dark themes. The two configuration sources appear as option cards with short descriptions, a clear selected state, and a content fade transition that respects the system reduced-motion preference.
@@ -24,15 +25,17 @@ When an organization deploys DSH, branding, the login entry, and sync endpoints 
 
 ## Preview
 
-Screenshots from the real DSH plugin settings page (demo configuration; wording and colors follow the DSH locale and theme):
+Screenshots from a real DSH session with the demo brand “Xingqiao CRM” and a locally uploaded logo. The first image is the applied DSH main interface after saving: the sidebar brand mark and name and the new-session hero brand mark all come from the plugin. The remaining images show English/dark themes, the plugin settings page, and the support dialog.
 
-![Server configuration and active configuration summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Install
 
@@ -63,7 +66,7 @@ The guide contains version-pinned public links to the full contract and OpenAPI.
 
 ## Current scope (0.1.x)
 
-This release implements the configuration center, server bootstrap validation/preview, manual setup, managed local images, configuration removal, public docs URL, support entry, and the full multilingual interface. **Not yet implemented**: OAuth login and token storage, entitlements sync, model routing and default models, dynamic MCP mounting, skill delivery, brand rendering, and account-UI visibility application. Do not treat these planned capabilities as already available in this release.
+This release implements the configuration center, server bootstrap validation/preview, manual setup, managed local images, configuration removal, public docs URL, support entry, and the full multilingual interface. DSH main-interface branding is applied: the sidebar brand mark/name and the new-session hero mark follow the active configuration, and removing the configuration restores DSH's official brand. **Not yet implemented**: OAuth login and token storage, entitlements sync, model routing and default models, dynamic MCP mounting, skill delivery, page-title/favicon application, the lower-left custom account entry, and official account-settings visibility. Do not treat these planned capabilities as already available in this release.
 
 ## Development
 

@@ -8,13 +8,15 @@
 
 ## Aperçu
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Ce que cela résout
 
@@ -60,7 +62,7 @@ Le guide contient des liens publics épinglés à la version vers le contrat com
 
 ## Périmètre actuel (0.1.x)
 
-Cette version implémente le centre de configuration, la validation et l'aperçu du bootstrap serveur, la configuration manuelle, les images locales gérées, la suppression de la configuration, l'URL publique de la documentation, l'entrée de soutien et l'interface entièrement multilingue. **Pas encore implémenté** : connexion OAuth et stockage des jetons, synchronisation des entitlements, routage des modèles et modèles par défaut, montage dynamique de MCP, livraison des skills, rendu de la marque et application de la visibilité de l'interface de compte. Ne considérez pas ces fonctionnalités planifiées comme déjà disponibles dans cette version.
+Cette version implémente le centre de configuration, la validation et l'aperçu du bootstrap serveur, la configuration manuelle, les images locales gérées, la suppression de la configuration, l'URL publique de la documentation, l'entrée de soutien et l'interface entièrement multilingue. **Pas encore implémenté** : connexion OAuth et stockage des jetons, synchronisation des entitlements, routage des modèles et modèles par défaut, montage dynamique de MCP, livraison des skills, application de la visibilité de l'interface de compte. Ne considérez pas ces fonctionnalités planifiées comme déjà disponibles dans cette version. La marque de l'interface principale de DSH est désormais appliquée : le logo et le nom de la barre latérale ainsi que le symbole du nouvel écran de session suivent la configuration active ; supprimer la configuration restaure la marque officielle de DSH.
 
 ## Développement
 

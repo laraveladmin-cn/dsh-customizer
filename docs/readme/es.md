@@ -8,13 +8,15 @@
 
 ## Vista previa
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Qué resuelve
 
@@ -60,7 +62,7 @@ La guía contiene enlaces públicos fijados a la versión del contrato completo 
 
 ## Alcance actual (0.1.x)
 
-Esta versión implementa el centro de configuración, la validación y la vista previa del bootstrap del servidor, la configuración manual, las imágenes locales gestionadas, la eliminación de la configuración, la URL pública de la documentación, la entrada de soporte y la interfaz completamente multilingüe. **Aún no implementado**: inicio de sesión OAuth y almacenamiento de tokens, sincronización de entitlements, enrutamiento de modelos y modelos predeterminados, montaje dinámico de MCP, entrega de skills, renderizado de la marca y aplicación de la visibilidad de la interfaz de cuenta. No considere estas capacidades planificadas como ya disponibles en esta versión.
+Esta versión implementa el centro de configuración, la validación y la vista previa del bootstrap del servidor, la configuración manual, las imágenes locales gestionadas, la eliminación de la configuración, la URL pública de la documentación, la entrada de soporte y la interfaz completamente multilingüe. **Aún no implementado**: inicio de sesión OAuth y almacenamiento de tokens, sincronización de entitlements, enrutamiento de modelos y modelos predeterminados, montaje dinámico de MCP, entrega de skills, aplicación de la visibilidad de la interfaz de cuenta. No considere estas capacidades planificadas como ya disponibles en esta versión. La marca de la interfaz principal de DSH ya se aplica: el logotipo y el nombre de la barra lateral y el símbolo de la pantalla de nueva sesión siguen la configuración activa; al eliminar la configuración se restaura la marca oficial de DSH.
 
 ## Desarrollo
 

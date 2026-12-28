@@ -8,13 +8,15 @@
 
 ## Anteprima
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Cosa risolve
 
@@ -60,7 +62,7 @@ La guida contiene collegamenti pubblici con versione fissata al contratto comple
 
 ## Ambito attuale (0.1.x)
 
-Questa versione implementa il centro di configurazione, convalida/anteprima del bootstrap server, configurazione manuale, immagini locali gestite, rimozione della configurazione, URL del documento pubblico, voce di supporto e interfaccia completa in 19 lingue. **Non ancora implementati**: login OAuth e archiviazione dei token, sincronizzazione degli entitlements, routing dei modelli e modelli predefiniti, collegamento dinamico di MCP, distribuzione delle skill, rendering del brand e applicazione della visibilità dell'interfaccia dell'account. Non considerare queste capacità pianificate come già disponibili in questa versione.
+Questa versione implementa il centro di configurazione, convalida/anteprima del bootstrap server, configurazione manuale, immagini locali gestite, rimozione della configurazione, URL del documento pubblico, voce di supporto e interfaccia completa in 19 lingue. **Non ancora implementati**: login OAuth e archiviazione dei token, sincronizzazione degli entitlements, routing dei modelli e modelli predefiniti, collegamento dinamico di MCP, distribuzione delle skill, applicazione della visibilità dell'interfaccia dell'account. Non considerare queste capacità pianificate come già disponibili in questa versione. Il branding dell'interfaccia principale di DSH è ora applicato: logo e nome della barra laterale e il simbolo della nuova sessione seguono la configurazione attiva; rimuovendo la configurazione viene ripristinato il brand ufficiale di DSH.
 
 ## Sviluppo
 

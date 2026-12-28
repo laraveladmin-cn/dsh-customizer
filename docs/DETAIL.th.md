@@ -4,13 +4,15 @@
 
 [简体中文](DETAIL.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · **ไทย** · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md) · [繁體中文](DETAIL.zh-Hant.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 ## ฟีเจอร์
 
@@ -38,7 +40,7 @@
 
 ## ขอบเขตปัจจุบัน (0.1.x)
 
-เวอร์ชันนี้ใช้งานศูนย์การตั้งค่า การตรวจสอบ/แสดงตัวอย่าง bootstrap จากเซิร์ฟเวอร์ การตั้งค่าด้วยตนเอง รูปภาพในเครื่อง URL เอกสารสาธารณะ รายการสนับสนุน และอินเทอร์เฟซ 19 ภาษา **ยังไม่ได้ใช้งาน**: การเข้าสู่ระบบ OAuth + PKCE และข้อมูลรับรอง การซิงค์ entitlements การกำหนดเส้นทางโมเดล การเมานต์ MCP การส่งมอบทักษะ การเรนเดอร์แบรนด์ และการนำการแสดงผลบัญชีในอินเทอร์เฟซไปใช้ เวอร์ชันถัดไปจะใช้การตั้งค่าเดียวกันสำหรับความสามารถเหล่านั้น
+เวอร์ชันนี้ใช้งานศูนย์การตั้งค่า การตรวจสอบ/แสดงตัวอย่าง bootstrap จากเซิร์ฟเวอร์ การตั้งค่าด้วยตนเอง รูปภาพในเครื่อง URL เอกสารสาธารณะ รายการสนับสนุน และอินเทอร์เฟซ 19 ภาษา **ยังไม่ได้ใช้งาน**: การเข้าสู่ระบบ OAuth + PKCE และข้อมูลรับรอง การซิงค์ entitlements การกำหนดเส้นทางโมเดล การเมานต์ MCP การส่งมอบทักษะ การนำการแสดงผลบัญชีในอินเทอร์เฟซไปใช้ เวอร์ชันถัดไปจะใช้การตั้งค่าเดียวกันสำหรับความสามารถเหล่านั้น ตอนนี้แบรนด์ของอินเทอร์เฟซหลัก DSH ถูกนำไปใช้แล้ว: โลโก้และชื่อในแถบด้านข้างและสัญลักษณ์หน้าเซสชันใหม่จะเป็นไปตามการตั้งค่าที่ใช้งานอยู่ และเมื่อลบการตั้งค่าจะกลับไปใช้แบรนด์ทางการของ DSH
 
 ## ข้อมูลและสิทธิ์การเข้าถึง
 

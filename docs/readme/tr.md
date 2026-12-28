@@ -8,13 +8,15 @@
 
 ## Önizleme
 
-![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+| ![Chinese applied interface](../images/market/applied.zh.webp) | ![Dark applied interface](../images/market/applied.dark.en.webp) |
 
-![Dark theme](../images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](../images/market/config.en.webp) | ![Support dialog](../images/market/support.en.webp) |
 
 ## Neyi çözer
 
@@ -60,7 +62,7 @@ Kılavuz, tam sözleşmeye ve OpenAPI'ye sürümü sabitlenmiş herkese açık b
 
 ## Mevcut kapsam (0.1.x)
 
-Bu sürüm yapılandırma merkezini, sunucu bootstrap doğrulama/önizlemesini, manuel kurulumu, yönetilen yerel görselleri, yapılandırma kaldırmayı, herkese açık belge URL'sini, destek girişini ve tam çok dilli arayüzü uygular. **Henüz uygulanmadı**: OAuth girişi ve belirteç depolama, entitlements senkronizasyonu, model yönlendirme ve varsayılan modeller, dinamik MCP bağlama, beceri dağıtımı, marka uygulama ve hesap arayüzü görünürlüğünün uygulanması. Bu planlanan yetenekleri bu sürümde zaten mevcutmuş gibi değerlendirmeyin.
+Bu sürüm yapılandırma merkezini, sunucu bootstrap doğrulama/önizlemesini, manuel kurulumu, yönetilen yerel görselleri, yapılandırma kaldırmayı, herkese açık belge URL'sini, destek girişini ve tam çok dilli arayüzü uygular. **Henüz uygulanmadı**: OAuth girişi ve belirteç depolama, entitlements senkronizasyonu, model yönlendirme ve varsayılan modeller, dinamik MCP bağlama, beceri dağıtımı, hesap arayüzü görünürlüğünün uygulanması. Bu planlanan yetenekleri bu sürümde zaten mevcutmuş gibi değerlendirmeyin. DSH ana arayüz markalaması artık uygulanıyor: kenar çubuğu logosu ve adı ile yeni oturum ekranı simgesi etkin yapılandırmayı izler; yapılandırma kaldırıldığında resmî DSH markası geri gelir.
 
 ## Geliştirme
 

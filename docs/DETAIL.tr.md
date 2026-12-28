@@ -2,13 +2,15 @@
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · **Türkçe** · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 DeepSeek Harness'i CRM markası ve dağıtım yapılandırmasıyla özelleştirin: eklenti ayarlar sayfasından sunucu yönetimli veya yerel manuel yapılandırmayı yönetin ve herkese açık entegrasyon belgesi URL'sini doğrudan bir sunucu ajanına verin.
 
@@ -38,7 +40,7 @@ Desteklenen diller: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `
 
 ## Mevcut kapsam (0.1.x)
 
-Bu sürüm yapılandırma merkezini, sunucu bootstrap doğrulama/önizlemesini, manuel kurulumu, yerel görselleri, herkese açık belge URL'sini, destek girişini ve 19 dilli arayüzü uygular. **Henüz uygulanmadı**: OAuth + PKCE girişi ve kimlik bilgileri, entitlements senkronizasyonu, model yönlendirme, MCP bağlama, beceri dağıtımı, marka uygulama ve hesap arayüzü görünürlüğünün uygulanması. Sonraki sürümler bu yetenekler için aynı yapılandırmayı kullanacaktır.
+Bu sürüm yapılandırma merkezini, sunucu bootstrap doğrulama/önizlemesini, manuel kurulumu, yerel görselleri, herkese açık belge URL'sini, destek girişini ve 19 dilli arayüzü uygular. **Henüz uygulanmadı**: OAuth + PKCE girişi ve kimlik bilgileri, entitlements senkronizasyonu, model yönlendirme, MCP bağlama, beceri dağıtımı, hesap arayüzü görünürlüğünün uygulanması. Sonraki sürümler bu yetenekler için aynı yapılandırmayı kullanacaktır. DSH ana arayüz markalaması artık uygulanıyor: kenar çubuğu logosu ve adı ile yeni oturum ekranı simgesi etkin yapılandırmayı izler; yapılandırma kaldırıldığında resmî DSH markası geri gelir.
 
 ## Veriler ve izinler
 

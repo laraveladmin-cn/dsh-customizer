@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   getDocs,
   getState,
+  notifyConfigChanged,
   removeConfig,
 } from '../api.js'
 import {
@@ -109,6 +110,7 @@ export function ConfigPage({ t, locale }) {
     setConfirmRemove(false)
     setRemoveError(null)
     setNotice(options.notice || null)
+    notifyConfigChanged()
   }, [applySnapshot])
 
   async function reload() {

@@ -2,6 +2,7 @@ import {
   API_BASE,
   ASSET_PATH,
   ASSET_REF_PATTERN,
+  CONFIG_CHANGED_EVENT,
 } from '../shared/constants.js'
 
 export class ApiError extends Error {
@@ -128,4 +129,10 @@ export function isAssetRef(ref) {
 export function assetUrl(ref) {
   const id = assetIdFromRef(ref)
   return id ? `${ASSET_PATH}/${id}` : ''
+}
+
+/** Tell the application-level branding slots that a save or removal completed. */
+export function notifyConfigChanged() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event(CONFIG_CHANGED_EVENT))
 }

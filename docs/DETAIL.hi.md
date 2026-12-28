@@ -4,13 +4,15 @@ CRM ब्रांडिंग और डिप्लॉयमेंट कॉ�
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · **हिन्दी** · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
 
-| Manual setup with a local logo | Support dialog |
+| Chinese UI (light) | Dark theme (English) |
 | --- | --- |
-| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+| ![Chinese applied interface](images/market/applied.zh.webp) | ![Dark applied interface](images/market/applied.dark.en.webp) |
 
-![Dark theme](images/market/dark.en.webp)
+| Plugin settings page (manual setup) | Support dialog |
+| --- | --- |
+| ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
 ## विशेषताएँ
 
@@ -38,7 +40,7 @@ CRM ब्रांडिंग और डिप्लॉयमेंट कॉ�
 
 ## वर्तमान दायरा (0.1.x)
 
-यह रिलीज़ कॉन्फ़िगरेशन केंद्र, सर्वर bootstrap सत्यापन/पूर्वावलोकन, मैनुअल सेटअप, स्थानीय छवियाँ, सार्वजनिक दस्तावेज़ URL, प्रोजेक्ट समर्थन प्रविष्टि और 19 भाषाओं वाला इंटरफ़ेस लागू करती है। **अभी लागू नहीं**: OAuth + PKCE लॉगिन और क्रेडेंशियल, entitlements सिंक, मॉडल राउटिंग, MCP माउंटिंग, skill वितरण, ब्रांड रेंडरिंग और अकाउंट UI दृश्यता लागू करना। आगे के रिलीज़ इन क्षमताओं के लिए वही कॉन्फ़िगरेशन उपयोग करेंगे।
+यह रिलीज़ कॉन्फ़िगरेशन केंद्र, सर्वर bootstrap सत्यापन/पूर्वावलोकन, मैनुअल सेटअप, स्थानीय छवियाँ, सार्वजनिक दस्तावेज़ URL, प्रोजेक्ट समर्थन प्रविष्टि और 19 भाषाओं वाला इंटरफ़ेस लागू करती है। **अभी लागू नहीं**: OAuth + PKCE लॉगिन और क्रेडेंशियल, entitlements सिंक, मॉडल राउटिंग, MCP माउंटिंग, skill वितरण, अकाउंट UI दृश्यता लागू करना। आगे के रिलीज़ इन क्षमताओं के लिए वही कॉन्फ़िगरेशन उपयोग करेंगे। DSH मुख्य इंटरफ़ेस ब्रांडिंग अब लागू होती है: साइडबार लोगो और नाम तथा नए सत्र की मुख्य स्क्रीन का चिह्न सक्रिय कॉन्फ़िगरेशन का अनुसरण करते हैं; कॉन्फ़िगरेशन हटाने पर DSH का आधिकारिक ब्रांड बहाल हो जाता है।
 
 ## डेटा और अनुमतियाँ
 
