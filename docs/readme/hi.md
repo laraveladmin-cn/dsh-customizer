@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## पूर्वावलोकन
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## यह किस समस्या का समाधान करता है
 
 जब कोई संगठन DSH डिप्लॉय करता है, तो ब्रांडिंग, लॉगिन प्रवेश बिंदु और सिंक एंडपॉइंट आमतौर पर CRM सर्वर द्वारा प्रबंधित होते हैं; हर कर्मचारी को हर मशीन पर इन्हें दर्ज नहीं करना पड़ता। DSH Customizer **प्लगइन → DSH Customizer → सेटिंग्स** के अंतर्गत एक कॉन्फ़िगरेशन केंद्र जोड़ता है। डिप्लॉयमेंट प्रशासक सर्वर का पूरा bootstrap URL दर्ज करके उसके कॉन्फ़िगरेशन का पूर्वावलोकन देख सकता है, या सर्वर न होने पर ब्रांड और इंटरफ़ेस मैनुअल रूप से सेट कर सकता है। दोनों स्रोत परस्पर अपवर्जी हैं और कभी एक साथ नहीं जोड़े जाते।

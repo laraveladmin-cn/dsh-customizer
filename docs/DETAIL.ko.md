@@ -4,6 +4,14 @@ CRM 브랜딩과 배포 설정으로 DeepSeek Harness를 사용자 지정합니�
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · **한국어** · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
+![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+
+![Dark theme](images/market/dark.en.webp)
+
 ## 기능
 
 - **설정 센터**: 한 페이지에서 **서버 설정**과 **수동 설정**을 전환하며 명확한 선택 상태, 슬라이딩 마커, 콘텐츠 페이드 전환을 제공합니다.

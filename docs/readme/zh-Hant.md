@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## 效果預覽
+
+![DSH Customizer 設定頁：伺服器自動設定與目前生效摘要](../images/market/config.zh.webp)
+
+| 手動設定與本機 Logo | 支持專案彈窗 |
+| --- | --- |
+| ![手動設定](../images/market/manual.zh.webp) | ![支持專案彈窗](../images/market/support.zh.webp) |
+
+![深色主題](../images/market/dark.en.webp)
+
 ## 解決什麼問題
 
 企業部署 DSH 時，品牌、登入入口與同步端點通常由 CRM 伺服器統一管理，不應要求每位員工或每台機器重複填寫。DSH Customizer 在 **外掛 → DSH Customizer → 設定** 中新增設定中心：部署管理員可以輸入伺服器 bootstrap 位址並預覽設定，也可以在沒有伺服器時手動設定品牌與介面。兩種來源互斥，絕不合併。

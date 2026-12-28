@@ -2,6 +2,14 @@
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · **Español** · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
+![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+
+![Dark theme](images/market/dark.en.webp)
+
 Personalice DeepSeek Harness con la marca de CRM y la configuración de despliegue: gestione la configuración del servidor o la configuración manual local desde la página de ajustes del plugin y entregue la URL de un documento de integración público directamente a un agente del servidor.
 
 ## Funciones

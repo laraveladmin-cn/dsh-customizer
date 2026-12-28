@@ -2,6 +2,14 @@
 
 **简体中文** · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
+![DSH Customizer 配置页：服务端自动配置与当前生效摘要](images/market/config.zh.webp)
+
+| 手动设置与本机 Logo | 支持项目弹窗 |
+| --- | --- |
+| ![手动设置](images/market/manual.zh.webp) | ![支持项目弹窗](images/market/support.zh.webp) |
+
+![暗色主题](images/market/dark.en.webp)
+
 用 CRM 品牌与部署配置定制 DeepSeek Harness：在插件设置页完成服务端自动配置或本地手动配置，并把公开接入文档地址直接交给服务端智能体。
 
 ## 功能

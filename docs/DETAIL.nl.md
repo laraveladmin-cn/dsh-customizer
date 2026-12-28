@@ -4,6 +4,14 @@ Pas DeepSeek Harness aan met CRM-branding en implementatieconfiguratie: beheer d
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · **Nederlands** · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
+![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+
+![Dark theme](images/market/dark.en.webp)
+
 ## Functies
 
 - **Configuratiecentrum**: één pagina wisselt tussen **Serverconfiguratie** en **Handmatige instelling**, met een duidelijke geselecteerde status, een schuifmarkering en een fade-overgang van de inhoud.

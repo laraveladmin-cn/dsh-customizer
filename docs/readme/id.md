@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## Pratinjau
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## Masalah yang diselesaikan
 
 Saat sebuah organisasi men-deploy DSH, branding, entri login, dan endpoint sinkronisasi biasanya dikelola oleh server CRM, bukan diisi oleh setiap karyawan di setiap mesin. DSH Customizer menambahkan pusat konfigurasi di bawah **Plugin → DSH Customizer → Pengaturan**. Administrator deployment dapat memasukkan URL bootstrap server dan melihat pratinjau konfigurasinya, atau mengatur merek dan antarmuka secara manual bila server tidak tersedia. Kedua sumber bersifat saling eksklusif dan tidak pernah digabungkan.

@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## 미리보기
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## 해결하는 문제
 
 조직이 DSH를 배포할 때 브랜드, 로그인 진입점, 동기화 엔드포인트는 보통 CRM 서버가 통합 관리하며, 직원이나 기기마다 같은 내용을 입력하게 해서는 안 됩니다. DSH Customizer는 **플러그인 → DSH Customizer → 설정**에 설정 센터를 추가합니다. 배포 관리자는 서버 bootstrap URL을 입력하고 설정을 미리 볼 수 있으며, 서버가 없으면 브랜드와 UI를 직접 설정할 수 있습니다. 두 소스는 상호 배타적이며 절대 병합되지 않습니다.

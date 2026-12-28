@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## Önizleme
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## Neyi çözer
 
 Bir kuruluş DSH'yi dağıttığında marka, giriş noktası ve senkronizasyon uç noktaları genellikle her çalışanın her makinede yeniden girmesi yerine CRM sunucusu tarafından merkezî olarak yönetilir. DSH Customizer, **Eklentiler → DSH Customizer → Ayarlar** altında bir yapılandırma merkezi ekler. Bir dağıtım yöneticisi sunucu bootstrap URL'sini girip yapılandırmayı önizleyebilir veya sunucu yoksa markayı ve arayüzü manuel olarak ayarlayabilir. İki kaynak birbirini dışlar ve hiçbir zaman birleştirilmez.

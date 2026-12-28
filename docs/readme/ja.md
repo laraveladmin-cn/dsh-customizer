@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## プレビュー
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## 解決する課題
 
 組織が DSH を導入するとき、ブランド、ログイン入口、同期エンドポイントは通常 CRM サーバーが一元管理しており、従業員やマシンごとに同じ内容を入力させるべきではありません。DSH Customizer は **プラグイン → DSH Customizer → 設定** に設定センターを追加します。導入管理者はサーバーの bootstrap URL を入力して設定をプレビューできるほか、サーバーがない場合はブランドと UI を手動で設定できます。2 つの取得元は排他的で、統合されることはありません。

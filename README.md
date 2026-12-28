@@ -22,6 +22,18 @@
 - **支持项目入口**：配置页底部点击“支持项目”会在应用内打开弹窗，显示版本、项目主页、npm 包、QQ 交流群和赞助二维码；点击二维码可在应用内放大预览。
 - **安全保存**：配置只通过 DSH `configEditor` 写入当前 profile；插件不直接改写 profile 文件。Host API 仅监听本机回环并校验请求来源。
 
+## 效果预览
+
+以下截图来自真实 DSH 插件设置页（演示配置；界面文案和配色会跟随 DSH 语言与主题变化）：
+
+![服务端自动配置与当前生效摘要](docs/images/market/config.zh.webp)
+
+| 手动设置与本机 Logo | 支持项目弹窗 |
+| --- | --- |
+| ![手动设置](docs/images/market/manual.zh.webp) | ![支持项目弹窗](docs/images/market/support.zh.webp) |
+
+![暗色主题](docs/images/market/dark.en.webp)
+
 ## 安装
 
 发布后可在 DSH 插件市场检索 `DSH Customizer` 或包名 `@laraveladmin/dsh-customizer`。也可以直接把本仓库的 `market/index.json` 加为自定义索引源，再搜索安装。

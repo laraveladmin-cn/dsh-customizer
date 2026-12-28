@@ -24,7 +24,7 @@ npm pack --dry-run
 - `src/host`、`src/shared`、`lib/client.js`、`lib/SERVER_AGENT_GUIDE.md`
 - 19 个 `locale/*.json` 与对应 `docs/DETAIL*.md`
 - `docs/server-api-contract.md`、`docs/server-api-openapi.yaml`
-- `market/index.json`、`README.md`、`LICENSE`
+- `market/index.json`、`screenshots.json`、`docs/images/market/*.webp`、`README.md`、`LICENSE`
 
 `lib/SERVER_AGENT_GUIDE.md` 由 `pnpm run build` 生成，包含当前版本的公开 URL；不要手工修改生成文件。
 

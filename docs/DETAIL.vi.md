@@ -4,6 +4,14 @@ Tùy chỉnh DeepSeek Harness bằng thương hiệu CRM và cấu hình triển
 
 [简体中文](DETAIL.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · **Tiếng Việt** · [繁體中文](DETAIL.zh-Hant.md)
 
+![DSH Customizer configuration page: server setup and active summary](images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](images/market/manual.en.webp) | ![Support dialog](images/market/support.en.webp) |
+
+![Dark theme](images/market/dark.en.webp)
+
 ## Tính năng
 
 - **Trung tâm cấu hình**: một trang để chuyển đổi giữa **Cấu hình máy chủ** và **Thiết lập thủ công**, với trạng thái được chọn rõ ràng, thanh trượt và hiệu ứng chuyển nội dung mờ dần.

@@ -22,6 +22,18 @@ When an organization deploys DSH, branding, the login entry, and sync endpoints 
 - **Support the project**: clicking **Support the project** at the bottom opens an in-app dialog with version, project home, npm package, QQ group, and donation QR codes. Click a QR code to enlarge it inside the app.
 - **Safe persistence**: configuration is saved only through DSH `configEditor`. Host API routes are loopback-only and check the request origin.
 
+## Preview
+
+Screenshots from the real DSH plugin settings page (demo configuration; wording and colors follow the DSH locale and theme):
+
+![Server configuration and active configuration summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## Install
 
 After release, search for `DSH Customizer` or `@laraveladmin/dsh-customizer` in the DSH plugin market. You can also add this repository's `market/index.json` as a custom index source and search there.

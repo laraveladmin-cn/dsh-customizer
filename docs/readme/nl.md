@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## Voorbeeld
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## Wat het oplost
 
 Wanneer een organisatie DSH implementeert, worden branding, de login-ingang en synchronisatie-endpoints meestal beheerd door de CRM-server in plaats van op elke machine door elke medewerker te worden ingevuld. DSH Customizer voegt een configuratiecentrum toe onder **Plug-ins → DSH Customizer → Instellingen**. Een implementatiebeheerder kan een server-bootstrap-URL invoeren en de configuratie ervan bekijken, of het merk en de interface handmatig instellen als er geen server is. De twee bronnen sluiten elkaar uit en worden nooit samengevoegd.

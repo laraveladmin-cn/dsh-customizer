@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## معاينة
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## ما الذي يحله
 
 عندما تنشر مؤسسة DSH، عادةً ما يدير خادم CRM الهوية البصرية ومدخل تسجيل الدخول ونقاط نهاية المزامنة، بدلاً من أن يُدخلها كل موظف على كل جهاز. تضيف إضافة DSH Customizer مركز إعدادات ضمن **الإضافات → DSH Customizer → الإعدادات**. يستطيع مسؤول النشر إدخال عنوان URL الكامل لتمهيد الخادم (bootstrap) ومعاينة إعداداته، أو إعداد الهوية البصرية والواجهة يدوياً عند عدم وجود خادم. المصدران متعارضان ولا يُدمجان أبداً.

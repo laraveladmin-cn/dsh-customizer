@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## Xem trước
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## Vấn đề được giải quyết
 
 Khi một tổ chức triển khai DSH, thương hiệu, lối vào đăng nhập và các điểm cuối đồng bộ thường được quản lý bởi máy chủ CRM thay vì để từng nhân viên tự nhập trên từng máy. DSH Customizer bổ sung một trung tâm cấu hình trong **Plugin → DSH Customizer → Cài đặt**. Quản trị viên triển khai có thể nhập URL bootstrap của máy chủ và xem trước cấu hình, hoặc tự cấu hình thương hiệu và giao diện khi không có máy chủ. Hai nguồn loại trừ lẫn nhau và không bao giờ được gộp.

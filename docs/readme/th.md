@@ -6,6 +6,16 @@
 
 `@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
 
+## ตัวอย่าง
+
+![DSH Customizer configuration page: server setup and active summary](../images/market/config.en.webp)
+
+| Manual setup with a local logo | Support dialog |
+| --- | --- |
+| ![Manual setup](../images/market/manual.en.webp) | ![Support dialog](../images/market/support.en.webp) |
+
+![Dark theme](../images/market/dark.en.webp)
+
 ## ช่วยแก้ปัญหาอะไร
 
 เมื่อองค์กรนำ DSH ไปใช้งาน การสร้างแบรนด์ ทางเข้าสู่ระบบ และปลายทางการซิงค์มักถูกจัดการโดยเซิร์ฟเวอร์ CRM แทนที่จะให้พนักงานแต่ละคนกรอกซ้ำในทุกเครื่อง DSH Customizer เพิ่มศูนย์การตั้งค่าไว้ใน **ปลั๊กอิน → DSH Customizer → การตั้งค่า** ผู้ดูแลระบบสามารถกรอก URL bootstrap ของเซิร์ฟเวอร์และดูตัวอย่างการตั้งค่า หรือกำหนดค่าแบรนด์และอินเทอร์เฟซด้วยตนเองเมื่อไม่มีเซิร์ฟเวอร์ แหล่งที่มาของการตั้งค่าทั้งสองแบบใช้ได้เพียงแบบเดียวและจะไม่ถูกรวมเข้าด้วยกัน
