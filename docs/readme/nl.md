@@ -1,0 +1,79 @@
+# DSH Customizer · dsh-customizer
+
+**Een visueel configuratiecentrum voor DeepSeek Harness: voorzie DSH van een CRM-merk met naam, logo, accountingang en optionele login-/synchronisatie-endpoints. Het ondersteunt door de server beheerde configuratie, lokale handmatige instellingen, beheerde lokale afbeeldingen en een openbaar integratiedocument dat serveragenten rechtstreeks kunnen lezen.**
+
+[简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+
+`@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
+
+## Wat het oplost
+
+Wanneer een organisatie DSH implementeert, worden branding, de login-ingang en synchronisatie-endpoints meestal beheerd door de CRM-server in plaats van op elke machine door elke medewerker te worden ingevuld. DSH Customizer voegt een configuratiecentrum toe onder **Plug-ins → DSH Customizer → Instellingen**. Een implementatiebeheerder kan een server-bootstrap-URL invoeren en de configuratie ervan bekijken, of het merk en de interface handmatig instellen als er geen server is. De twee bronnen sluiten elkaar uit en worden nooit samengevoegd.
+
+## Functies
+
+- **Door de server beheerde configuratie**: voer de volledige bootstrap-URL in; de plug-in haalt een contract-1.x-respons op, valideert deze, toont een voorbeeld en slaat pas op na bevestiging. Bij fouten wordt de reden getoond en wordt er nooit stil teruggevallen op handmatige instellingen.
+- **Handmatige instelling**: merknaam, paginatitel, logo/favicon, accountingang linksonder, zichtbaarheid van officiële accountinstellingen, synchronisatie-interval en optionele OAuth-/entitlements-endpoints. Merk- en interface-instellingen kunnen nog steeds worden opgeslagen wanneer de login- en synchronisatie-endpoints onvolledig zijn.
+- **Beheerde lokale afbeeldingen**: PNG/JPEG/WebP-logo's en PNG/ICO/statische SVG-favicons. De Host controleert formaat, afmetingen en grootte, slaat de inhoud op in de gegevensmap van de plug-in op basis van een inhoudshash en slaat in de configuratie alleen een `asset:<id>`-verwijzing op — nooit het oorspronkelijke lokale pad.
+- **Openbare URL van het integratiedocument**: de sectie “Documentatie voor serverintegratie” toont één openbaar gepubliceerde document-URL met **Documentatie-URL kopiëren** en **Documentatie openen**. Een serveragent kan die URL lezen om de integratiegids, het volledige contract en OpenAPI te bereiken; de pagina kopieert niet langer de volledige prompt of relatieve paden in de plug-ininstallatiemap.
+- **Thema en beweging**: de pagina gebruikt DSH-thematokens `--dsw-alias-*` en volgt de lichte/donkere thema's van DSH. Tabbladen hebben een duidelijke geselecteerde status met een schuif-/fade-overgang die de systeemvoorkeur voor minder beweging respecteert.
+- **19 UI-talen**: volgt de actieve DSH-locale: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; Arabisch gebruikt een RTL-lay-out.
+- **Steun het project**: een footer-item toont versie, projecthomepage, npm-pakket, QQ-groep en donatie-QR-codes.
+- **Veilig opslaan**: configuratie wordt alleen opgeslagen via DSH `configEditor`. Host-API-routes luisteren alleen op loopback en controleren de oorsprong van het verzoek.
+
+## Installatie
+
+Zoek na publicatie in de DSH-plug-inmarktplaats naar `DSH Customizer` of `@laraveladmin/dsh-customizer`. U kunt ook de `market/index.json` van deze repository als aangepaste indexbron toevoegen en daar zoeken.
+
+Vraag een agent om de plug-in te installeren:
+
+```text
+plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
+```
+
+Voor een lokale checkout tijdens ontwikkeling kiest u deze map in **Plug-ins → Plug-in toevoegen**, of roept u `install_bundle` van `plugin_manager` aan met het absolute mappad. Open daarna **Plug-ins → DSH Customizer → Instellingen**. Bewerk nooit handmatig de `package.json` of `cordis.patch.yml` van het profiel.
+
+## Gebruik
+
+1. Plak in **Serverconfiguratie** de volledige bootstrap-URL van uw CRM-server, klik op **Verifiëren en laden**, bekijk het voorbeeld en klik op **Configuratie toepassen**.
+2. Zonder server schakelt u over naar **Handmatige instelling**, voert u een merknaam in en slaat u op. Vul indien nodig het logo, de favicon, de accountingang, het synchronisatie-interval en volledige login-/synchronisatie-endpoints in.
+3. Kopieer in **Documentatie voor serverintegratie** de openbare document-URL en stuur deze naar uw serveragent. Het document verwijst naar het volledige contract en OpenAPI.
+4. Gebruik **Configuratie verwijderen** in de sectie voor de actieve configuratie en bevestig om de configuratie te verwijderen. Verwijderen ruimt plug-incache, beheerde afbeeldingen en latere plug-instatus op en laat native DSH-accounts ongemoeid.
+
+## Serverintegratie
+
+Openbare integratiegids (beschikbaar na publicatie van `@laraveladmin/dsh-customizer@0.1.0`):
+
+`https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.0/lib/SERVER_AGENT_GUIDE.md`
+
+De gids bevat openbare links met vastgezette versie naar het volledige contract en OpenAPI. Serverimplementaties mogen niet vertrouwen op lokale paden in de plug-ininstallatiemap; het openbare contract en OpenAPI zijn de enige bron van waarheid.
+
+## Huidige omvang (0.1.x)
+
+Deze release implementeert het configuratiecentrum, validatie/voorbeeld van server-bootstrap, handmatige instellingen, beheerde lokale afbeeldingen, verwijderen van configuratie, openbare documentatie-URL, ondersteuningsitem en de volledig meertalige interface. **Nog niet geïmplementeerd**: OAuth-login en tokenopslag, entitlements-synchronisatie, modelroutering en standaardmodellen, dynamisch koppelen van MCP, levering van skills, merkweergave en toepassing van de zichtbaarheid van de account-UI. Beschouw deze geplande mogelijkheden niet als al beschikbaar in deze release.
+
+## Ontwikkeling
+
+```bash
+pnpm install
+pnpm run build       # bouw lib/client.js en de openbare gids lib/SERVER_AGENT_GUIDE.md
+pnpm run check:lines # met de hand geschreven codebestanden moeten <= 800 regels blijven
+pnpm test            # Node-testrunner
+pnpm run verify      # build + regellengtecontrole + tests
+pnpm run index       # bouw market/index.json
+pnpm run docs:check  # controleer openbare documentatie-URL's na publicatie
+```
+
+Projectregels staan in [AGENTS.md](../../AGENTS.md), architectuur en mijlpalen in [docs/code-structure.md](../code-structure.md), en release-stappen in [docs/RELEASE.md](../RELEASE.md). Het volledige servercontract staat in [docs/server-api-contract.md](../server-api-contract.md) en [docs/server-api-openapi.yaml](../server-api-openapi.yaml); de bron van de gids is [docs/SERVER_AGENT_GUIDE.md](../SERVER_AGENT_GUIDE.md).
+
+## Steun het project
+
+Als DSH Customizer u helpt, kunt u de auteur trakteren op een koffie. Steun is volledig vrijwillig en heeft nooit invloed op de opensource-licentie, functies of updates.
+
+- QQ-groep: **391528810**
+- [Alipay-QR-code](https://www.laraveladmin.cn/dist/img/alipay.jpg) · [WeChat Pay-QR-code](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)
+- Item in de plug-in: **Project steunen** onderaan de configuratiepagina
+
+## Licentie
+
+MIT © 2026 zhangshiping

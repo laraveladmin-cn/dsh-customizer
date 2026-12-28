@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "DSH Customizer",
+    "zh-hant": "DSH Customizer",
+    "en": "DSH Customizer",
+    "ar": "DSH Customizer",
+    "de": "DSH Customizer",
+    "es": "DSH Customizer",
+    "fr": "DSH Customizer",
+    "hi": "DSH Customizer",
+    "id": "DSH Customizer",
+    "it": "DSH Customizer",
+    "ja": "DSH Customizer",
+    "ko": "DSH Customizer",
+    "nl": "DSH Customizer",
+    "pl": "DSH Customizer",
+    "pt": "DSH Customizer",
+    "ru": "DSH Customizer",
+    "th": "DSH Customizer",
+    "tr": "DSH Customizer",
+    "vi": "DSH Customizer"
+  },
+  "description": {
+    "zh": "为 DeepSeek Harness 提供 CRM 部署配置中心：服务端自动配置或手动设置品牌、Logo、账号入口与同步接口，支持 19 种界面语言和公开接入文档地址。",
+    "zh-hant": "為 DeepSeek Harness 提供 CRM 部署設定中心：伺服器自動設定或手動設定品牌、Logo、帳號入口與同步設定，支援 19 種介面語言和公開串接文件 URL。",
+    "en": "A CRM deployment configuration center for DeepSeek Harness: server-managed bootstrap or manual branding, logos, account entry, and sync settings, with 19 UI languages and a public integration-document URL.",
+    "ar": "مركز إعدادات نشر CRM لـ DeepSeek Harness: تمهيد مُدار من الخادم أو إعداد يدوي للهوية والشعارات ومدخل الحساب وإعدادات المزامنة، مع 19 لغة واجهة وعنوان URL عام لوثيقة التكامل.",
+    "de": "Ein CRM-Bereitstellungskonfigurationszentrum für DeepSeek Harness: serverseitig verwalteter Bootstrap oder manuelles Branding, Logos, Konto-Einstieg und Synchronisierungseinstellungen – mit 19 UI-Sprachen und einer öffentlichen URL für das Integrationsdokument.",
+    "es": "Un centro de configuración de despliegues CRM para DeepSeek Harness: bootstrap gestionado por el servidor o personalización manual de marca, logotipos, acceso a la cuenta y ajustes de sincronización, con 19 idiomas de interfaz y una URL pública del documento de integración.",
+    "fr": "Un centre de configuration de déploiement CRM pour DeepSeek Harness : bootstrap géré par le serveur ou personnalisation manuelle de la marque, des logos, de l'accès au compte et des paramètres de synchronisation, avec 19 langues d'interface et une URL publique de document d'intégration.",
+    "hi": "DeepSeek Harness के लिए CRM डिप्लॉयमेंट कॉन्फ़िगरेशन केंद्र: सर्वर-प्रबंधित bootstrap या मैनुअल ब्रांडिंग, लोगो, अकाउंट प्रवेश बिंदु और सिंक सेटिंग्स, 19 UI भाषाओं और सार्वजनिक इंटीग्रेशन-दस्तावेज़ URL के साथ।",
+    "id": "Pusat konfigurasi deployment CRM untuk DeepSeek Harness: bootstrap terkelola server atau branding manual, logo, entri akun, dan pengaturan sinkronisasi, dengan 19 bahasa UI dan URL dokumen integrasi publik.",
+    "it": "Un centro di configurazione per il deployment CRM di DeepSeek Harness: bootstrap gestito dal server o branding manuale, logo, punto di accesso dell'account e impostazioni di sincronizzazione, con 19 lingue dell'interfaccia e un URL del documento di integrazione pubblico.",
+    "ja": "DeepSeek Harness 向けの CRM デプロイ設定センターです。サーバー管理の bootstrap または手動設定でブランド、Logo、アカウント入口、同期設定を構成でき、19 言語の UI と公開連携ドキュメント URL を備えます。",
+    "ko": "DeepSeek Harness를 위한 CRM 배포 설정 센터입니다. 서버 관리 bootstrap 또는 수동 설정으로 브랜드, Logo, 계정 진입점, 동기화 설정을 구성할 수 있으며, 19개 UI 언어와 공개 연동 문서 URL을 제공합니다.",
+    "nl": "Een CRM-implementatieconfiguratiecentrum voor DeepSeek Harness: door de server beheerde bootstrap of handmatige branding, logo's, accountingang en synchronisatie-instellingen, met 19 UI-talen en een openbare URL van het integratiedocument.",
+    "pl": "Centrum konfiguracji wdrożeń CRM dla DeepSeek Harness: konfiguracja zarządzana przez serwer lub ręczne ustawianie marki, logo, wejścia do konta i synchronizacji, z 19 językami interfejsu i publicznym adresem dokumentacji integracji.",
+    "pt": "Um centro de configuração de implantação de CRM para o DeepSeek Harness: bootstrap gerenciado pelo servidor ou configuração manual de marca, logos, entrada da conta e sincronização, com 19 idiomas de interface e uma URL pública do documento de integração.",
+    "ru": "Центр конфигурации CRM-развёртывания для DeepSeek Harness: управляемая сервером загрузка или ручная настройка бренда, логотипов, входа в аккаунт и синхронизации, с 19 языками интерфейса и публичной ссылкой на документ интеграции.",
+    "th": "ศูนย์การตั้งค่าการปรับใช้ CRM สำหรับ DeepSeek Harness: ตั้งค่าผ่าน bootstrap จากเซิร์ฟเวอร์ หรือกำหนดแบรนด์ โลโก้ รายการบัญชี และการซิงค์ด้วยตนเอง รองรับอินเทอร์เฟซ 19 ภาษาและ URL เอกสารการเชื่อมต่อสาธารณะ",
+    "tr": "DeepSeek Harness için CRM dağıtım yapılandırma merkezi: sunucu yönetimli bootstrap veya manuel marka, logo, hesap girişi ve senkronizasyon ayarları; 19 arayüz dili ve herkese açık bir entegrasyon belgesi URL'si.",
+    "vi": "Trung tâm cấu hình triển khai CRM cho DeepSeek Harness: cấu hình bootstrap từ máy chủ hoặc thiết lập thủ công thương hiệu, logo, mục tài khoản và đồng bộ, với 19 ngôn ngữ giao diện và URL tài liệu tích hợp công khai."
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "en": "Interface",
+          "zh": "界面"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "@laraveladmin/dsh-customizer",
+      "title": {
+        "zh": "DSH Customizer",
+        "zh-hant": "DSH Customizer",
+        "en": "DSH Customizer",
+        "ar": "DSH Customizer",
+        "de": "DSH Customizer",
+        "es": "DSH Customizer",
+        "fr": "DSH Customizer",
+        "hi": "DSH Customizer",
+        "id": "DSH Customizer",
+        "it": "DSH Customizer",
+        "ja": "DSH Customizer",
+        "ko": "DSH Customizer",
+        "nl": "DSH Customizer",
+        "pl": "DSH Customizer",
+        "pt": "DSH Customizer",
+        "ru": "DSH Customizer",
+        "th": "DSH Customizer",
+        "tr": "DSH Customizer",
+        "vi": "DSH Customizer"
+      },
+      "description": {
+        "zh": "为 DeepSeek Harness 提供 CRM 部署配置中心：服务端自动配置或手动设置品牌、Logo、账号入口与同步接口，支持 19 种界面语言和公开接入文档地址。",
+        "zh-hant": "為 DeepSeek Harness 提供 CRM 部署設定中心：伺服器自動設定或手動設定品牌、Logo、帳號入口與同步設定，支援 19 種介面語言和公開串接文件 URL。",
+        "en": "A CRM deployment configuration center for DeepSeek Harness: server-managed bootstrap or manual branding, logos, account entry, and sync settings, with 19 UI languages and a public integration-document URL.",
+        "ar": "مركز إعدادات نشر CRM لـ DeepSeek Harness: تمهيد مُدار من الخادم أو إعداد يدوي للهوية والشعارات ومدخل الحساب وإعدادات المزامنة، مع 19 لغة واجهة وعنوان URL عام لوثيقة التكامل.",
+        "de": "Ein CRM-Bereitstellungskonfigurationszentrum für DeepSeek Harness: serverseitig verwalteter Bootstrap oder manuelles Branding, Logos, Konto-Einstieg und Synchronisierungseinstellungen – mit 19 UI-Sprachen und einer öffentlichen URL für das Integrationsdokument.",
+        "es": "Un centro de configuración de despliegues CRM para DeepSeek Harness: bootstrap gestionado por el servidor o personalización manual de marca, logotipos, acceso a la cuenta y ajustes de sincronización, con 19 idiomas de interfaz y una URL pública del documento de integración.",
+        "fr": "Un centre de configuration de déploiement CRM pour DeepSeek Harness : bootstrap géré par le serveur ou personnalisation manuelle de la marque, des logos, de l'accès au compte et des paramètres de synchronisation, avec 19 langues d'interface et une URL publique de document d'intégration.",
+        "hi": "DeepSeek Harness के लिए CRM डिप्लॉयमेंट कॉन्फ़िगरेशन केंद्र: सर्वर-प्रबंधित bootstrap या मैनुअल ब्रांडिंग, लोगो, अकाउंट प्रवेश बिंदु और सिंक सेटिंग्स, 19 UI भाषाओं और सार्वजनिक इंटीग्रेशन-दस्तावेज़ URL के साथ।",
+        "id": "Pusat konfigurasi deployment CRM untuk DeepSeek Harness: bootstrap terkelola server atau branding manual, logo, entri akun, dan pengaturan sinkronisasi, dengan 19 bahasa UI dan URL dokumen integrasi publik.",
+        "it": "Un centro di configurazione per il deployment CRM di DeepSeek Harness: bootstrap gestito dal server o branding manuale, logo, punto di accesso dell'account e impostazioni di sincronizzazione, con 19 lingue dell'interfaccia e un URL del documento di integrazione pubblico.",
+        "ja": "DeepSeek Harness 向けの CRM デプロイ設定センターです。サーバー管理の bootstrap または手動設定でブランド、Logo、アカウント入口、同期設定を構成でき、19 言語の UI と公開連携ドキュメント URL を備えます。",
+        "ko": "DeepSeek Harness를 위한 CRM 배포 설정 센터입니다. 서버 관리 bootstrap 또는 수동 설정으로 브랜드, Logo, 계정 진입점, 동기화 설정을 구성할 수 있으며, 19개 UI 언어와 공개 연동 문서 URL을 제공합니다.",
+        "nl": "Een CRM-implementatieconfiguratiecentrum voor DeepSeek Harness: door de server beheerde bootstrap of handmatige branding, logo's, accountingang en synchronisatie-instellingen, met 19 UI-talen en een openbare URL van het integratiedocument.",
+        "pl": "Centrum konfiguracji wdrożeń CRM dla DeepSeek Harness: konfiguracja zarządzana przez serwer lub ręczne ustawianie marki, logo, wejścia do konta i synchronizacji, z 19 językami interfejsu i publicznym adresem dokumentacji integracji.",
+        "pt": "Um centro de configuração de implantação de CRM para o DeepSeek Harness: bootstrap gerenciado pelo servidor ou configuração manual de marca, logos, entrada da conta e sincronização, com 19 idiomas de interface e uma URL pública do documento de integração.",
+        "ru": "Центр конфигурации CRM-развёртывания для DeepSeek Harness: управляемая сервером загрузка или ручная настройка бренда, логотипов, входа в аккаунт и синхронизации, с 19 языками интерфейса и публичной ссылкой на документ интеграции.",
+        "th": "ศูนย์การตั้งค่าการปรับใช้ CRM สำหรับ DeepSeek Harness: ตั้งค่าผ่าน bootstrap จากเซิร์ฟเวอร์ หรือกำหนดแบรนด์ โลโก้ รายการบัญชี และการซิงค์ด้วยตนเอง รองรับอินเทอร์เฟซ 19 ภาษาและ URL เอกสารการเชื่อมต่อสาธารณะ",
+        "tr": "DeepSeek Harness için CRM dağıtım yapılandırma merkezi: sunucu yönetimli bootstrap veya manuel marka, logo, hesap girişi ve senkronizasyon ayarları; 19 arayüz dili ve herkese açık bir entegrasyon belgesi URL'si.",
+        "vi": "Trung tâm cấu hình triển khai CRM cho DeepSeek Harness: cấu hình bootstrap từ máy chủ hoặc thiết lập thủ công thương hiệu, logo, mục tài khoản và đồng bộ, với 19 ngôn ngữ giao diện và URL tài liệu tích hợp công khai."
+      },
+      "icon": "https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer/icon.svg",
+      "author": "laraveladmin",
+      "homepage": "https://github.com/laraveladmin-cn/dsh-customizer#readme",
+      "repository": {
+        "url": "https://github.com/laraveladmin-cn/dsh-customizer.git"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "customizer",
+          "crm",
+          "branding",
+          "deployment-configuration",
+          "i18n"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798452982,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}

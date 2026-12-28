@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Customizer",
+    "description": "DeepSeek Harness를 위한 CRM 배포 설정 센터입니다. 서버 관리 bootstrap 또는 수동 설정으로 브랜드, Logo, 계정 진입점, 동기화 설정을 구성할 수 있으며, 19개 UI 언어와 공개 연동 문서 URL을 제공합니다.",
+    "detail": "docs/DETAIL.ko.md"
+  }
+}

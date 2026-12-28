@@ -1,0 +1,84 @@
+{
+  "name": "@laraveladmin/dsh-customizer",
+  "version": "0.1.0",
+  "description": "CRM branding and deployment configuration for DeepSeek Harness",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "customizer",
+    "crm",
+    "branding",
+    "deployment-configuration",
+    "i18n"
+  ],
+  "license": "MIT",
+  "author": "laraveladmin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laraveladmin-cn/dsh-customizer.git"
+  },
+  "homepage": "https://github.com/laraveladmin-cn/dsh-customizer#readme",
+  "bugs": {
+    "url": "https://github.com/laraveladmin-cn/dsh-customizer/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/host",
+    "src/shared",
+    "lib",
+    "locale/*.json",
+    "market",
+    "docs/DETAIL*.md",
+    "docs/readme",
+    "docs/SERVER_AGENT_GUIDE.md",
+    "docs/server-api-contract.md",
+    "docs/server-api-openapi.yaml",
+    "docs/RELEASE.md",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-docs.mjs && node scripts/build-client.mjs",
+    "check:lines": "node scripts/check-lines.mjs",
+    "docs:check": "node scripts/check-public-docs.mjs",
+    "index": "node scripts/build-index.mjs",
+    "index:check": "node scripts/build-index.mjs --check",
+    "test": "node --test test/shared/*.test.js test/host/*.test.js test/client/*.test.js test/market/*.test.js",
+    "verify": "pnpm run build && pnpm run check:lines && pnpm run index:check && pnpm test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

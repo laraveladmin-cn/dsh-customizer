@@ -1,0 +1,7 @@
+- insert:
+    - id: dsh-customizer
+      name: '@laraveladmin/dsh-customizer'
+      config:
+        serviceUrl: ''
+        trustedOrigins: []
+        manual: {}

@@ -1,0 +1,166 @@
+import {
+  API_BASE,
+  ASSET_PATH,
+  MAX_IMAGE_BYTES,
+} from '../shared/constants.js'
+import { HttpError, isTrustedRequest, readBody, readJson, sendBytes, sendJson } from './http.js'
+import { uploadAsset, readAsset } from './asset-service.js'
+
+function allowMethods(req, res, methods) {
+  if (methods.includes(req.method)) return true
+  res.setHeader('allow', methods.join(', '))
+  sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED' } })
+  return false
+}
+
+function guarded(handler, logger) {
+  return async (req, res) => {
+    if (!isTrustedRequest(req)) {
+      sendJson(res, 403, { ok: false, error: { code: 'FORBIDDEN' } })
+      return
+    }
+    try {
+      await handler(req, res)
+    } catch (error) {
+      if (error instanceof HttpError) {
+        sendJson(res, error.status, { ok: false, error: { code: error.code, ...error.extra } })
+        return
+      }
+      logger?.warn?.(`[dsh-customizer] route failed (${error?.code || 'error'})`)
+      if (!res.headersSent) sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR' } })
+    }
+  }
+}
+
+function urlOf(req) {
+  return new URL(req.url || '/', 'http://localhost')
+}
+
+/**
+ * Build all routes. `guideFile` is the packaged markdown prompt, so the UI
+ * always copies the same source the docs use.
+ */
+export function createRoutes({ service, dataDir, getDocs, getAttachments, logger = console }) {
+  const routes = []
+
+  routes.push({
+    name: 'dsh-customizer-api-state',
+    kind: 'exact',
+    path: `${API_BASE}/api/state`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['GET'])) return
+      const acceptLanguage = String(req.headers?.['accept-language'] || '')
+      const state = await service.getState(acceptLanguage)
+      sendJson(res, 200, { ok: true, ...state })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-bootstrap',
+    kind: 'exact',
+    path: `${API_BASE}/api/bootstrap`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      const body = await readJson(req, 64 * 1024)
+      const acceptLanguage = String(req.headers?.['accept-language'] || '')
+      const result = await service.previewBootstrap({
+        serviceUrl: body.serviceUrl,
+        trustedOrigins: body.trustedOrigins,
+        acceptLanguage,
+      })
+      sendJson(res, 200, { ok: true, ...result })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-config',
+    kind: 'exact',
+    path: `${API_BASE}/api/config`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      const body = await readJson(req, 128 * 1024)
+      const acceptLanguage = String(req.headers?.['accept-language'] || '')
+      let result
+      if (body.action === 'apply-server') {
+        result = await service.applyServer({
+          serviceUrl: body.serviceUrl,
+          trustedOrigins: body.trustedOrigins,
+          acceptLanguage,
+        })
+      } else if (body.action === 'apply-manual') {
+        result = await service.applyManual({ manual: body.manual })
+      } else if (body.action === 'remove') {
+        result = await service.removeConfig()
+      } else {
+        throw new HttpError(400, 'UNKNOWN_ACTION')
+      }
+      sendJson(res, 200, { ok: true, ...result })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-assets',
+    kind: 'exact',
+    path: `${API_BASE}/api/assets`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      const url = urlOf(req)
+      const kind = url.searchParams.get('kind') || ''
+      const name = url.searchParams.get('name') || 'image'
+      let bytes
+      try {
+        bytes = await readBody(req, MAX_IMAGE_BYTES)
+      } catch (error) {
+        if (error instanceof HttpError && error.code === 'BODY_TOO_LARGE') throw new HttpError(413, 'IMAGE_TOO_LARGE')
+        throw error
+      }
+      const result = await uploadAsset({
+        dataDir,
+        bytes,
+        kind,
+        name,
+        attachments: getAttachments?.(),
+      })
+      if (!result.ok) throw new HttpError(400, result.code)
+      sendJson(res, 200, { ok: true, ref: result.ref, asset: result.asset })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-docs',
+    kind: 'exact',
+    path: `${API_BASE}/api/docs`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['GET'])) return
+      const docs = typeof getDocs === 'function' ? getDocs() : null
+      sendJson(res, 200, {
+        ok: true,
+        url: typeof docs?.url === 'string' ? docs.url : null,
+        version: typeof docs?.version === 'string' ? docs.version : null,
+      })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-assets',
+    kind: 'prefix',
+    path: ASSET_PATH,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['GET'])) return
+      const pathname = urlOf(req).pathname
+      const id = pathname.startsWith(`${ASSET_PATH}/`) ? pathname.slice(ASSET_PATH.length + 1) : ''
+      if (!/^[a-f0-9]{64}$/.test(id)) throw new HttpError(404, 'ASSET_NOT_FOUND')
+      const asset = await readAsset(dataDir, id)
+      if (!asset) throw new HttpError(404, 'ASSET_NOT_FOUND')
+      sendBytes(res, asset.bytes, asset.meta.mime)
+    }, logger),
+  })
+
+  return routes
+}

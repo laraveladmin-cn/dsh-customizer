@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH Customizer",
+    "description": "为 DeepSeek Harness 提供 CRM 部署配置中心：服务端自动配置或手动设置品牌、Logo、账号入口与同步接口，支持 19 种界面语言和公开接入文档地址。",
+    "detail": "docs/DETAIL.md"
+  }
+}

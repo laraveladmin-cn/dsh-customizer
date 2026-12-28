@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DSH Customizer · 配置演示</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fa;
+      --bg-glow: #e7efff;
+      --topbar-bg: rgba(255, 255, 255, .86);
+      --surface: #ffffff;
+      --surface-soft: #f8faff;
+      --text: #1a2437;
+      --text-2: #536075;
+      --text-3: #7c889c;
+      --border: #dde4f0;
+      --border-strong: #c7d3e5;
+      --accent: #2f66e8;
+      --accent-hover: #2455c9;
+      --accent-soft: #eaf1ff;
+      --accent-ink: #234ca9;
+      --success: #086b4b;
+      --success-soft: #e8f7ef;
+      --success-border: #b8dfcb;
+      --warn: #9a5700;
+      --warn-soft: #fff4e4;
+      --warn-border: #ecd0a0;
+      --danger: #b42318;
+      --danger-soft: #fff0ef;
+      --danger-border: #f0c3bf;
+      --shadow: 0 18px 48px rgba(28, 52, 102, .09);
+      --toast-bg: #1e293b;
+      --toast-text: #ffffff;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e131c;
+      --bg-glow: #1a2944;
+      --topbar-bg: rgba(18, 24, 35, .88);
+      --surface: #161d2a;
+      --surface-soft: #1c2534;
+      --text: #e7edf8;
+      --text-2: #a7b4c8;
+      --text-3: #7f8da3;
+      --border: #283348;
+      --border-strong: #3a4861;
+      --accent: #4f7cf0;
+      --accent-hover: #6b92f7;
+      --accent-soft: #1d2c4b;
+      --accent-ink: #b3c8ff;
+      --success: #5fd3a3;
+      --success-soft: #123227;
+      --success-border: #21553f;
+      --warn: #f0b866;
+      --warn-soft: #362713;
+      --warn-border: #5b421f;
+      --danger: #ff9389;
+      --danger-soft: #3a1f20;
+      --danger-border: #5e2d2d;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .35);
+      --toast-bg: #e7edf8;
+      --toast-text: #151b26;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font-family: var(--font);
+      font-size: 14px; line-height: 1.55;
+      background: radial-gradient(760px 280px at 80% -80px, var(--bg-glow), transparent 70%), var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar { border-bottom: 1px solid var(--border); background: var(--topbar-bg); backdrop-filter: blur(12px); }
+    .topbar-inner { max-width: 860px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px; background: linear-gradient(145deg, #3268ef, #7c4ce7); }
+    .brand strong { display: block; font-size: 14px; line-height: 1.25; }
+    .brand small { display: block; color: var(--text-3); font-size: 11px; }
+    .demo-controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 6px; }
+    .demo-controls label { color: var(--text-3); font-size: 12px; white-space: nowrap; }
+    .topbar select { border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); padding: 6px 26px 6px 9px; font-size: 12px; max-width: 280px; }
+    .topbar select:disabled { opacity: .5; cursor: not-allowed; }
+    .page { max-width: 860px; margin: 0 auto; padding: 22px 20px 32px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 30px 34px 28px; }
+    .mode-tabs { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin-bottom: 24px; padding: 4px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); }
+    .mode-tab { border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-2); padding: 7px 15px; font-size: 13px; font-weight: 650; line-height: 1.3; }
+    .mode-tab:hover { color: var(--text); }
+    .mode-tab[aria-selected="true"] { border-color: var(--border); background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(29, 55, 110, .06); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .eyebrow { margin: 0 0 6px; color: var(--text-3); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 26px; line-height: 1.25; letter-spacing: -.025em; }
+    .lede { margin: 9px 0 0; color: var(--text-2); max-width: 60ch; font-size: 13px; }
+    .guide { margin-top: 15px; }
+    .guide summary { cursor: pointer; color: var(--text-2); font-size: 12px; font-weight: 650; width: fit-content; }
+    .guide summary:hover { color: var(--text); }
+    .guide ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 12px; line-height: 1.7; }
+    .guide li + li { margin-top: 3px; }
+    .status { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 9px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-2); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .status.ok { border-color: var(--success-border); background: var(--success-soft); color: var(--success); }
+    .status.warn { border-color: var(--warn-border); background: var(--warn-soft); color: var(--warn); }
+    .status.error { border-color: var(--danger-border); background: var(--danger-soft); color: var(--danger); }
+    .field-label { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 27px 0 7px; font-size: 13px; font-weight: 700; }
+    .field .field-label { margin: 0 0 7px; }
+    .required { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger-border); border-radius: 999px; padding: 1px 6px; font-size: 10px; font-weight: 700; }
+    .optional { color: var(--text-3); font-size: 11px; font-weight: 500; }
+    input[type="url"], input[type="text"], input[type="number"], .field-select {
+      width: 100%; min-height: 42px; border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 9px 11px; color: var(--text); background: var(--surface-soft); font-size: 13px;
+    }
+    .field-select { max-width: none; }
+    #service-url { min-height: 46px; border-radius: 11px; padding: 10px 12px; font-family: var(--mono); }
+    .input-row { display: flex; align-items: stretch; gap: 8px; }
+    .input-row input { flex: 1; min-width: 0; }
+    .input-row .btn { flex: none; }
+    .local-file { display: flex; align-items: center; gap: 10px; margin-top: 9px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-soft); }
+    .local-file img { width: 40px; height: 40px; flex: none; object-fit: contain; border: 1px solid var(--border); border-radius: 7px; background: #fff; }
+    .local-file-meta { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+    .local-file-meta strong { font-size: 12px; overflow-wrap: anywhere; }
+    .local-file-meta span { color: var(--text-3); font-size: 11px; }
+    .local-file-meta .btn { margin-left: auto; }
+    input[type="url"]:focus, input[type="text"]:focus, input[type="number"]:focus, .field-select:focus, textarea:focus {
+      outline: 0; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-soft); }
+    input::placeholder { color: var(--text-3); opacity: .9; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .hint { color: var(--text-3); font-size: 12px; margin-top: 7px; line-height: 1.65; }
+    .field-error { margin-top: 8px; color: var(--danger); font-size: 12px; font-weight: 600; }
+    .field-error::before { content: "! "; font-weight: 800; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-top: 22px; }
+    .form-grid.tight { margin-top: 16px; }
+    .field { min-width: 0; }
+    .check { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0 0; font-size: 13px; line-height: 1.45; }
+    .check input { margin: 3px 0 0; flex: none; accent-color: var(--accent); }
+    .check small { display: block; margin-top: 2px; color: var(--text-3); font-size: 11.5px; font-weight: 400; }
+    .advanced { border-top: 1px solid var(--border); margin-top: 19px; padding-top: 13px; }
+    .advanced summary { cursor: pointer; color: var(--text-2); font-size: 12px; font-weight: 650; }
+    .advanced-body { margin-top: 10px; }
+    .advanced-body .field + .field { margin-top: 14px; }
+    .auth-head { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); font-size: 13px; }
+    .auth-head .btn { margin-left: auto; }
+    textarea { width: 100%; min-height: 64px; resize: vertical; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; background: var(--surface-soft); color: var(--text); font-family: var(--mono); font-size: 12px; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 21px; }
+    .btn { min-height: 38px; border: 1px solid transparent; border-radius: 9px; padding: 7px 14px; font-size: 13px; font-weight: 650; line-height: 1.2; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 5px 13px rgba(47,102,232,.2); }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.secondary { border-color: var(--border); background: var(--surface-soft); color: var(--text); }
+    .btn.secondary:hover { background: var(--surface); border-color: var(--border-strong); }
+    .btn.ghost { background: transparent; color: var(--text-2); }
+    .btn.ghost:hover { background: var(--surface-soft); color: var(--text); }
+    .btn.danger { background: transparent; border-color: var(--danger-border); color: var(--danger); }
+    .btn.danger:hover { background: var(--danger-soft); }
+    .btn.small { min-height: 30px; padding: 4px 9px; font-size: 12px; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .notice { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-2); font-size: 12.5px; }
+    .notice.info { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-ink); }
+    .notice.warn { border-color: var(--warn-border); background: var(--warn-soft); color: var(--warn); }
+    .notice.danger { border-color: var(--danger-border); background: var(--danger-soft); color: var(--danger); }
+    .notice strong { display: block; color: inherit; font-size: 12.5px; margin-bottom: 1px; }
+    .source { margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 11.5px; display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: center; }
+    .source::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px var(--success-soft); flex: none; }
+    .source code { color: var(--text-2); overflow-wrap: anywhere; }
+    .brand-row { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding: 15px 16px; border: 1px solid var(--border); background: var(--surface-soft); border-radius: 12px; }
+    .brand-mark { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; color: white; font-weight: 800; font-size: 19px; background: linear-gradient(145deg, #3268ef, #7c4ce7); }
+    .brand-mark.fallback { border: 1px dashed var(--border-strong); background: var(--surface); color: var(--text-2); }
+    .brand-mark.has-image { overflow: hidden; border: 1px solid var(--border); background: #fff; }
+    .brand-mark.has-image img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-info { min-width: 0; }
+    .brand-info strong { display: block; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+    .brand-info span { display: block; color: var(--text-3); font-size: 12px; margin-top: 2px; }
+    .facts { margin: 15px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+    .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .facts dt { color: var(--text-2); }
+    .facts dd { margin: 0; font-weight: 650; text-align: right; }
+    .tag { display: inline-block; border-radius: 5px; padding: 1px 7px; border: 1px solid var(--border); background: var(--surface-soft); font-size: 11.5px; font-weight: 650; }
+    .tag.custom { border-color: var(--accent-soft); background: var(--accent-soft); color: var(--accent-ink); }
+    .tag.hidden { border-color: var(--warn-border); background: var(--warn-soft); color: var(--warn); }
+    .tag.visible { border-color: var(--success-border); background: var(--success-soft); color: var(--success); }
+    .error-title { color: var(--danger); }
+    .help { margin-top: 17px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); color: var(--text-2); font-size: 12.5px; }
+    .help strong { display: block; margin-bottom: 2px; font-size: 11px; color: var(--text-3); letter-spacing: .06em; text-transform: uppercase; }
+    .technical { margin-top: 15px; border-top: 1px solid var(--border); padding-top: 11px; }
+    .technical summary { color: var(--text-3); font-size: 12px; cursor: pointer; }
+    .technical pre { margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-soft); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11.5px; line-height: 1.6; }
+    .loading { padding: 42px 0 34px; text-align: center; }
+    .spinner { width: 28px; height: 28px; margin: 0 auto 15px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading h2 { margin: 0 0 4px; font-size: 19px; }
+    .loading p { margin: 0; color: var(--text-3); font-size: 12.5px; }
+    .confirm { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 15px; padding: 11px 13px; border: 1px solid var(--danger-border); border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 12px; }
+    .confirm p { margin: 0; }
+    .footnote { margin: 16px 2px 0; color: var(--text-3); font-size: 11px; line-height: 1.7; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; }
+    .footnote a { color: var(--accent); }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--toast-bg); color: var(--toast-text); border-radius: 9px; padding: 9px 14px; font-size: 12px; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,.2); z-index: 10; max-width: calc(100vw - 32px); text-align: center; }
+    .toast[hidden] { display: none; }
+    @media (max-width: 700px) {
+      .topbar-inner { padding: 11px 14px; align-items: flex-start; }
+      .demo-controls { flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+      .demo-controls label { display: none; }
+      .topbar select { max-width: 150px; font-size: 11px; }
+      .page { padding: 15px 13px 26px; }
+      .card { padding: 22px 18px 21px; border-radius: 15px; }
+      .mode-tabs { width: 100%; }
+      .mode-tab { flex: 1; padding: 8px 7px; font-size: 12.5px; }
+      h1 { font-size: 22px; }
+      .form-grid { grid-template-columns: 1fr; gap: 14px; }
+      .input-row { flex-wrap: wrap; }
+      .input-row .btn { width: 100%; }
+      .local-file-meta .btn { margin-left: 0; }
+      .facts { grid-template-columns: 1fr; gap: 0; }
+      .card-head { gap: 10px; }
+      .footnote { flex-direction: column; }
+      .brand-row { align-items: flex-start; }
+      .auth-head .btn { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">C</div>
+        <div><strong>DSH Customizer</strong><small data-i18n="app.subtitle">配置界面演示</small></div>
+      </div>
+      <div class="demo-controls">
+        <label for="demoTheme" data-i18n="demo.theme">DSH 主题</label>
+        <select id="demoTheme" aria-label="DSH 主题">
+          <option value="light" data-i18n="theme.light">浅色</option>
+          <option value="dark" data-i18n="theme.dark">深色</option>
+        </select>
+        <label for="demoLocale" data-i18n="demo.locale">DSH 语言</label>
+        <select id="demoLocale" aria-label="DSH 语言">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="en">English</option>
+        </select>
+        <label for="scenario" data-i18n="demo.scenario">演示场景</label>
+        <select id="scenario" aria-label="演示场景"></select>
+        <button id="resetDemo" class="btn ghost small" type="button" data-i18n="action.reset">重置</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="app"></div>
+    <div class="footnote">
+      <span data-i18n="footnote.demo">这是静态演示，所有数据为模拟，不访问网络，也不修改 DSH profile。</span>
+      <span><a href="../server-api-contract.md" data-i18n="footnote.contract">接口契约</a> · <a href="../server-api-openapi.yaml">OpenAPI</a></span>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+const I18N = {
+  "zh-CN": {
+    "app.title": "DSH Customizer · 配置演示",
+    "app.subtitle": "配置界面演示",
+    "demo.theme": "DSH 主题",
+    "theme.light": "浅色",
+    "theme.dark": "深色",
+    "demo.locale": "DSH 语言",
+    "demo.scenario": "演示场景",
+    "action.reset": "重置",
+    "footnote.demo": "这是静态演示，所有数据为模拟，不访问网络，也不修改 DSH profile。",
+    "footnote.contract": "接口契约",
+    "scenario.group.success": "成功场景",
+    "scenario.group.warning": "警告",
+    "scenario.group.error": "配置错误",
+    "scenario.group.network": "网络 / 响应错误",
+    "scenario.success.title": "正常配置 · 定制 CRM 账号",
+    "scenario.dsh.title": "正常配置 · DSH 原生账号",
+    "scenario.update.title": "服务端配置有更新",
+    "scenario.logo-warning.title": "Logo 加载失败（可继续）",
+    "scenario.missing-field.title": "缺少必填字段",
+    "scenario.bad-version.title": "契约版本不兼容",
+    "scenario.untrusted-origin.title": "跨源地址未授权",
+    "scenario.timeout.title": "服务端超时",
+    "scenario.bad-json.title": "响应不是合法 JSON",
+    "common.required": "必填",
+    "common.optional": "可选",
+    "common.requiredForLogin": "启用登录时必填",
+    "common.listSeparator": "、",
+    "tab.server": "服务端自动配置",
+    "tab.manual": "手动设置",
+    "status.notConfigured": "未配置",
+    "status.currentServer": "当前：服务端配置",
+    "status.currentManual": "当前：手动配置",
+    "status.notApplied": "未应用",
+    "status.ready": "待应用",
+    "status.active": "已生效",
+    "source.serverActive": "已生效配置",
+    "source.manualActive": "当前生效配置",
+    "source.manualName": "手动设置",
+    "button.verify": "验证并读取配置",
+    "button.fillDemo": "填入演示地址",
+    "button.back": "返回当前配置",
+    "button.apply": "应用配置",
+    "button.editAddress": "修改地址",
+    "button.retry": "重新验证",
+    "button.clearUseManual": "清除服务地址，改用手动配置",
+    "button.refresh": "刷新配置",
+    "button.removeConfig": "移除配置",
+    "button.confirmRemove": "确认移除",
+    "button.cancel": "取消",
+    "button.editConfig": "修改配置",
+    "button.completeLogin": "补齐登录接口",
+    "button.saveApply": "保存并应用",
+    "button.fillSample": "填入示例",
+    "button.fillSampleAuth": "填入示例接口",
+    "button.pickImage": "选择本机图片",
+    "button.remove": "移除",
+    "button.fixTrusted": "将 {origin} 加入 trustedOrigins 并重试",
+    "guide.title": "配置说明",
+    "guide.item1": "服务端地址非空时使用服务端配置；留空时使用手动设置。两种来源不合并，切换来源会清理旧会话并需要重新授权。",
+    "guide.item2": "手动设置可以先只保存品牌和界面；登录与同步接口全部填写后才启用登录。",
+    "guide.item3": "Logo 支持 HTTPS 地址或本机图片（PNG/JPEG/WebP，≤512 KiB，长边 ≤2048 px，宽高比 1:4–4:1）；Favicon 支持 PNG/ICO/静态 SVG。",
+    "guide.item4": "本机图片由 Host 校验并保存为受管素材，不自动扫描本机目录，也不发送到第三方；替换或移除时会清理。Demo 只做当前页面预览，实际插件会持久化。",
+    "guide.item5": "左下角账号入口和官方「账号与余额」设置只控制界面显示，不改变 DSH 账号逻辑。",
+    "guide.item6": "实际插件页面跟随 DSH 的明暗主题与界面语言；Demo 顶部的主题/语言只用于模拟 DSH 环境。",
+    "server.title": "连接 CRM 定制服务",
+    "server.lede": "填写服务端提供的配置引导接口地址。",
+    "server.urlLabel": "配置接口地址",
+    "server.advanced": "高级设置 · 跨源可信来源（trustedOrigins）",
+    "server.trustedPlaceholder": "一般留空。每行一个 origin，例如 https://auth.partner.example",
+    "server.trustedHint": "仅当服务端接口或素材位于其他源时填写。",
+    "server.notice.current": "当前已生效：revision {revision}。应用新地址会替换配置并清理旧环境。",
+    "server.notice.manualActive": "当前生效的是手动配置。填写并应用服务端地址会切换来源、清理旧会话并需要重新授权。",
+    "server.notice.previewReplacing": "应用后会替换当前生效配置。",
+    "server.notice.previewSame": "当前已有生效配置（revision {revision}）。",
+    "server.notice.previewChangedTitle": "应用后将切换部署环境",
+    "server.notice.previewChangedText": "旧环境凭证、模型/MCP/技能和缓存会被清理，需要重新登录。",
+    "server.notice.fromManualTitle": "应用后将切换为服务端配置",
+    "server.notice.fromManualText": "旧的手动配置会话、模型/MCP/技能和缓存会被清理，需要重新授权。",
+    "manual.title": "手动设置品牌与界面",
+    "manual.lede": "没有接口地址时，直接设置品牌、Logo 和界面。",
+    "manual.brandLabel": "品牌名称",
+    "manual.brandPlaceholder": "例如：星桥 CRM 智能助手",
+    "manual.pageTitleLabel": "页面标题",
+    "manual.pageTitlePlaceholder": "留空则使用品牌名称",
+    "manual.imageSource": "图片地址，或选择本机图片",
+    "manual.pickLogoAria": "选择本机 Logo 图片",
+    "manual.pickFaviconAria": "选择本机 Favicon 图片",
+    "manual.localOnly": "本机图片（Demo 仅当前页面）",
+    "manual.imagePreviewLogoAlt": "已选择的 Logo 预览",
+    "manual.imagePreviewFaviconAlt": "已选择的 Favicon 预览",
+    "manual.accountEntry": "左下角账号入口",
+    "manual.accountDsh": "DSH 原生账号",
+    "manual.accountCustom": "定制系统账号",
+    "manual.settingsLabel": "Settings · 账号与余额",
+    "manual.showDsh": "显示 DSH 官方「账号与余额」页",
+    "manual.moreSummary": "更多设置 · 同步周期、登录文案与登录/同步接口（可选）",
+    "manual.syncLabel": "同步周期（秒）",
+    "manual.syncOptional": "可选，默认 300",
+    "manual.loginCopyLabel": "登录页说明文案",
+    "manual.loginCopyPlaceholder": "使用您的 CRM 账号继续",
+    "manual.authHead": "登录与同步接口",
+    "manual.authAllRequired": "全部填写后才启用登录",
+    "manual.authHint": "不填时只应用品牌和界面；只填一部分仍可保存，但登录会禁用。模型/MCP token 不在这里填写，由 CRM 登录后下发。",
+    "manual.moreNote": "完整登录需要 Client ID 和 5 个地址；Scopes 可为空。Demo 未展示明暗两套素材与多语言翻译，实际实现按需求支持。",
+    "manual.notice.existing": "当前已有手动配置。重新保存后会立即替换；修改登录配置会清理旧会话并需要重新授权。",
+    "manual.notice.serverActive": "当前生效的是服务端配置。保存手动配置会切换来源、清除旧会话、模型/MCP/技能和缓存，需要重新授权；两种来源不合并。",
+    "manual.loginMissingTitle": "CRM 登录入口已禁用",
+    "manual.loginMissing": "登录/同步接口缺少：{fields}。补齐并保存后才会启用；当前只应用了品牌与界面。",
+    "manual.loginNotConfigured": "尚未填写登录接口，当前只应用品牌和界面；点击「补齐登录接口」可补填。",
+    "manual.switchedTitle": "已从服务端配置切换为手动配置",
+    "manual.switchedText": "旧会话、模型/MCP/技能和品牌缓存已清理（演示），需要重新授权。",
+    "manual.authChangedTitle": "登录/同步接口已修改",
+    "manual.authChangedText": "旧会话、模型/MCP/技能及相关缓存已清理（演示），需要重新授权；只修改品牌、界面、文案或同步周期不会触发。",
+    "manual.clientPlaceholder": "例如：dsh-customizer-public",
+    "manual.scopesPlaceholder": "例如：customizer:sync",
+    "manual.scopesOptional": "可选，空格分隔",
+    "login.field.clientId": "OAuth Client ID",
+    "login.field.scopes": "授权 Scopes",
+    "login.field.authorizationUrl": "授权端点 authorizationUrl",
+    "login.field.tokenUrl": "令牌端点 tokenUrl",
+    "login.field.revocationUrl": "单 token 撤销端点 revocationUrl",
+    "login.field.sessionRevokeUrl": "退出登录端点 sessionRevokeUrl",
+    "login.field.entitlementsUrl": "能力同步端点 entitlementsUrl",
+    "summary.unnamedBrand": "未命名品牌",
+    "summary.pageTitlePrefix": "页面标题：",
+    "summary.manualLanguage": "默认文案（Demo 未设多语言）",
+    "summary.accountEntry": "左下角账号入口",
+    "summary.accountCustom": "定制 CRM 账号",
+    "summary.accountDsh": "DSH 原生账号",
+    "summary.accountSettings": "Settings · 账号与余额",
+    "summary.show": "显示",
+    "summary.hide": "隐藏",
+    "summary.syncInterval": "同步周期",
+    "summary.seconds": "{n} 秒",
+    "summary.crmLogin": "CRM 登录",
+    "summary.source": "配置来源",
+    "summary.sourceServer": "契约 {contract} · revision {revision}",
+    "summary.sourceManual": "手动配置",
+    "login.configured": "已配置",
+    "login.enabled": "已启用",
+    "login.disabledMissing": "已禁用（缺 {count} 项）",
+    "login.disabledBrandOnly": "已禁用（仅品牌）",
+    "applied.title": "配置已生效",
+    "applied.serverLede": "契约 {contract} · revision {revision} · {time} 应用。",
+    "applied.manualTitle": "手动配置已生效",
+    "applied.manualLede": "{time} 保存 · {status}。",
+    "applied.manualLoginEnabled": "CRM 登录与同步已启用",
+    "applied.manualBrandOnly": "仅品牌与界面生效",
+    "confirm.remove": "移除会清除当前插件部署配置、插件凭证、模型/MCP/技能和缓存；DSH 原生账号与设置不受影响。确认移除？",
+    "refresh.failedTitle": "刷新失败，继续使用上次成功配置",
+    "refresh.staleTitle": "服务端返回了较旧的配置",
+    "refresh.staleMessage": "服务端 revision {version} 低于当前生效的 revision {current}，已忽略。",
+    "toast.applied": "配置已生效：revision {revision}",
+    "toast.appliedFromManual": "已切换为服务端配置：revision {revision}；旧手动会话已清理（演示）",
+    "toast.updated": "配置已更新至 revision {revision}",
+    "toast.latest": "已是最新配置",
+    "toast.reset": "演示已重置",
+    "toast.scenarioChanged": "场景已切换，点击「刷新配置」查看结果",
+    "toast.manualApplied": "手动配置已生效",
+    "toast.manualBrandOnly": "品牌与界面已生效；登录尚未启用",
+    "toast.serverCleanupSuffix": "；已停用服务端配置并清理旧会话（演示）",
+    "toast.manualAuthChanged": "手动配置已生效；登录配置已更改，需要重新授权（演示）",
+    "toast.removed": "配置已移除；DSH 原生账号设置未改动",
+    "toast.manualRemoved": "手动配置已移除；DSH 原生账号设置未改动",
+    "toast.addressCleared": "地址已清除；保存手动配置后完成切换",
+    "loading.refreshTitle": "正在刷新配置…",
+    "loading.refreshSub": "完成前保留当前已生效配置。",
+    "loading.validateTitle": "正在读取配置…",
+    "loading.validateSub": "正在校验契约、字段和来源。",
+    "preview.title": "配置可用，确认后生效",
+    "preview.lede": "应用前不会修改任何配置。",
+    "error.oldValid": "旧配置仍然有效，未作任何更改",
+    "error.serverStillActive": "继续使用 revision {revision} 的已生效配置。",
+    "error.manualStillActive": "当前继续使用已生效的手动配置。",
+    "error.next": "下一步",
+    "error.technical": "技术详情",
+    "error.schema.title": "服务端返回的部署配置缺少必填字段",
+    "error.schema.message": "缺少 branding.name，无法生成品牌名称和页面标题。",
+    "error.schema.hint": "请服务端按接口契约 §5.1 补全后重试。",
+    "error.schema.details": "未通过字段：branding.name\n结果：整份响应被拒绝，未应用任何更改。",
+    "error.version.title": "契约主版本不兼容",
+    "error.version.message": "服务端返回 contractVersion {version}，当前插件只支持 1.x。",
+    "error.version.hint": "请升级插件，或让服务端提供 1.x 契约的配置。",
+    "error.version.details": "服务端：{version}\n插件支持：1.x\n结果：未应用任何更改。",
+    "error.untrusted.title": "服务端返回了未授权的跨源地址",
+    "error.untrusted.message": "auth.tokenUrl 指向未授权地址：{url}。",
+    "error.untrusted.hint": "把它加入「高级设置」的 trustedOrigins 后重试，或让服务端改用可信地址。",
+    "error.untrusted.details": "字段：auth.tokenUrl\n地址：{url}\n结果：未授权跨源。",
+    "error.timeout.title": "无法连接服务端",
+    "error.timeout.message": "请求超时，服务不可达或响应过慢（演示数据）。",
+    "error.timeout.hint": "检查地址和网络后重试；已生效配置不会被修改。",
+    "error.timeout.details": "结果：请求超时（模拟）。",
+    "error.invalidJson.title": "服务端响应无法解析",
+    "error.invalidJson.message": "响应不是有效的 JSON，或缺少必要的结构。",
+    "error.invalidJson.hint": "请检查服务端响应的内容和格式后重试。",
+    "error.invalidJson.details": "期望：application/json\n结果：解析失败（模拟）。",
+    "warning.logo.title": "Logo 无法加载",
+    "warning.logo.detail": "已回退显示品牌名，不影响配置应用。",
+    "error.urlRequired": "请填写部署配置引导地址。",
+    "error.urlFormat": "请输入完整的 URL，例如 https://crm.example.com/custom/bootstrap。",
+    "error.urlHttps": "生产地址必须使用 HTTPS；只有本机回环开发地址可用 HTTP。",
+    "error.urlCredentials": "地址中不能包含用户名或密码。",
+    "error.urlQuery": "地址不能带 query 或 fragment。",
+    "error.brandRequired": "请填写品牌名称。",
+    "error.pageTitleLong": "页面标题不能超过 1000 个字符。",
+    "error.loginCopyLong": "登录页文案不能超过 1000 个字符。",
+    "error.syncInteger": "同步周期需为 60–86400 的整数秒。",
+    "error.syncRange": "同步周期需在 60–86400 秒之间。",
+    "error.accountEntry": "请选择左下角账号入口。",
+    "error.manualUrlFormat": "请输入完整的 URL（以 https:// 开头）。",
+    "error.manualUrlHttps": "必须使用 HTTPS；只有本机回环开发地址可以使用 HTTP。",
+    "error.manualUrlCredentials": "地址中不能包含用户名或密码。",
+    "error.image.logoType": "仅支持 PNG、JPEG、WebP 图片。",
+    "error.image.faviconType": "仅支持 PNG、ICO 或静态 SVG 图片。",
+    "error.image.tooLarge": "图片不能超过 512 KiB。",
+    "error.image.svgRead": "无法读取这个 SVG 文件，请重新选择。",
+    "error.image.svgUnsafe": "SVG 包含脚本或可执行内容，已被拒绝。",
+    "error.image.read": "无法读取这个图片文件，请重新选择。",
+    "error.image.decode": "图片解码失败，请更换文件。",
+    "error.image.longSide": "图片长边不能超过 2048 px（当前 {width}×{height}）。",
+    "error.image.aspect": "Logo 宽高比需在 1:4 到 4:1 之间（当前 {width}×{height}）。"
+  },
+  "zh-TW": {
+    "app.title": "DSH Customizer · 配置演示",
+    "app.subtitle": "配置介面演示",
+    "demo.theme": "DSH 主題",
+    "theme.light": "淺色",
+    "theme.dark": "深色",
+    "demo.locale": "DSH 語言",
+    "demo.scenario": "演示場景",
+    "action.reset": "重置",
+    "footnote.demo": "這是靜態演示，所有資料為模擬，不訪問網路，也不修改 DSH profile。",
+    "footnote.contract": "介面契約",
+    "scenario.group.success": "成功場景",
+    "scenario.group.warning": "警告",
+    "scenario.group.error": "配置錯誤",
+    "scenario.group.network": "網路 / 響應錯誤",
+    "scenario.success.title": "正常配置 · 定製 CRM 帳號",
+    "scenario.dsh.title": "正常配置 · DSH 原生帳號",
+    "scenario.update.title": "服務端配置有更新",
+    "scenario.logo-warning.title": "Logo 載入失敗（可繼續）",
+    "scenario.missing-field.title": "缺少必填欄位",
+    "scenario.bad-version.title": "契約版本不相容",
+    "scenario.untrusted-origin.title": "跨源地址未授權",
+    "scenario.timeout.title": "服務端超時",
+    "scenario.bad-json.title": "響應不是合法 JSON",
+    "common.required": "必填",
+    "common.optional": "可選",
+    "common.requiredForLogin": "啟用登入時必填",
+    "common.listSeparator": "、",
+    "tab.server": "服務端自動配置",
+    "tab.manual": "手動設定",
+    "status.notConfigured": "未配置",
+    "status.currentServer": "當前：服務端配置",
+    "status.currentManual": "當前：手動配置",
+    "status.notApplied": "未應用",
+    "status.ready": "待應用",
+    "status.active": "已生效",
+    "source.serverActive": "已生效配置",
+    "source.manualActive": "當前生效配置",
+    "source.manualName": "手動設定",
+    "button.verify": "驗證並讀取配置",
+    "button.fillDemo": "填入演示地址",
+    "button.back": "返回當前配置",
+    "button.apply": "應用配置",
+    "button.editAddress": "修改地址",
+    "button.retry": "重新驗證",
+    "button.clearUseManual": "清除服務地址，改用手動配置",
+    "button.refresh": "重新整理配置",
+    "button.removeConfig": "移除配置",
+    "button.confirmRemove": "確認移除",
+    "button.cancel": "取消",
+    "button.editConfig": "修改配置",
+    "button.completeLogin": "補齊登入介面",
+    "button.saveApply": "儲存並應用",
+    "button.fillSample": "填入示例",
+    "button.fillSampleAuth": "填入示例介面",
+    "button.pickImage": "選擇本機圖片",
+    "button.remove": "移除",
+    "button.fixTrusted": "將 {origin} 加入 trustedOrigins 並重試",
+    "guide.title": "配置說明",
+    "guide.item1": "服務端地址非空時使用服務端配置；留空時使用手動設定。兩種來源不合並，切換來源會清理舊會話並需要重新授權。",
+    "guide.item2": "手動設定可以先只儲存品牌和介面；登入與同步介面全部填寫後才啟用登入。",
+    "guide.item3": "Logo 支援 HTTPS 地址或本機圖片（PNG/JPEG/WebP，≤512 KiB，長邊 ≤2048 px，寬高比 1:4–4:1）；Favicon 支援 PNG/ICO/靜態 SVG。",
+    "guide.item4": "本機圖片由 Host 校驗並儲存為受管素材，不自動掃描本機目錄，也不傳送到第三方；替換或移除時會清理。Demo 只做當前頁面預覽，實際外掛會持久化。",
+    "guide.item5": "左下角帳號入口和官方「帳號與餘額」設定只控制介面顯示，不改變 DSH 帳號邏輯。",
+    "guide.item6": "實際外掛頁面跟隨 DSH 的明暗主題與介面語言；Demo 頂部的主題/語言只用於模擬 DSH 環境。",
+    "server.title": "連線 CRM 定製服務",
+    "server.lede": "填寫服務端提供的配置引導介面地址。",
+    "server.urlLabel": "配置介面地址",
+    "server.advanced": "高階設定 · 跨源可信來源（trustedOrigins）",
+    "server.trustedPlaceholder": "一般留空。每行一個 origin，例如 https://auth.partner.example",
+    "server.trustedHint": "僅當服務端介面或素材位於其他源時填寫。",
+    "server.notice.current": "當前已生效：revision {revision}。應用新地址會替換配置並清理舊環境。",
+    "server.notice.manualActive": "當前生效的是手動配置。填寫並應用服務端地址會切換來源、清理舊會話並需要重新授權。",
+    "server.notice.previewReplacing": "應用後會替換當前生效配置。",
+    "server.notice.previewSame": "當前已有生效配置（revision {revision}）。",
+    "server.notice.previewChangedTitle": "應用後將切換部署環境",
+    "server.notice.previewChangedText": "舊環境憑證、模型/MCP/技能和快取會被清理，需要重新登入。",
+    "server.notice.fromManualTitle": "應用後將切換為服務端配置",
+    "server.notice.fromManualText": "舊的手動配置會話、模型/MCP/技能和快取會被清理，需要重新授權。",
+    "manual.title": "手動設定品牌與介面",
+    "manual.lede": "沒有介面地址時，直接設定品牌、Logo 和介面。",
+    "manual.brandLabel": "品牌名稱",
+    "manual.brandPlaceholder": "例如：星橋 CRM 智慧助手",
+    "manual.pageTitleLabel": "頁面標題",
+    "manual.pageTitlePlaceholder": "留空則使用品牌名稱",
+    "manual.imageSource": "圖片地址，或選擇本機圖片",
+    "manual.pickLogoAria": "選擇本機 Logo 圖片",
+    "manual.pickFaviconAria": "選擇本機 Favicon 圖片",
+    "manual.localOnly": "本機圖片（Demo 僅當前頁面）",
+    "manual.imagePreviewLogoAlt": "已選擇的 Logo 預覽",
+    "manual.imagePreviewFaviconAlt": "已選擇的 Favicon 預覽",
+    "manual.accountEntry": "左下角帳號入口",
+    "manual.accountDsh": "DSH 原生帳號",
+    "manual.accountCustom": "定製系統帳號",
+    "manual.settingsLabel": "Settings · 帳號與餘額",
+    "manual.showDsh": "顯示 DSH 官方「帳號與餘額」頁",
+    "manual.moreSummary": "更多設定 · 同步週期、登入文案與登入/同步介面（可選）",
+    "manual.syncLabel": "同步週期（秒）",
+    "manual.syncOptional": "可選，預設 300",
+    "manual.loginCopyLabel": "登入頁說明文案",
+    "manual.loginCopyPlaceholder": "使用您的 CRM 帳號繼續",
+    "manual.authHead": "登入與同步介面",
+    "manual.authAllRequired": "全部填寫後才啟用登入",
+    "manual.authHint": "不填時只應用品牌和介面；只填一部分仍可儲存，但登入會禁用。模型/MCP token 不在這裡填寫，由 CRM 登入後下發。",
+    "manual.moreNote": "完整登入需要 Client ID 和 5 個地址；Scopes 可為空。Demo 未展示明暗兩套素材與多語言翻譯，實際實現按需求支援。",
+    "manual.notice.existing": "當前已有手動配置。重新儲存後會立即替換；修改登入配置會清理舊會話並需要重新授權。",
+    "manual.notice.serverActive": "當前生效的是服務端配置。儲存手動配置會切換來源、清除舊會話、模型/MCP/技能和快取，需要重新授權；兩種來源不合並。",
+    "manual.loginMissingTitle": "CRM 登入入口已禁用",
+    "manual.loginMissing": "登入/同步介面缺少：{fields}。補齊並儲存後才會啟用；當前只應用了品牌與介面。",
+    "manual.loginNotConfigured": "尚未填寫登入介面，當前只應用品牌和介面；點選「補齊登入介面」可補填。",
+    "manual.switchedTitle": "已從服務端配置切換為手動配置",
+    "manual.switchedText": "舊會話、模型/MCP/技能和品牌快取已清理（演示），需要重新授權。",
+    "manual.authChangedTitle": "登入/同步介面已修改",
+    "manual.authChangedText": "舊會話、模型/MCP/技能及相關快取已清理（演示），需要重新授權；只修改品牌、介面、文案或同步週期不會觸發。",
+    "manual.clientPlaceholder": "例如：dsh-customizer-public",
+    "manual.scopesPlaceholder": "例如：customizer:sync",
+    "manual.scopesOptional": "可選，空格分隔",
+    "login.field.clientId": "OAuth Client ID",
+    "login.field.scopes": "授權 Scopes",
+    "login.field.authorizationUrl": "授權端點 authorizationUrl",
+    "login.field.tokenUrl": "令牌端點 tokenUrl",
+    "login.field.revocationUrl": "單 token 撤銷端點 revocationUrl",
+    "login.field.sessionRevokeUrl": "退出登入端點 sessionRevokeUrl",
+    "login.field.entitlementsUrl": "能力同步端點 entitlementsUrl",
+    "summary.unnamedBrand": "未命名品牌",
+    "summary.pageTitlePrefix": "頁面標題：",
+    "summary.manualLanguage": "預設文案（Demo 未設多語言）",
+    "summary.accountEntry": "左下角帳號入口",
+    "summary.accountCustom": "定製 CRM 帳號",
+    "summary.accountDsh": "DSH 原生帳號",
+    "summary.accountSettings": "Settings · 帳號與餘額",
+    "summary.show": "顯示",
+    "summary.hide": "隱藏",
+    "summary.syncInterval": "同步週期",
+    "summary.seconds": "{n} 秒",
+    "summary.crmLogin": "CRM 登入",
+    "summary.source": "配置來源",
+    "summary.sourceServer": "契約 {contract} · revision {revision}",
+    "summary.sourceManual": "手動配置",
+    "login.configured": "已配置",
+    "login.enabled": "已啟用",
+    "login.disabledMissing": "已禁用（缺 {count} 項）",
+    "login.disabledBrandOnly": "已禁用（僅品牌）",
+    "applied.title": "配置已生效",
+    "applied.serverLede": "契約 {contract} · revision {revision} · {time} 應用。",
+    "applied.manualTitle": "手動配置已生效",
+    "applied.manualLede": "{time} 儲存 · {status}。",
+    "applied.manualLoginEnabled": "CRM 登入與同步已啟用",
+    "applied.manualBrandOnly": "僅品牌與介面生效",
+    "confirm.remove": "移除會清除當前外掛部署配置、外掛憑證、模型/MCP/技能和快取；DSH 原生帳號與設定不受影響。確認移除？",
+    "refresh.failedTitle": "重新整理失敗，繼續使用上次成功配置",
+    "refresh.staleTitle": "服務端返回了較舊的配置",
+    "refresh.staleMessage": "服務端 revision {version} 低於當前生效的 revision {current}，已忽略。",
+    "toast.applied": "配置已生效：revision {revision}",
+    "toast.appliedFromManual": "已切換為服務端配置：revision {revision}；舊手動會話已清理（演示）",
+    "toast.updated": "配置已更新至 revision {revision}",
+    "toast.latest": "已是最新配置",
+    "toast.reset": "演示已重置",
+    "toast.scenarioChanged": "場景已切換，點選「重新整理配置」檢視結果",
+    "toast.manualApplied": "手動配置已生效",
+    "toast.manualBrandOnly": "品牌與介面已生效；登入尚未啟用",
+    "toast.serverCleanupSuffix": "；已停用服務端配置並清理舊會話（演示）",
+    "toast.manualAuthChanged": "手動配置已生效；登入配置已更改，需要重新授權（演示）",
+    "toast.removed": "配置已移除；DSH 原生帳號設定未改動",
+    "toast.manualRemoved": "手動配置已移除；DSH 原生帳號設定未改動",
+    "toast.addressCleared": "地址已清除；儲存手動配置後完成切換",
+    "loading.refreshTitle": "正在重新整理配置…",
+    "loading.refreshSub": "完成前保留當前已生效配置。",
+    "loading.validateTitle": "正在讀取配置…",
+    "loading.validateSub": "正在校驗契約、欄位和來源。",
+    "preview.title": "配置可用，確認後生效",
+    "preview.lede": "應用前不會修改任何配置。",
+    "error.oldValid": "舊配置仍然有效，未作任何更改",
+    "error.serverStillActive": "繼續使用 revision {revision} 的已生效配置。",
+    "error.manualStillActive": "當前繼續使用已生效的手動配置。",
+    "error.next": "下一步",
+    "error.technical": "技術詳情",
+    "error.schema.title": "服務端返回的部署配置缺少必填欄位",
+    "error.schema.message": "缺少 branding.name，無法生成品牌名稱和頁面標題。",
+    "error.schema.hint": "請服務端按介面契約 §5.1 補全後重試。",
+    "error.schema.details": "未透過欄位：branding.name\n結果：整份響應被拒絕，未應用任何更改。",
+    "error.version.title": "契約主版本不相容",
+    "error.version.message": "服務端返回 contractVersion {version}，當前外掛只支援 1.x。",
+    "error.version.hint": "請升級外掛，或讓服務端提供 1.x 契約的配置。",
+    "error.version.details": "服務端：{version}\n外掛支援：1.x\n結果：未應用任何更改。",
+    "error.untrusted.title": "服務端返回了未授權的跨源地址",
+    "error.untrusted.message": "auth.tokenUrl 指向未授權地址：{url}。",
+    "error.untrusted.hint": "把它加入「高階設定」的 trustedOrigins 後重試，或讓服務端改用可信地址。",
+    "error.untrusted.details": "欄位：auth.tokenUrl\n地址：{url}\n結果：未授權跨源。",
+    "error.timeout.title": "無法連線服務端",
+    "error.timeout.message": "請求超時，服務不可達或響應過慢（演示資料）。",
+    "error.timeout.hint": "檢查地址和網路後重試；已生效配置不會被修改。",
+    "error.timeout.details": "結果：請求超時（模擬）。",
+    "error.invalidJson.title": "服務端響應無法解析",
+    "error.invalidJson.message": "響應不是有效的 JSON，或缺少必要的結構。",
+    "error.invalidJson.hint": "請檢查服務端響應的內容和格式後重試。",
+    "error.invalidJson.details": "期望：application/json\n結果：解析失敗（模擬）。",
+    "warning.logo.title": "Logo 無法載入",
+    "warning.logo.detail": "已回退顯示品牌名，不影響配置應用。",
+    "error.urlRequired": "請填寫部署配置引導地址。",
+    "error.urlFormat": "請輸入完整的 URL，例如 https://crm.example.com/custom/bootstrap。",
+    "error.urlHttps": "生產地址必須使用 HTTPS；只有本機迴環開發地址可用 HTTP。",
+    "error.urlCredentials": "地址中不能包含使用者名稱或密碼。",
+    "error.urlQuery": "地址不能帶 query 或 fragment。",
+    "error.brandRequired": "請填寫品牌名稱。",
+    "error.pageTitleLong": "頁面標題不能超過 1000 個字元。",
+    "error.loginCopyLong": "登入頁文案不能超過 1000 個字元。",
+    "error.syncInteger": "同步週期需為 60–86400 的整數秒。",
+    "error.syncRange": "同步週期需在 60–86400 秒之間。",
+    "error.accountEntry": "請選擇左下角帳號入口。",
+    "error.manualUrlFormat": "請輸入完整的 URL（以 https:// 開頭）。",
+    "error.manualUrlHttps": "必須使用 HTTPS；只有本機迴環開發地址可以使用 HTTP。",
+    "error.manualUrlCredentials": "地址中不能包含使用者名稱或密碼。",
+    "error.image.logoType": "僅支援 PNG、JPEG、WebP 圖片。",
+    "error.image.faviconType": "僅支援 PNG、ICO 或靜態 SVG 圖片。",
+    "error.image.tooLarge": "圖片不能超過 512 KiB。",
+    "error.image.svgRead": "無法讀取這個 SVG 檔案，請重新選擇。",
+    "error.image.svgUnsafe": "SVG 包含指令碼或可執行內容，已被拒絕。",
+    "error.image.read": "無法讀取這個圖片檔案，請重新選擇。",
+    "error.image.decode": "圖片解碼失敗，請更換檔案。",
+    "error.image.longSide": "圖片長邊不能超過 2048 px（當前 {width}×{height}）。",
+    "error.image.aspect": "Logo 寬高比需在 1:4 到 4:1 之間（當前 {width}×{height}）。"
+  },
+  "en": {
+    "app.title": "DSH Customizer · Configuration demo",
+    "app.subtitle": "Configuration demo",
+    "demo.theme": "Theme",
+    "theme.light": "Light",
+    "theme.dark": "Dark",
+    "demo.locale": "Language",
+    "demo.scenario": "Scenario",
+    "action.reset": "Reset",
+    "footnote.demo": "Static demo: all data is simulated; no network access and no DSH profile changes.",
+    "footnote.contract": "API contract",
+    "scenario.group.success": "Success",
+    "scenario.group.warning": "Warning",
+    "scenario.group.error": "Configuration errors",
+    "scenario.group.network": "Network / response errors",
+    "scenario.success.title": "Custom CRM account",
+    "scenario.dsh.title": "Native DSH account",
+    "scenario.update.title": "Server config updated",
+    "scenario.logo-warning.title": "Logo failed (can continue)",
+    "scenario.missing-field.title": "Missing required field",
+    "scenario.bad-version.title": "Unsupported version",
+    "scenario.untrusted-origin.title": "Untrusted origin",
+    "scenario.timeout.title": "Server timeout",
+    "scenario.bad-json.title": "Invalid JSON response",
+    "common.required": "Required",
+    "common.optional": "Optional",
+    "common.requiredForLogin": "Required to enable login",
+    "common.listSeparator": ", ",
+    "tab.server": "Server configuration",
+    "tab.manual": "Manual setup",
+    "status.notConfigured": "Not configured",
+    "status.currentServer": "Active: server",
+    "status.currentManual": "Active: manual",
+    "status.notApplied": "Not applied",
+    "status.ready": "Ready",
+    "status.active": "Active",
+    "source.serverActive": "Active configuration",
+    "source.manualActive": "Active configuration",
+    "source.manualName": "Manual setup",
+    "button.verify": "Verify and load",
+    "button.fillDemo": "Fill demo URL",
+    "button.back": "Back to active config",
+    "button.apply": "Apply configuration",
+    "button.editAddress": "Edit URL",
+    "button.retry": "Verify again",
+    "button.clearUseManual": "Clear URL and use manual setup",
+    "button.refresh": "Refresh",
+    "button.removeConfig": "Remove configuration",
+    "button.confirmRemove": "Remove",
+    "button.cancel": "Cancel",
+    "button.editConfig": "Edit configuration",
+    "button.completeLogin": "Complete login setup",
+    "button.saveApply": "Save and apply",
+    "button.fillSample": "Fill sample",
+    "button.fillSampleAuth": "Fill sample endpoints",
+    "button.pickImage": "Choose local image",
+    "button.remove": "Remove",
+    "button.fixTrusted": "Add {origin} to trustedOrigins and retry",
+    "guide.title": "Configuration help",
+    "guide.item1": "A non-empty server URL uses server configuration; leave it empty for manual setup. Sources are never merged; switching clears old sessions and requires sign-in again.",
+    "guide.item2": "Manual setup can save the brand and UI alone; login is enabled only after all login/sync endpoints are filled.",
+    "guide.item3": "Logo supports an HTTPS URL or local image (PNG/JPEG/WebP, ≤512 KiB, max side ≤2048 px, aspect ratio 1:4–4:1); Favicon supports PNG/ICO/static SVG.",
+    "guide.item4": "Host validates and stores local images as managed assets; it never scans local folders or sends them to third parties, and cleans them on replacement or removal. The demo previews only on this page; the real plugin persists them.",
+    "guide.item5": "The bottom-left account entry and official 'Account & balance' page control UI visibility only and never change DSH account logic.",
+    "guide.item6": "The real plugin follows DSH's light/dark theme and UI language; the theme/language controls above only simulate the DSH environment in this demo.",
+    "server.title": "Connect to CRM service",
+    "server.lede": "Enter the configuration bootstrap URL provided by your server.",
+    "server.urlLabel": "Configuration URL",
+    "server.advanced": "Advanced · Trusted origins (trustedOrigins)",
+    "server.trustedPlaceholder": "Usually empty. One origin per line, e.g. https://auth.partner.example",
+    "server.trustedHint": "Only needed when endpoints or images use another origin.",
+    "server.notice.current": "Active: revision {revision}. Applying a new URL replaces the configuration and clears the old environment.",
+    "server.notice.manualActive": "Manual configuration is active. Applying a server URL switches sources, clears old sessions, and requires sign-in again.",
+    "server.notice.previewReplacing": "Applying will replace the active configuration.",
+    "server.notice.previewSame": "Active configuration: revision {revision}.",
+    "server.notice.previewChangedTitle": "Applying will switch the environment",
+    "server.notice.previewChangedText": "Old credentials, models/MCP/skills, and cache will be cleared; sign in again.",
+    "server.notice.fromManualTitle": "Applying will switch from manual to server configuration",
+    "server.notice.fromManualText": "Old manual sessions, models/MCP/skills, and cache will be cleared; sign in again.",
+    "manual.title": "Brand and UI setup",
+    "manual.lede": "No server URL? Set the brand, logo, and interface directly.",
+    "manual.brandLabel": "Brand name",
+    "manual.brandPlaceholder": "e.g. Xingqiao CRM Assistant",
+    "manual.pageTitleLabel": "Page title",
+    "manual.pageTitlePlaceholder": "Defaults to the brand name",
+    "manual.imageSource": "Image URL or local image",
+    "manual.pickLogoAria": "Choose local logo image",
+    "manual.pickFaviconAria": "Choose local favicon image",
+    "manual.localOnly": "Local image (demo only, this page)",
+    "manual.imagePreviewLogoAlt": "Selected logo preview",
+    "manual.imagePreviewFaviconAlt": "Selected favicon preview",
+    "manual.accountEntry": "Bottom-left account entry",
+    "manual.accountDsh": "Native DSH account",
+    "manual.accountCustom": "Custom CRM account",
+    "manual.settingsLabel": "Settings · Account & balance",
+    "manual.showDsh": "Show DSH's official 'Account & balance' page",
+    "manual.moreSummary": "More · Sync interval, login copy, and login/sync endpoints (optional)",
+    "manual.syncLabel": "Sync interval (seconds)",
+    "manual.syncOptional": "Optional, default 300",
+    "manual.loginCopyLabel": "Login page description",
+    "manual.loginCopyPlaceholder": "Continue with your CRM account",
+    "manual.authHead": "Login and sync endpoints",
+    "manual.authAllRequired": "All required to enable login",
+    "manual.authHint": "If empty, only brand and UI apply. Partial values can be saved, but login stays disabled. Model/MCP tokens are not entered here; CRM delivers them after sign-in.",
+    "manual.moreNote": "Login requires Client ID and all five URLs; Scopes may be empty. The demo omits light/dark variants and translations; the actual plugin supports them.",
+    "manual.notice.existing": "Manual configuration is active. Saving replaces it immediately; changing login settings clears old sessions and requires sign-in again.",
+    "manual.notice.serverActive": "Server configuration is active. Saving manual configuration switches sources and clears old sessions, models/MCP/skills, and cache; sign in again. Sources are not merged.",
+    "manual.loginMissingTitle": "CRM login disabled",
+    "manual.loginMissing": "Missing login/sync fields: {fields}. Fill and save them to enable login; currently only brand and UI apply.",
+    "manual.loginNotConfigured": "No login endpoints set. Only brand and UI apply; click 'Complete login setup' to fill them.",
+    "manual.switchedTitle": "Switched from server to manual setup",
+    "manual.switchedText": "Old sessions, models/MCP/skills, and brand cache were cleared (demo); sign in again.",
+    "manual.authChangedTitle": "Login/sync endpoints changed",
+    "manual.authChangedText": "Old sessions, models/MCP/skills, and related cache were cleared (demo); sign in again. Changing only brand, UI, copy, or sync interval does not trigger this.",
+    "manual.clientPlaceholder": "e.g. dsh-customizer-public",
+    "manual.scopesPlaceholder": "e.g. customizer:sync",
+    "manual.scopesOptional": "Optional, space-separated",
+    "login.field.clientId": "OAuth Client ID",
+    "login.field.scopes": "Scopes",
+    "login.field.authorizationUrl": "Authorization endpoint (authorizationUrl)",
+    "login.field.tokenUrl": "Token endpoint (tokenUrl)",
+    "login.field.revocationUrl": "Token revocation endpoint (revocationUrl)",
+    "login.field.sessionRevokeUrl": "Sign-out endpoint (sessionRevokeUrl)",
+    "login.field.entitlementsUrl": "Entitlements endpoint (entitlementsUrl)",
+    "summary.unnamedBrand": "Unnamed brand",
+    "summary.pageTitlePrefix": "Page title: ",
+    "summary.manualLanguage": "Default text (no translations in demo)",
+    "summary.accountEntry": "Bottom-left account",
+    "summary.accountCustom": "Custom CRM account",
+    "summary.accountDsh": "Native DSH account",
+    "summary.accountSettings": "Settings · Account & balance",
+    "summary.show": "Shown",
+    "summary.hide": "Hidden",
+    "summary.syncInterval": "Sync interval",
+    "summary.seconds": "{n} s",
+    "summary.crmLogin": "CRM login",
+    "summary.source": "Configuration source",
+    "summary.sourceServer": "Contract {contract} · revision {revision}",
+    "summary.sourceManual": "Manual setup",
+    "login.configured": "Configured",
+    "login.enabled": "Enabled",
+    "login.disabledMissing": "Disabled ({count} missing)",
+    "login.disabledBrandOnly": "Disabled (brand only)",
+    "applied.title": "Configuration active",
+    "applied.serverLede": "Contract {contract} · revision {revision} · applied at {time}.",
+    "applied.manualTitle": "Manual configuration active",
+    "applied.manualLede": "Saved at {time} · {status}.",
+    "applied.manualLoginEnabled": "CRM login and sync enabled",
+    "applied.manualBrandOnly": "Brand and UI only",
+    "confirm.remove": "Removing clears the current deployment configuration, plugin credentials, models/MCP/skills, and cache; native DSH accounts and settings are unaffected. Remove?",
+    "refresh.failedTitle": "Refresh failed; continuing with the last working configuration",
+    "refresh.staleTitle": "Server returned an older configuration",
+    "refresh.staleMessage": "Server revision {version} is lower than active revision {current}; ignored.",
+    "toast.applied": "Configuration active: revision {revision}",
+    "toast.appliedFromManual": "Switched to server configuration: revision {revision}; old manual sessions cleared (demo)",
+    "toast.updated": "Configuration updated to revision {revision}",
+    "toast.latest": "Already up to date",
+    "toast.reset": "Demo reset",
+    "toast.scenarioChanged": "Scenario changed; click 'Refresh' to see the result",
+    "toast.manualApplied": "Manual configuration applied",
+    "toast.manualBrandOnly": "Brand and UI applied; login is not enabled",
+    "toast.serverCleanupSuffix": "; server configuration stopped and old sessions cleared (demo)",
+    "toast.manualAuthChanged": "Manual configuration applied; login settings changed, sign-in required (demo)",
+    "toast.removed": "Configuration removed; native DSH account settings unchanged",
+    "toast.manualRemoved": "Manual configuration removed; native DSH account settings unchanged",
+    "toast.addressCleared": "URL cleared; save the manual configuration to finish switching",
+    "loading.refreshTitle": "Refreshing configuration…",
+    "loading.refreshSub": "The active configuration stays in place until this finishes.",
+    "loading.validateTitle": "Reading configuration…",
+    "loading.validateSub": "Validating contract, fields, and origins.",
+    "preview.title": "Configuration ready",
+    "preview.lede": "Nothing changes until you apply.",
+    "error.oldValid": "Previous configuration is still active; nothing changed",
+    "error.serverStillActive": "Continuing with revision {revision}.",
+    "error.manualStillActive": "Continuing with the active manual configuration.",
+    "error.next": "Next step",
+    "error.technical": "Technical details",
+    "error.schema.title": "Server deployment configuration is missing a required field",
+    "error.schema.message": "branding.name is missing, so the brand name and page title cannot be built.",
+    "error.schema.hint": "Have the server fill it in per API contract §5.1 and try again.",
+    "error.schema.details": "Failed field: branding.name\nResult: the whole response was rejected; nothing was applied.",
+    "error.version.title": "Unsupported contract version",
+    "error.version.message": "The server returned contractVersion {version}; this plugin supports 1.x.",
+    "error.version.hint": "Upgrade the plugin or have the server provide a 1.x contract.",
+    "error.version.details": "Server: {version}\nPlugin supports: 1.x\nResult: nothing was applied.",
+    "error.untrusted.title": "Server returned an untrusted origin",
+    "error.untrusted.message": "auth.tokenUrl points to an untrusted address: {url}.",
+    "error.untrusted.hint": "Add it to trustedOrigins in Advanced and retry, or have the server use a trusted address.",
+    "error.untrusted.details": "Field: auth.tokenUrl\nAddress: {url}\nResult: untrusted origin.",
+    "error.timeout.title": "Cannot reach the server",
+    "error.timeout.message": "The request timed out; the service is unreachable or too slow (demo data).",
+    "error.timeout.hint": "Check the URL and network, then retry; the active configuration stays unchanged.",
+    "error.timeout.details": "Result: request timed out (simulated).",
+    "error.invalidJson.title": "Cannot parse the server response",
+    "error.invalidJson.message": "The response is not valid JSON or is missing required structure.",
+    "error.invalidJson.hint": "Check the server response contents and format, then retry.",
+    "error.invalidJson.details": "Expected: application/json\nResult: parsing failed (simulated).",
+    "warning.logo.title": "Logo failed to load",
+    "warning.logo.detail": "The brand name is shown instead; applying the configuration is unaffected.",
+    "error.urlRequired": "Enter the deployment bootstrap URL.",
+    "error.urlFormat": "Enter a full URL, e.g. https://crm.example.com/custom/bootstrap.",
+    "error.urlHttps": "Use HTTPS for production; HTTP is allowed only for loopback development addresses.",
+    "error.urlCredentials": "The URL must not include a username or password.",
+    "error.urlQuery": "The URL must not include a query or fragment.",
+    "error.brandRequired": "Enter a brand name.",
+    "error.pageTitleLong": "Page title must be 1,000 characters or fewer.",
+    "error.loginCopyLong": "Login copy must be 1,000 characters or fewer.",
+    "error.syncInteger": "Sync interval must be a whole number from 60 to 86,400 seconds.",
+    "error.syncRange": "Sync interval must be between 60 and 86,400 seconds.",
+    "error.accountEntry": "Choose a bottom-left account entry.",
+    "error.manualUrlFormat": "Enter a full URL starting with https://.",
+    "error.manualUrlHttps": "Use HTTPS; HTTP is allowed only for loopback development addresses.",
+    "error.manualUrlCredentials": "URLs must not include a username or password.",
+    "error.image.logoType": "Logo must be a PNG, JPEG, or WebP image.",
+    "error.image.faviconType": "Favicon must be a PNG, ICO, or static SVG image.",
+    "error.image.tooLarge": "Image must be 512 KiB or smaller.",
+    "error.image.svgRead": "Could not read this SVG file; choose it again.",
+    "error.image.svgUnsafe": "SVG contains scripts or executable content and was rejected.",
+    "error.image.read": "Could not read this image file; choose it again.",
+    "error.image.decode": "Could not decode the image; try another file.",
+    "error.image.longSide": "Image's longer side must be 2048 px or less ({width}×{height}).",
+    "error.image.aspect": "Logo aspect ratio must be between 1:4 and 4:1 ({width}×{height})."
+  }
+};
+(() => {
+      'use strict';
+
+      const SAMPLE_URL = 'https://crm.example.com/custom/bootstrap';
+      const TRUSTED_ORIGIN = 'https://auth.partner.example';
+
+      const SCENARIOS = [
+        { id: 'success', groupKey: 'scenario.group.success', titleKey: 'scenario.success.title' },
+        { id: 'dsh', groupKey: 'scenario.group.success', titleKey: 'scenario.dsh.title' },
+        { id: 'update', groupKey: 'scenario.group.success', titleKey: 'scenario.update.title' },
+        { id: 'logo-warning', groupKey: 'scenario.group.warning', titleKey: 'scenario.logo-warning.title' },
+        { id: 'missing-field', groupKey: 'scenario.group.error', titleKey: 'scenario.missing-field.title' },
+        { id: 'bad-version', groupKey: 'scenario.group.error', titleKey: 'scenario.bad-version.title' },
+        { id: 'untrusted-origin', groupKey: 'scenario.group.error', titleKey: 'scenario.untrusted-origin.title' },
+        { id: 'timeout', groupKey: 'scenario.group.network', titleKey: 'scenario.timeout.title' },
+        { id: 'bad-json', groupKey: 'scenario.group.network', titleKey: 'scenario.bad-json.title' }
+      ];
+
+      const SAMPLE_LOGIN = {
+        clientId: 'dsh-customizer-public',
+        scopes: 'customizer:sync',
+        authorizationUrl: 'https://crm.example.com/custom/oauth/authorize',
+        tokenUrl: 'https://crm.example.com/custom/oauth/token',
+        revocationUrl: 'https://crm.example.com/custom/oauth/revoke',
+        sessionRevokeUrl: 'https://crm.example.com/custom/session/revoke',
+        entitlementsUrl: 'https://crm.example.com/custom/entitlements'
+      };
+
+      const LOGIN_FIELDS = [
+        { key: 'clientId', labelKey: 'login.field.clientId', id: 'manual-client-id' },
+        { key: 'authorizationUrl', labelKey: 'login.field.authorizationUrl', id: 'manual-auth-url' },
+        { key: 'tokenUrl', labelKey: 'login.field.tokenUrl', id: 'manual-token-url' },
+        { key: 'revocationUrl', labelKey: 'login.field.revocationUrl', id: 'manual-revocation-url' },
+        { key: 'sessionRevokeUrl', labelKey: 'login.field.sessionRevokeUrl', id: 'manual-session-revoke-url' },
+        { key: 'entitlementsUrl', labelKey: 'login.field.entitlementsUrl', id: 'manual-entitlements-url' }
+      ];
+
+      const LOGIN_URL_FIELDS = LOGIN_FIELDS.filter((field) => field.key !== 'clientId');
+
+      const MANUAL_INPUTS = {
+        'manual-brand-name': 'brandName',
+        'manual-page-title': 'pageTitle',
+        'manual-logo-url': 'logoUrl',
+        'manual-favicon-url': 'faviconUrl',
+        'manual-account-entry': 'accountEntry',
+        'manual-show-dsh': 'showDshSettings',
+        'manual-sync-interval': 'syncInterval',
+        'manual-login-description': 'loginDescription',
+        'manual-client-id': 'clientId',
+        'manual-scopes': 'scopes',
+        'manual-auth-url': 'authorizationUrl',
+        'manual-token-url': 'tokenUrl',
+        'manual-revocation-url': 'revocationUrl',
+        'manual-session-revoke-url': 'sessionRevokeUrl',
+        'manual-entitlements-url': 'entitlementsUrl'
+      };
+
+      let state = freshState();
+      let toastTimer = 0;
+      let loadTimer = 0;
+
+      function blankManual() {
+        return {
+          brandName: '', pageTitle: '', logoUrl: '', faviconUrl: '',
+          logoFile: null, faviconFile: null,
+          accountEntry: 'dsh', showDshSettings: true,
+          syncInterval: '', loginDescription: '',
+          clientId: '', scopes: '',
+          authorizationUrl: '', tokenUrl: '', revocationUrl: '',
+          sessionRevokeUrl: '', entitlementsUrl: ''
+        };
+      }
+
+      function sampleManual() {
+        return {
+          ...blankManual(),
+          brandName: '星桥 CRM 智能助手',
+          pageTitle: '星桥 CRM',
+          logoUrl: 'https://cdn.example.com/xingqiao/logo.png',
+          faviconUrl: 'https://cdn.example.com/xingqiao/favicon.png',
+          accountEntry: 'custom',
+          showDshSettings: false,
+          syncInterval: '300',
+          loginDescription: '使用您的 CRM 账号继续'
+        };
+      }
+
+      function freshState() {
+        return {
+          screen: 'idle',
+          loadingKind: null,
+          mode: 'server',
+          theme: 'light',
+          locale: 'zh-CN',
+          url: SAMPLE_URL,
+          trustedOrigins: '',
+          scenarioId: 'success',
+          candidate: null,
+          applied: null,
+          error: null,
+          refreshError: null,
+          fieldError: '',
+          manual: sampleManual(),
+          manualErrors: {},
+          openMore: false,
+          helpOpen: false,
+          confirmRemove: false
+        };
+      }
+
+      const $ = (selector) => document.querySelector(selector);
+
+      function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function clone(value) { return JSON.parse(JSON.stringify(value)); }
+
+      function t(key, params) {
+        const table = I18N[state.locale] || I18N['zh-CN'];
+        let text = table[key] ?? I18N['zh-CN'][key] ?? key;
+        if (params) {
+          text = text.replace(/\{(\w+)\}/g, (match, name) => (params[name] != null ? String(params[name]) : match));
+        }
+        return text;
+      }
+
+      function applyTheme() {
+        document.documentElement.dataset.theme = state.theme;
+        const select = $('#demoTheme');
+        if (select) select.value = state.theme;
+      }
+
+      function applyLocale() {
+        document.documentElement.lang = state.locale;
+        document.title = t('app.title');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        const labels = { demoTheme: 'demo.theme', demoLocale: 'demo.locale', scenario: 'demo.scenario' };
+        for (const [id, key] of Object.entries(labels)) {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('aria-label', t(key));
+        }
+        const themeSelect = $('#demoTheme');
+        if (themeSelect) themeSelect.value = state.theme;
+        const localeSelect = $('#demoLocale');
+        if (localeSelect) localeSelect.value = state.locale;
+      }
+
+      function scenarioTitle(id) {
+        const scenario = SCENARIOS.find((item) => item.id === id) || SCENARIOS[0];
+        return t(scenario.titleKey);
+      }
+
+      function localizedValue(value) {
+        if (!value) return '';
+        if (typeof value === 'string') return value;
+        const translations = value.translations || {};
+        if (translations[state.locale]) return translations[state.locale];
+        const lang = state.locale.split('-')[0];
+        if (translations[lang]) return translations[lang];
+        return value.default || '';
+      }
+
+      function formatTime(value) {
+        const localeTag = state.locale === 'en' ? 'en-US' : state.locale;
+        return new Date(value).toLocaleTimeString(localeTag, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        return `${(bytes / 1024).toFixed(1).replace(/\.0$/, '')} KiB`;
+      }
+
+      function baseConfig() {
+        return {
+          contractVersion: '1.0',
+          revision: 12,
+          locales: { default: 'zh-CN', supported: ['zh-CN', 'zh-TW', 'en'] },
+          branding: {
+            name: { default: '星桥 CRM 智能助手', translations: { en: 'Xingqiao CRM Assistant', 'zh-TW': '星橋 CRM 智慧助手' } },
+            pageTitle: { default: '星桥 CRM', translations: { en: 'Xingqiao CRM', 'zh-TW': '星橋 CRM' } },
+            logo: { light: '/assets/xingqiao/logo-light.svg', dark: '/assets/xingqiao/logo-dark.svg' },
+            favicon: { light: '/assets/xingqiao/favicon-light.png', dark: '/assets/xingqiao/favicon-dark.png' },
+            loginCopy: { description: { default: '使用您的 CRM 账号继续', translations: { en: 'Continue with your CRM account' } } }
+          },
+          ui: { accountEntry: 'custom', showDshAccountSettings: false },
+          sync: { intervalSeconds: 300 },
+          auth: {
+            clientId: 'dsh-customizer-public',
+            scopes: ['customizer:sync'],
+            authorizationUrl: 'https://crm.example.com/custom/oauth/authorize',
+            tokenUrl: 'https://crm.example.com/custom/oauth/token',
+            revocationUrl: 'https://crm.example.com/custom/oauth/revoke',
+            sessionRevokeUrl: 'https://crm.example.com/custom/session/revoke'
+          },
+          api: { entitlementsUrl: 'https://crm.example.com/custom/entitlements' }
+        };
+      }
+
+      function origins(raw) {
+        return String(raw || '').split(/[\n,]+/).map((part) => part.trim()).filter(Boolean).map((part) => {
+          try {
+            const url = new URL(part);
+            return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : null;
+          } catch { return null; }
+        }).filter(Boolean);
+      }
+
+      function evaluate(scenarioId, trustedOrigins) {
+        const base = baseConfig();
+
+        if (scenarioId === 'success') return { ok: true, scenarioId, config: base, warnings: [], logoFailed: false };
+
+        if (scenarioId === 'dsh') {
+          const config = clone(base);
+          config.revision = 13;
+          config.ui.accountEntry = 'dsh';
+          config.ui.showDshAccountSettings = true;
+          return { ok: true, scenarioId, config, warnings: [], logoFailed: false };
+        }
+
+        if (scenarioId === 'update') {
+          const config = clone(base);
+          config.revision = 14;
+          config.branding.name = { default: '星桥客户成功 CRM', translations: { en: 'Xingqiao Customer Success CRM', 'zh-TW': '星橋客戶成功 CRM' } };
+          config.branding.pageTitle = { default: '星桥客户成功', translations: { en: 'Xingqiao Customer Success', 'zh-TW': '星橋客戶成功' } };
+          config.ui.accountEntry = 'dsh';
+          config.ui.showDshAccountSettings = true;
+          return { ok: true, scenarioId, config, warnings: [], logoFailed: false };
+        }
+
+        if (scenarioId === 'logo-warning') {
+          return {
+            ok: true, scenarioId, config: base, logoFailed: true,
+            warnings: [{ titleKey: 'warning.logo.title', detailKey: 'warning.logo.detail' }]
+          };
+        }
+
+        if (scenarioId === 'missing-field') {
+          return { ok: false, scenarioId, error: {
+            code: 'CONFIG_SCHEMA_INVALID',
+            titleKey: 'error.schema.title',
+            messageKey: 'error.schema.message',
+            hintKey: 'error.schema.hint',
+            detailsKey: 'error.schema.details'
+          } };
+        }
+
+        if (scenarioId === 'bad-version') {
+          return { ok: false, scenarioId, error: {
+            code: 'CONTRACT_VERSION_UNSUPPORTED',
+            titleKey: 'error.version.title',
+            messageKey: 'error.version.message',
+            hintKey: 'error.version.hint',
+            detailsKey: 'error.version.details',
+            params: { version: '2.0' }
+          } };
+        }
+
+        if (scenarioId === 'untrusted-origin') {
+          const config = clone(base);
+          const untrustedUrl = 'https://auth.partner.example/oauth/token';
+          config.auth.tokenUrl = untrustedUrl;
+          if (origins(trustedOrigins).includes(TRUSTED_ORIGIN)) {
+            return { ok: true, scenarioId, config, warnings: [], logoFailed: false };
+          }
+          return { ok: false, scenarioId, error: {
+            code: 'UNTRUSTED_ORIGIN',
+            titleKey: 'error.untrusted.title',
+            messageKey: 'error.untrusted.message',
+            hintKey: 'error.untrusted.hint',
+            detailsKey: 'error.untrusted.details',
+            params: { url: untrustedUrl },
+            fixOrigin: TRUSTED_ORIGIN
+          } };
+        }
+
+        if (scenarioId === 'timeout') {
+          return { ok: false, scenarioId, error: {
+            code: 'NETWORK_TIMEOUT',
+            titleKey: 'error.timeout.title',
+            messageKey: 'error.timeout.message',
+            hintKey: 'error.timeout.hint',
+            detailsKey: 'error.timeout.details'
+          } };
+        }
+
+        return { ok: false, scenarioId, error: {
+          code: 'INVALID_RESPONSE',
+          titleKey: 'error.invalidJson.title',
+          messageKey: 'error.invalidJson.message',
+          hintKey: 'error.invalidJson.hint',
+          detailsKey: 'error.invalidJson.details'
+        } };
+      }
+
+      function checkUrl(raw) {
+        const value = String(raw || '').trim();
+        if (!value) return 'error.urlRequired';
+        let url;
+        try { url = new URL(value); } catch { return 'error.urlFormat'; }
+        const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+        if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local)) return 'error.urlHttps';
+        if (url.username || url.password) return 'error.urlCredentials';
+        if (url.search || url.hash) return 'error.urlQuery';
+        return '';
+      }
+
+      function checkManualUrl(raw) {
+        const value = String(raw || '').trim();
+        if (!value) return '';
+        let url;
+        try { url = new URL(value); } catch { return 'error.manualUrlFormat'; }
+        const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+        if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local)) return 'error.manualUrlHttps';
+        if (url.username || url.password) return 'error.manualUrlCredentials';
+        return '';
+      }
+
+      function hasAllowedImageType(file, kind) {
+        const name = String(file.name || '').toLowerCase();
+        const ext = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1) : '';
+        const extensions = kind === 'logo'
+          ? ['png', 'jpg', 'jpeg', 'webp']
+          : ['png', 'ico', 'svg'];
+        if (!extensions.includes(ext)) return false;
+        const mime = String(file.type || '').toLowerCase();
+        if (!mime) return true;
+        const mimeTypes = kind === 'logo'
+          ? ['image/png', 'image/jpeg', 'image/webp']
+          : ['image/png', 'image/x-icon', 'image/vnd.microsoft.icon', 'image/ico', 'image/svg+xml'];
+        return mimeTypes.includes(mime);
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('read-failed'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function readImageSize(dataUrl) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
+          image.onerror = () => reject(new Error('decode-failed'));
+          image.src = dataUrl;
+        });
+      }
+
+      async function inspectLocalImage(file, kind) {
+        if (!hasAllowedImageType(file, kind)) {
+          return { error: { key: kind === 'logo' ? 'error.image.logoType' : 'error.image.faviconType' } };
+        }
+        if (file.size > 512 * 1024) return { error: { key: 'error.image.tooLarge' } };
+        const name = String(file.name || '').toLowerCase();
+        const isSvg = name.endsWith('.svg');
+        const isIco = name.endsWith('.ico');
+        if (isSvg) {
+          let text = '';
+          try {
+            text = await file.text();
+          } catch {
+            return { error: { key: 'error.image.svgRead' } };
+          }
+          if (/<script\b|javascript:|<foreignObject\b|\son[a-z]+\s*=/i.test(text)) {
+            return { error: { key: 'error.image.svgUnsafe' } };
+          }
+        }
+        let dataUrl = '';
+        try {
+          dataUrl = await readFileAsDataUrl(file);
+        } catch {
+          return { error: { key: 'error.image.read' } };
+        }
+        let width = 0;
+        let height = 0;
+        if (!isSvg) {
+          try {
+            const size = await readImageSize(dataUrl);
+            width = size.width;
+            height = size.height;
+          } catch {
+            if (!isIco) return { error: { key: 'error.image.decode' } };
+          }
+          if (width && height) {
+            if (Math.max(width, height) > 2048) {
+              return { error: { key: 'error.image.longSide', params: { width, height } } };
+            }
+            if (kind === 'logo' && Math.max(width / height, height / width) > 4) {
+              return { error: { key: 'error.image.aspect', params: { width, height } } };
+            }
+          }
+        }
+        return {
+          asset: {
+            name: file.name || `${kind}-image`,
+            size: file.size,
+            type: file.type || '',
+            width,
+            height,
+            dataUrl
+          }
+        };
+      }
+
+      function parseScopes(raw) {
+        return String(raw || '').split(/[\s,]+/).filter(Boolean);
+      }
+
+      function authSnapshot(manual) {
+        return JSON.stringify([
+          manual.clientId, manual.scopes, manual.authorizationUrl, manual.tokenUrl,
+          manual.revocationUrl, manual.sessionRevokeUrl, manual.entitlementsUrl
+        ]);
+      }
+
+      function manualLoginState(manual) {
+        const missingKeys = LOGIN_FIELDS
+          .filter((field) => !String(manual[field.key] || '').trim())
+          .map((field) => field.key);
+        const any = [manual.clientId, manual.scopes, ...LOGIN_URL_FIELDS.map((field) => manual[field.key])]
+          .some((value) => String(value || '').trim());
+        return { complete: any && missingKeys.length === 0, missingKeys, any };
+      }
+
+      function loginMissingLabels(login) {
+        return (login.missingKeys || []).map((key) => {
+          const field = LOGIN_FIELDS.find((item) => item.key === key);
+          return field ? t(field.labelKey) : key;
+        });
+      }
+
+      function loginTagLabel(login) {
+        if (login.complete) return t('login.enabled');
+        if (login.missingKeys?.length) return t('login.disabledMissing', { count: login.missingKeys.length });
+        return t('login.disabledBrandOnly');
+      }
+
+      function validateManual(manual) {
+        const errors = {};
+        if (!manual.brandName) errors.brandName = 'error.brandRequired';
+        if (manual.pageTitle.length > 1000) errors.pageTitle = 'error.pageTitleLong';
+        if (manual.loginDescription.length > 1000) errors.loginDescription = 'error.loginCopyLong';
+        const logoError = checkManualUrl(manual.logoUrl);
+        if (logoError) errors.logoUrl = logoError;
+        const faviconError = checkManualUrl(manual.faviconUrl);
+        if (faviconError) errors.faviconUrl = faviconError;
+        if (manual.syncInterval) {
+          if (!/^\d+$/.test(manual.syncInterval)) {
+            errors.syncInterval = 'error.syncInteger';
+          } else {
+            const seconds = Number(manual.syncInterval);
+            if (seconds < 60 || seconds > 86400) errors.syncInterval = 'error.syncRange';
+          }
+        }
+        for (const field of LOGIN_URL_FIELDS) {
+          const error = checkManualUrl(manual[field.key]);
+          if (error) errors[field.key] = error;
+        }
+        if (manual.accountEntry !== 'custom' && manual.accountEntry !== 'dsh') {
+          errors.accountEntry = 'error.accountEntry';
+        }
+        return errors;
+      }
+
+      function buildManualConfig(manual, login) {
+        const config = {
+          branding: { name: { default: manual.brandName } },
+          ui: { accountEntry: manual.accountEntry, showDshAccountSettings: Boolean(manual.showDshSettings) },
+          sync: { intervalSeconds: manual.syncInterval ? Number(manual.syncInterval) : 300 }
+        };
+        if (manual.pageTitle) config.branding.pageTitle = { default: manual.pageTitle };
+        if (manual.logoFile?.dataUrl) config.branding.logo = { light: manual.logoFile.dataUrl };
+        else if (manual.logoUrl) config.branding.logo = { light: manual.logoUrl };
+        if (manual.faviconFile?.dataUrl) config.branding.favicon = { light: manual.faviconFile.dataUrl };
+        else if (manual.faviconUrl) config.branding.favicon = { light: manual.faviconUrl };
+        if (manual.loginDescription) config.branding.loginCopy = { description: { default: manual.loginDescription } };
+        if (login.complete) {
+          config.auth = {
+            clientId: manual.clientId,
+            scopes: parseScopes(manual.scopes),
+            authorizationUrl: manual.authorizationUrl,
+            tokenUrl: manual.tokenUrl,
+            revocationUrl: manual.revocationUrl,
+            sessionRevokeUrl: manual.sessionRevokeUrl
+          };
+          config.api = { entitlementsUrl: manual.entitlementsUrl };
+        }
+        return config;
+      }
+
+      function populateScenarioSelect() {
+        const groups = [];
+        for (const item of SCENARIOS) {
+          let group = groups.find((entry) => entry.key === item.groupKey);
+          if (!group) { group = { key: item.groupKey, items: [] }; groups.push(group); }
+          group.items.push(item);
+        }
+        const select = $('#scenario');
+        select.innerHTML = groups.map((group) => `<optgroup label="${esc(t(group.key))}">${group.items.map((item) => `<option value="${esc(item.id)}">${esc(t(item.titleKey))}</option>`).join('')}</optgroup>`).join('');
+        select.value = state.scenarioId;
+      }
+
+      function renderScenarios() {
+        const select = $('#scenario');
+        select.value = state.scenarioId;
+        select.disabled = state.mode === 'manual';
+      }
+
+      function modeTabs() {
+        const tab = (mode, key) => `<button class="mode-tab" type="button" role="tab" aria-selected="${state.mode === mode}" data-mode="${mode}">${esc(t(key))}</button>`;
+        return `<div class="mode-tabs" role="tablist" aria-label="${esc(t('guide.title'))}">${tab('server', 'tab.server')}${tab('manual', 'tab.manual')}</div>`;
+      }
+
+      function guide() {
+        const items = ['guide.item1', 'guide.item2', 'guide.item3', 'guide.item4', 'guide.item5', 'guide.item6']
+          .map((key) => `<li>${esc(t(key))}</li>`)
+          .join('');
+        return `<details class="guide" id="config-guide" ${state.helpOpen ? 'open' : ''}><summary>${esc(t('guide.title'))}</summary><ul>${items}</ul></details>`;
+      }
+
+      function summary(config, logoFailed, loginStatus, logoPreview) {
+        const brandName = localizedValue(config.branding?.name) || t('summary.unnamedBrand');
+        const pageTitle = localizedValue(config.branding?.pageTitle) || brandName;
+        const custom = config.ui?.accountEntry === 'custom';
+        const showSettings = config.ui?.showDshAccountSettings !== false;
+        const isServer = Boolean(config.contractVersion) && config.revision != null;
+        const locales = config.locales?.supported || [];
+        const language = isServer ? locales.map(esc).join(' / ') : esc(t('summary.manualLanguage'));
+        const initial = Array.from(brandName)[0] || '星';
+        const hasPreview = Boolean(logoPreview);
+        const loginTag = loginStatus
+          ? `<span class="tag ${loginStatus.complete ? 'visible' : 'hidden'}">${esc(loginTagLabel(loginStatus))}</span>`
+          : `<span class="tag visible">${esc(t('login.configured'))}</span>`;
+        const sourceTag = isServer
+          ? esc(t('summary.sourceServer', { contract: config.contractVersion, revision: config.revision }))
+          : esc(t('summary.sourceManual'));
+        return `
+          <div class="brand-row">
+            <div class="brand-mark ${logoFailed ? 'fallback' : ''}${hasPreview ? ' has-image' : ''}" aria-hidden="true">${hasPreview ? `<img src="${esc(logoPreview)}" alt="">` : esc(initial)}</div>
+            <div class="brand-info">
+              <strong>${esc(brandName)}</strong>
+              <span>${esc(t('summary.pageTitlePrefix'))}${esc(pageTitle)} · ${language}</span>
+            </div>
+          </div>
+          <dl class="facts">
+            <div><dt>${esc(t('summary.accountEntry'))}</dt><dd><span class="tag ${custom ? 'custom' : ''}">${esc(custom ? t('summary.accountCustom') : t('summary.accountDsh'))}</span></dd></div>
+            <div><dt>${esc(t('summary.accountSettings'))}</dt><dd><span class="tag ${showSettings ? 'visible' : 'hidden'}">${esc(showSettings ? t('summary.show') : t('summary.hide'))}</span></dd></div>
+            <div><dt>${esc(t('summary.syncInterval'))}</dt><dd>${esc(t('summary.seconds', { n: config.sync?.intervalSeconds ?? 300 }))}</dd></div>
+            <div><dt>${esc(t('summary.crmLogin'))}</dt><dd>${loginTag}</dd></div>
+            <div><dt>${esc(t('summary.source'))}</dt><dd>${sourceTag}</dd></div>
+          </dl>
+        `;
+      }
+
+      function source(url, label, extra = '') {
+        return `<div class="source"><span>${esc(label)}</span>${extra ? `<span>·</span><span>${esc(extra)}</span>` : ''}${url ? `<code>${esc(url)}</code>` : ''}</div>`;
+      }
+
+      function manualError(key) {
+        const error = state.manualErrors[key];
+        if (!error) return '';
+        const message = typeof error === 'string' ? t(error) : t(error.key, error.params || {});
+        return `<div id="manual-${key}-error" class="field-error" role="alert">${esc(message)}</div>`;
+      }
+
+      function inputState(key) {
+        return state.manualErrors[key]
+          ? `aria-invalid="true" aria-describedby="manual-${key}-error"`
+          : 'aria-invalid="false"';
+      }
+
+      function localImageRow(kind) {
+        const file = state.manual[kind === 'logo' ? 'logoFile' : 'faviconFile'];
+        if (!file) return '';
+        const dims = file.width && file.height ? `${file.width} × ${file.height} px · ` : '';
+        return `
+          <div class="local-file">
+            <img src="${esc(file.dataUrl)}" alt="${esc(t(kind === 'logo' ? 'manual.imagePreviewLogoAlt' : 'manual.imagePreviewFaviconAlt'))}">
+            <div class="local-file-meta">
+              <strong>${esc(file.name)}</strong>
+              <span>${dims}${esc(formatBytes(file.size))} · ${esc(t('manual.localOnly'))}</span>
+              <button class="btn ghost small" type="button" data-action="remove-${kind}-file">${esc(t('button.remove'))}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function loginUrlField(key, id, labelKey, placeholder) {
+        return `
+          <div class="field">
+            <label class="field-label" for="${id}">${esc(t(labelKey))} <span class="optional">${esc(t('common.requiredForLogin'))}</span></label>
+            <input id="${id}" class="field-input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="${esc(placeholder)}" value="${esc(state.manual[key])}" ${inputState(key)}>
+            ${manualError(key)}
+          </div>
+        `;
+      }
+
+      function renderServerIdle() {
+        const applied = state.applied;
+        let currentNotice = '';
+        if (applied?.source === 'server') {
+          currentNotice = `<div class="notice info"><strong>${esc(t('server.notice.current', { revision: applied.config.revision }))}</strong></div>`;
+        } else if (applied?.source === 'manual') {
+          currentNotice = `<div class="notice warn"><strong>${esc(t('server.notice.manualActive'))}</strong></div>`;
+        }
+        const badge = applied
+          ? (applied.source === 'server' ? t('status.currentServer') : t('status.currentManual'))
+          : t('status.notConfigured');
+        $('#app').innerHTML = `
+          <section class="card">
+            ${modeTabs()}
+            <div class="card-head">
+              <div>
+                <h1>${esc(t('server.title'))}</h1>
+                <p class="lede">${esc(t('server.lede'))}</p>
+              </div>
+              <span class="status">${esc(badge)}</span>
+            </div>
+            ${currentNotice}
+            ${guide()}
+            <form id="config-form" novalidate>
+              <label class="field-label" for="service-url">${esc(t('server.urlLabel'))} <span class="required">${esc(t('common.required'))}</span></label>
+              <input id="service-url" name="serviceUrl" type="url" value="${esc(state.url)}" placeholder="https://crm.example.com/custom/bootstrap" spellcheck="false" autocomplete="url" aria-invalid="${state.fieldError ? 'true' : 'false'}"${state.fieldError ? ' aria-describedby="url-error"' : ''}>
+              ${state.fieldError ? `<div id="url-error" class="field-error" role="alert">${esc(t(state.fieldError))}</div>` : ''}
+              <details class="advanced">
+                <summary>${esc(t('server.advanced'))}</summary>
+                <div class="advanced-body">
+                  <label class="sr-only" for="trusted-origins">${esc(t('server.advanced'))}</label>
+                  <textarea id="trusted-origins" placeholder="${esc(t('server.trustedPlaceholder'))}">${esc(state.trustedOrigins)}</textarea>
+                  <div class="hint">${esc(t('server.trustedHint'))}</div>
+                </div>
+              </details>
+              <div class="actions">
+                <button class="btn primary" type="submit">${esc(t('button.verify'))}</button>
+                <button class="btn ghost" type="button" data-action="fill">${esc(t('button.fillDemo'))}</button>
+                ${applied?.source === 'server' ? `<button class="btn ghost" type="button" data-action="back-applied">${esc(t('button.back'))}</button>` : ''}
+              </div>
+            </form>
+          </section>
+        `;
+      }
+
+      function renderManualIdle() {
+        const applied = state.applied;
+        let currentNotice = '';
+        if (applied?.source === 'server') {
+          currentNotice = `<div class="notice warn"><strong>${esc(t('manual.notice.serverActive'))}</strong></div>`;
+        } else if (applied?.source === 'manual') {
+          currentNotice = `<div class="notice info"><strong>${esc(t('manual.notice.existing'))}</strong></div>`;
+        }
+        const badge = applied
+          ? (applied.source === 'server' ? t('status.currentServer') : t('status.currentManual'))
+          : t('status.notConfigured');
+        const manual = state.manual;
+        const authFields = [
+          loginUrlField('authorizationUrl', 'manual-auth-url', 'login.field.authorizationUrl', 'https://crm.example.com/custom/oauth/authorize'),
+          loginUrlField('tokenUrl', 'manual-token-url', 'login.field.tokenUrl', 'https://crm.example.com/custom/oauth/token'),
+          loginUrlField('revocationUrl', 'manual-revocation-url', 'login.field.revocationUrl', 'https://crm.example.com/custom/oauth/revoke'),
+          loginUrlField('sessionRevokeUrl', 'manual-session-revoke-url', 'login.field.sessionRevokeUrl', 'https://crm.example.com/custom/session/revoke'),
+          loginUrlField('entitlementsUrl', 'manual-entitlements-url', 'login.field.entitlementsUrl', 'https://crm.example.com/custom/entitlements')
+        ].join('');
+        $('#app').innerHTML = `
+          <section class="card">
+            ${modeTabs()}
+            <div class="card-head">
+              <div>
+                <h1>${esc(t('manual.title'))}</h1>
+                <p class="lede">${esc(t('manual.lede'))}</p>
+              </div>
+              <span class="status">${esc(badge)}</span>
+            </div>
+            ${currentNotice}
+            ${guide()}
+            <form id="manual-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="manual-brand-name">${esc(t('manual.brandLabel'))} <span class="required">${esc(t('common.required'))}</span></label>
+                  <input id="manual-brand-name" class="field-input" type="text" maxlength="1000" autocomplete="off" placeholder="${esc(t('manual.brandPlaceholder'))}" value="${esc(manual.brandName)}" ${inputState('brandName')}>
+                  ${manualError('brandName')}
+                </div>
+                <div class="field">
+                  <label class="field-label" for="manual-page-title">${esc(t('manual.pageTitleLabel'))} <span class="optional">${esc(t('common.optional'))}</span></label>
+                  <input id="manual-page-title" class="field-input" type="text" maxlength="1000" autocomplete="off" placeholder="${esc(t('manual.pageTitlePlaceholder'))}" value="${esc(manual.pageTitle)}" ${inputState('pageTitle')}>
+                  ${manualError('pageTitle')}
+                </div>
+                <div class="field">
+                  <label class="field-label" for="manual-logo-url">Logo <span class="optional">${esc(t('manual.imageSource'))}</span></label>
+                  <div class="input-row">
+                    <input id="manual-logo-url" class="field-input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://cdn.example.com/logo.png" value="${esc(manual.logoUrl)}" ${inputState('logoUrl')}>
+                    <button class="btn secondary small" type="button" data-action="pick-logo" aria-label="${esc(t('manual.pickLogoAria'))}">${esc(t('button.pickImage'))}</button>
+                    <input id="manual-logo-file" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+                  </div>
+                  ${localImageRow('logo')}
+                  ${manualError('logoUrl')}
+                  ${manualError('logoFile')}
+                </div>
+                <div class="field">
+                  <label class="field-label" for="manual-favicon-url">Favicon <span class="optional">${esc(t('manual.imageSource'))}</span></label>
+                  <div class="input-row">
+                    <input id="manual-favicon-url" class="field-input" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://cdn.example.com/favicon.png" value="${esc(manual.faviconUrl)}" ${inputState('faviconUrl')}>
+                    <button class="btn secondary small" type="button" data-action="pick-favicon" aria-label="${esc(t('manual.pickFaviconAria'))}">${esc(t('button.pickImage'))}</button>
+                    <input id="manual-favicon-file" type="file" accept=".png,.ico,.svg,image/png,image/x-icon,image/vnd.microsoft.icon,image/svg+xml" hidden>
+                  </div>
+                  ${localImageRow('favicon')}
+                  ${manualError('faviconUrl')}
+                  ${manualError('faviconFile')}
+                </div>
+              </div>
+              <div class="form-grid tight">
+                <div class="field">
+                  <label class="field-label" for="manual-account-entry">${esc(t('manual.accountEntry'))}</label>
+                  <select id="manual-account-entry" class="field-select" name="accountEntry">
+                    <option value="dsh" ${manual.accountEntry === 'dsh' ? 'selected' : ''}>${esc(t('manual.accountDsh'))}</option>
+                    <option value="custom" ${manual.accountEntry === 'custom' ? 'selected' : ''}>${esc(t('manual.accountCustom'))}</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <span class="field-label">${esc(t('manual.settingsLabel'))}</span>
+                  <label class="check" for="manual-show-dsh">
+                    <input id="manual-show-dsh" type="checkbox" ${manual.showDshSettings ? 'checked' : ''}>
+                    <span>${esc(t('manual.showDsh'))}</span>
+                  </label>
+                </div>
+              </div>
+              <details class="advanced" id="manual-more" ${state.openMore ? 'open' : ''}>
+                <summary>${esc(t('manual.moreSummary'))}</summary>
+                <div class="advanced-body">
+                  <div class="form-grid tight">
+                    <div class="field">
+                      <label class="field-label" for="manual-sync-interval">${esc(t('manual.syncLabel'))} <span class="optional">${esc(t('manual.syncOptional'))}</span></label>
+                      <input id="manual-sync-interval" class="field-input" type="number" min="60" max="86400" step="1" inputmode="numeric" placeholder="300" value="${esc(manual.syncInterval)}" ${inputState('syncInterval')}>
+                      ${manualError('syncInterval')}
+                    </div>
+                    <div class="field">
+                      <label class="field-label" for="manual-login-description">${esc(t('manual.loginCopyLabel'))} <span class="optional">${esc(t('common.optional'))}</span></label>
+                      <input id="manual-login-description" class="field-input" type="text" maxlength="1000" autocomplete="off" placeholder="${esc(t('manual.loginCopyPlaceholder'))}" value="${esc(manual.loginDescription)}" ${inputState('loginDescription')}>
+                      ${manualError('loginDescription')}
+                    </div>
+                  </div>
+                  <div class="auth-head">
+                    <strong>${esc(t('manual.authHead'))}</strong>
+                    <span class="optional">${esc(t('manual.authAllRequired'))}</span>
+                    <button class="btn ghost small" type="button" data-action="fill-manual-auth">${esc(t('button.fillSampleAuth'))}</button>
+                  </div>
+                  <div class="hint">${esc(t('manual.authHint'))}</div>
+                  <div class="field" style="margin-top:14px">
+                    <label class="field-label" for="manual-client-id">${esc(t('login.field.clientId'))} <span class="optional">${esc(t('common.requiredForLogin'))}</span></label>
+                    <input id="manual-client-id" class="field-input" type="text" spellcheck="false" autocomplete="off" placeholder="${esc(t('manual.clientPlaceholder'))}" value="${esc(manual.clientId)}" ${inputState('clientId')}>
+                    ${manualError('clientId')}
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="manual-scopes">${esc(t('login.field.scopes'))} <span class="optional">${esc(t('manual.scopesOptional'))}</span></label>
+                    <input id="manual-scopes" class="field-input" type="text" spellcheck="false" autocomplete="off" placeholder="${esc(t('manual.scopesPlaceholder'))}" value="${esc(manual.scopes)}" ${inputState('scopes')}>
+                    ${manualError('scopes')}
+                  </div>
+                  ${authFields}
+                  <div class="hint">${esc(t('manual.moreNote'))}</div>
+                </div>
+              </details>
+              <div class="actions">
+                <button class="btn primary" type="submit">${esc(t('button.saveApply'))}</button>
+                <button class="btn ghost" type="button" data-action="fill-manual">${esc(t('button.fillSample'))}</button>
+              </div>
+            </form>
+          </section>
+        `;
+      }
+
+      function renderIdle() {
+        if (state.mode === 'manual') renderManualIdle();
+        else renderServerIdle();
+      }
+
+      function renderLoading() {
+        const refresh = state.loadingKind === 'refresh';
+        $('#app').innerHTML = `
+          <section class="card loading" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <h2>${esc(t(refresh ? 'loading.refreshTitle' : 'loading.validateTitle'))}</h2>
+            <p>${esc(t(refresh ? 'loading.refreshSub' : 'loading.validateSub'))}</p>
+          </section>
+        `;
+      }
+
+      function renderPreview() {
+        const c = state.candidate;
+        if (!c) return;
+        const applied = state.applied;
+        let existing = '';
+        if (applied?.source === 'server') {
+          const changed = applied.url !== c.url;
+          existing = `<div class="notice ${changed ? 'warn' : 'info'}"><strong>${esc(changed ? t('server.notice.previewChangedTitle') : t('server.notice.previewSame', { revision: applied.config.revision }))}</strong>${esc(changed ? t('server.notice.previewChangedText') : t('server.notice.previewReplacing'))}</div>`;
+        } else if (applied?.source === 'manual') {
+          existing = `<div class="notice warn"><strong>${esc(t('server.notice.fromManualTitle'))}</strong>${esc(t('server.notice.fromManualText'))}</div>`;
+        }
+        const warnings = c.warnings.map((w) => `<div class="notice warn"><strong>${esc(t(w.titleKey))}</strong>${esc(t(w.detailKey))}</div>`).join('');
+        $('#app').innerHTML = `
+          <section class="card">
+            ${modeTabs()}
+            <div class="card-head">
+              <div>
+                <h1>${esc(t('preview.title'))}</h1>
+                <p class="lede">${esc(t('preview.lede'))}</p>
+              </div>
+              <span class="status ok">${esc(t('status.ready'))}</span>
+            </div>
+            ${source(c.url, scenarioTitle(c.scenarioId), `${c.config.contractVersion} · revision ${c.config.revision}`)}
+            ${warnings}
+            ${existing}
+            ${summary(c.config, c.logoFailed)}
+            <div class="actions">
+              <button class="btn primary" type="button" data-action="apply">${esc(t('button.apply'))}</button>
+              <button class="btn secondary" type="button" data-action="edit">${esc(t('button.editAddress'))}</button>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderError() {
+        const e = state.error;
+        if (!e) return;
+        const params = e.params || {};
+        const title = t(e.titleKey, params);
+        const message = t(e.messageKey, params);
+        const hint = t(e.hintKey, params);
+        const details = t(e.detailsKey, params);
+        const fix = e.fixOrigin
+          ? `<div class="actions"><button class="btn secondary small" type="button" data-action="fix">${esc(t('button.fixTrusted', { origin: e.fixOrigin }))}</button></div>`
+          : '';
+        const applied = state.applied;
+        const activeNotice = applied?.source === 'server'
+          ? `<div class="notice info"><strong>${esc(t('error.oldValid'))}</strong>${esc(t('error.serverStillActive', { revision: applied.config.revision }))}</div>`
+          : (applied?.source === 'manual'
+            ? `<div class="notice info"><strong>${esc(t('error.oldValid'))}</strong>${esc(t('error.manualStillActive'))}</div>`
+            : '');
+        $('#app').innerHTML = `
+          <section class="card">
+            ${modeTabs()}
+            <div class="card-head">
+              <div>
+                <h1 class="error-title">${esc(title)}</h1>
+                <p class="lede">${esc(message)}</p>
+              </div>
+              <span class="status error">${esc(t('status.notApplied'))}</span>
+            </div>
+            ${source(state.url, scenarioTitle(e.scenarioId), e.code)}
+            ${activeNotice}
+            <div class="help"><strong>${esc(t('error.next'))}</strong>${esc(hint)}</div>
+            ${fix}
+            <div class="actions">
+              <button class="btn primary" type="button" data-action="retry">${esc(t('button.retry'))}</button>
+              <button class="btn secondary" type="button" data-action="edit">${esc(t('button.editAddress'))}</button>
+              <button class="btn secondary" type="button" data-action="use-manual">${esc(t('button.clearUseManual'))}</button>
+              ${applied?.source === 'server' ? `<button class="btn ghost" type="button" data-action="back-applied">${esc(t('button.back'))}</button>` : ''}
+            </div>
+            <details class="technical">
+              <summary>${esc(t('error.technical'))}</summary>
+              <pre>${esc(e.code)}
+${esc(details)}</pre>
+            </details>
+          </section>
+        `;
+      }
+
+      function renderAppliedServer() {
+        const a = state.applied;
+        const re = state.refreshError;
+        const refreshError = re
+          ? `<div class="notice danger" role="alert"><strong>${esc(t(re.headingKey || re.titleKey))}</strong>${esc(t(re.messageKey, re.params || {}))}</div>`
+          : '';
+        const confirm = state.confirmRemove
+          ? `<div class="confirm"><p>${esc(t('confirm.remove'))}</p><div class="actions"><button class="btn danger small" type="button" data-action="remove-confirm">${esc(t('button.confirmRemove'))}</button><button class="btn secondary small" type="button" data-action="remove-cancel">${esc(t('button.cancel'))}</button></div></div>`
+          : '';
+        $('#app').innerHTML = `
+          <section class="card">
+            ${modeTabs()}
+            <div class="card-head">
+              <div>
+                <h1>${esc(t('applied.title'))}</h1>
+                <p class="lede">${esc(t('applied.serverLede', { contract: a.config.contractVersion, revision: a.config.revision, time: formatTime(a.appliedAt) }))}</p>
+              </div>
+              <span class="status ok">${esc(t('status.active'))}</span>
+            </div>
+            ${source(a.url, t('source.serverActive'))}
+            ${refreshError}
+            ${summary(a.config, a.logoFailed)}
+            ${state.confirmRemove ? confirm : `
+              <div class="actions">
+                <button class="btn primary" type="button" data-action="refresh">${esc(t('button.refresh'))}</button>
+                <button class="btn secondary" type="button" data-action="edit">${esc(t('button.editAddress'))}</button>
+                <button class="btn danger" type="button" data-action="remove">${esc(t('button.removeConfig'))}</button>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderAppliedManual() {
+        const a = state.applied;
+        const login = a.loginStatus || { complete: true, missingKeys: [], any: true };
+        let loginNotice = '';
+        if (!login.complete) {
+          const detail = login.missingKeys?.length
+            ? t('manual.loginMissing', { fields: loginMissingLabels(login).join(t('common.listSeparator')) })
+            : t('manual.loginNotConfigured');
+          loginNotice = `<div class="notice warn"><strong>${esc(t('manual.loginMissingTitle'))}</strong>${esc(detail)}</div>`;
+        }
+        const switchNotice = a.switchedFrom === 'server'
+          ? `<div class="notice info"><strong>${esc(t('manual.switchedTitle'))}</strong>${esc(t('manual.switchedText'))}</div>`
+          : '';
+        const authNotice = a.authChanged
+          ? `<div class="notice warn"><strong>${esc(t('manual.authChangedTitle'))}</strong>${esc(t('manual.authChangedText'))}</div>`
+          : '';
+        const confirm = state.confirmRemove
+          ? `<div class="confirm"><p>${esc(t('confirm.remove'))}</p><div class="actions"><button class="btn danger small" type="button" data-action="remove-confirm">${esc(t('button.confirmRemove'))}</button><button class="btn secondary small" type="button" data-action="remove-cancel">${esc(t('button.cancel'))}</button></div></div>`
+          : '';
+        $('#app').innerHTML = `
+          <section class="card">
+            ${modeTabs()}
+            <div class="card-head">
+              <div>
+                <h1>${esc(t('applied.manualTitle'))}</h1>
+                <p class="lede">${esc(t('applied.manualLede', { time: formatTime(a.appliedAt), status: login.complete ? t('applied.manualLoginEnabled') : t('applied.manualBrandOnly') }))}</p>
+              </div>
+              <span class="status ok">${esc(t('status.active'))}</span>
+            </div>
+            ${source('', t('source.manualActive'), t('source.manualName'))}
+            ${switchNotice}
+            ${authNotice}
+            ${loginNotice}
+            ${summary(a.config, a.logoFailed, a.loginStatus, a.logoPreview)}
+            ${state.confirmRemove ? confirm : `
+              <div class="actions">
+                <button class="btn primary" type="button" data-action="edit-manual">${esc(t(login.complete ? 'button.editConfig' : 'button.completeLogin'))}</button>
+                <button class="btn danger" type="button" data-action="remove">${esc(t('button.removeConfig'))}</button>
+              </div>
+            `}
+          </section>
+        `;
+      }
+
+      function renderApplied() {
+        if (!state.applied) return;
+        if (state.applied.source === 'manual') renderAppliedManual();
+        else renderAppliedServer();
+      }
+
+      function render() {
+        renderScenarios();
+        if (state.screen === 'idle') renderIdle();
+        else if (state.screen === 'loading') renderLoading();
+        else if (state.screen === 'preview') renderPreview();
+        else if (state.screen === 'error') renderError();
+        else if (state.screen === 'applied') renderApplied();
+        window.scrollTo(0, 0);
+      }
+
+      function toast(text) {
+        const el = $('#toast');
+        el.textContent = text;
+        el.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => { el.hidden = true; }, 3000);
+      }
+
+      function validate() {
+        if (state.mode !== 'server') return;
+        const input = $('#service-url');
+        if (input) state.url = input.value;
+        const trusted = $('#trusted-origins');
+        if (trusted) state.trustedOrigins = trusted.value;
+        const fieldError = checkUrl(state.url);
+        if (fieldError) {
+          state.fieldError = fieldError;
+          state.error = null;
+          state.screen = 'idle';
+          render();
+          const field = $('#service-url');
+          if (field) field.focus();
+          return;
+        }
+        state.url = state.url.trim();
+        state.fieldError = '';
+        state.error = null;
+        state.refreshError = null;
+        state.screen = 'loading';
+        state.loadingKind = 'validate';
+        render();
+        window.clearTimeout(loadTimer);
+        loadTimer = window.setTimeout(() => {
+          const result = evaluate(state.scenarioId, state.trustedOrigins);
+          state.loadingKind = null;
+          if (result.ok) {
+            state.candidate = result;
+            state.error = null;
+            state.screen = 'preview';
+          } else {
+            state.candidate = null;
+            state.error = { ...result.error, scenarioId: result.scenarioId };
+            state.screen = 'error';
+          }
+          render();
+        }, 700);
+      }
+
+      function apply() {
+        if (state.mode !== 'server' || !state.candidate) return;
+        const previousSource = state.applied?.source;
+        state.applied = { ...state.candidate, source: 'server', appliedAt: new Date() };
+        state.candidate = null;
+        state.error = null;
+        state.refreshError = null;
+        state.confirmRemove = false;
+        state.screen = 'applied';
+        render();
+        toast(previousSource === 'manual'
+          ? t('toast.appliedFromManual', { revision: state.applied.config.revision })
+          : t('toast.applied', { revision: state.applied.config.revision }));
+      }
+
+      function refresh() {
+        if (!state.applied || state.applied.source !== 'server' || state.screen === 'loading') return;
+        state.refreshError = null;
+        state.confirmRemove = false;
+        state.screen = 'loading';
+        state.loadingKind = 'refresh';
+        render();
+        window.clearTimeout(loadTimer);
+        loadTimer = window.setTimeout(() => {
+          const previous = state.applied;
+          const result = evaluate(state.scenarioId, state.trustedOrigins);
+          state.loadingKind = null;
+          state.screen = 'applied';
+          if (!result.ok) {
+            state.refreshError = { ...result.error, headingKey: 'refresh.failedTitle' };
+            render();
+            return;
+          }
+          if (result.config.revision > previous.config.revision) {
+            state.applied = { ...result, source: 'server', url: previous.url, appliedAt: new Date() };
+            render();
+            toast(t('toast.updated', { revision: result.config.revision }));
+          } else if (result.config.revision === previous.config.revision) {
+            render();
+            toast(t('toast.latest'));
+          } else {
+            state.refreshError = {
+              headingKey: 'refresh.staleTitle',
+              messageKey: 'refresh.staleMessage',
+              params: { version: result.config.revision, current: previous.config.revision }
+            };
+            render();
+          }
+        }, 700);
+      }
+
+      function edit() {
+        state.mode = 'server';
+        state.screen = 'idle';
+        state.candidate = null;
+        state.error = null;
+        state.refreshError = null;
+        state.confirmRemove = false;
+        state.fieldError = '';
+        render();
+        const field = $('#service-url');
+        if (field) field.focus();
+      }
+
+      function editManual() {
+        state.mode = 'manual';
+        state.screen = 'idle';
+        state.candidate = null;
+        state.error = null;
+        state.refreshError = null;
+        state.confirmRemove = false;
+        state.manualErrors = {};
+        const appliedLogin = state.applied?.source === 'manual' ? state.applied.loginStatus : null;
+        state.openMore = Boolean(appliedLogin && !appliedLogin.complete);
+        render();
+        let targetId = 'manual-brand-name';
+        if (appliedLogin && !appliedLogin.complete) {
+          const firstMissing = LOGIN_FIELDS.find((field) => appliedLogin.missingKeys?.includes(field.key));
+          if (firstMissing) targetId = firstMissing.id;
+        }
+        const field = document.getElementById(targetId);
+        if (field) field.focus();
+      }
+
+      function backApplied() {
+        if (!state.applied) return;
+        state.mode = state.applied.source;
+        state.screen = 'applied';
+        state.error = null;
+        state.candidate = null;
+        state.refreshError = null;
+        state.confirmRemove = false;
+        render();
+      }
+
+      function reset() {
+        const theme = state.theme;
+        const locale = state.locale;
+        window.clearTimeout(loadTimer);
+        state = freshState();
+        state.theme = theme;
+        state.locale = locale;
+        applyTheme();
+        applyLocale();
+        populateScenarioSelect();
+        render();
+        toast(t('toast.reset'));
+      }
+
+      function fixTrusted() {
+        if (!state.error?.fixOrigin) return;
+        state.trustedOrigins = state.trustedOrigins.trim()
+          ? `${state.trustedOrigins.trim()}\n${state.error.fixOrigin}`
+          : state.error.fixOrigin;
+        state.error = null;
+        state.screen = 'idle';
+        render();
+        validate();
+      }
+
+      function removeConfirm() {
+        const removed = state.applied;
+        state.applied = null;
+        state.screen = 'idle';
+        state.confirmRemove = false;
+        state.error = null;
+        state.refreshError = null;
+        state.candidate = null;
+        state.fieldError = '';
+        state.url = '';
+        state.trustedOrigins = '';
+        state.manual = blankManual();
+        state.manualErrors = {};
+        state.openMore = false;
+        if (removed?.source === 'manual') {
+          state.mode = 'manual';
+          toast(t('toast.manualRemoved'));
+        } else {
+          state.mode = 'server';
+          toast(t('toast.removed'));
+        }
+        render();
+      }
+
+      function switchMode(mode) {
+        if (mode === state.mode || state.screen === 'loading') return;
+        state.mode = mode;
+        state.candidate = null;
+        state.error = null;
+        state.fieldError = '';
+        state.refreshError = null;
+        state.confirmRemove = false;
+        state.manualErrors = {};
+        if (state.applied?.source === mode) state.screen = 'applied';
+        else state.screen = 'idle';
+        render();
+      }
+
+      function useManual() {
+        state.url = '';
+        state.mode = 'manual';
+        state.screen = 'idle';
+        state.candidate = null;
+        state.error = null;
+        state.fieldError = '';
+        state.refreshError = null;
+        state.manualErrors = {};
+        state.confirmRemove = false;
+        render();
+        const field = $('#manual-brand-name');
+        if (field) field.focus();
+        toast(t('toast.addressCleared'));
+      }
+
+      function collectManualForm() {
+        const value = (id) => {
+          const el = document.getElementById(id);
+          return el ? el.value : '';
+        };
+        const checkbox = document.getElementById('manual-show-dsh');
+        state.manual = {
+          brandName: value('manual-brand-name'),
+          pageTitle: value('manual-page-title'),
+          logoUrl: value('manual-logo-url'),
+          faviconUrl: value('manual-favicon-url'),
+          logoFile: state.manual.logoFile || null,
+          faviconFile: state.manual.faviconFile || null,
+          accountEntry: value('manual-account-entry'),
+          showDshSettings: checkbox ? checkbox.checked : true,
+          syncInterval: value('manual-sync-interval'),
+          loginDescription: value('manual-login-description'),
+          clientId: value('manual-client-id'),
+          scopes: value('manual-scopes'),
+          authorizationUrl: value('manual-auth-url'),
+          tokenUrl: value('manual-token-url'),
+          revocationUrl: value('manual-revocation-url'),
+          sessionRevokeUrl: value('manual-session-revoke-url'),
+          entitlementsUrl: value('manual-entitlements-url')
+        };
+      }
+
+      function focusFirstManualError() {
+        for (const [id, key] of Object.entries(MANUAL_INPUTS)) {
+          if (!state.manualErrors[key]) continue;
+          const field = document.getElementById(id);
+          if (field) {
+            field.focus();
+            if (field.scrollIntoView) field.scrollIntoView({ block: 'center' });
+          }
+          return;
+        }
+        if (state.manualErrors.logoFile) {
+          const button = document.querySelector('[data-action="pick-logo"]');
+          if (button) {
+            button.focus();
+            if (button.scrollIntoView) button.scrollIntoView({ block: 'center' });
+          }
+          return;
+        }
+        if (state.manualErrors.faviconFile) {
+          const button = document.querySelector('[data-action="pick-favicon"]');
+          if (button) {
+            button.focus();
+            if (button.scrollIntoView) button.scrollIntoView({ block: 'center' });
+          }
+        }
+      }
+
+      function submitManual() {
+        collectManualForm();
+        const normalized = {};
+        for (const [key, value] of Object.entries(state.manual)) {
+          normalized[key] = typeof value === 'string' ? value.trim() : value;
+        }
+        state.manual = normalized;
+        const errors = validateManual(normalized);
+        if (state.manualErrors.logoFile) errors.logoFile = state.manualErrors.logoFile;
+        if (state.manualErrors.faviconFile) errors.faviconFile = state.manualErrors.faviconFile;
+        if (Object.keys(errors).length) {
+          state.manualErrors = errors;
+          state.screen = 'idle';
+          state.mode = 'manual';
+          if (errors.syncInterval || errors.loginDescription || LOGIN_FIELDS.some((field) => errors[field.key])) {
+            state.openMore = true;
+          }
+          render();
+          focusFirstManualError();
+          return;
+        }
+        const login = manualLoginState(normalized);
+        const previous = state.applied;
+        const previousSource = previous?.source;
+        const authChanged = Boolean(
+          previousSource === 'manual'
+          && previous.loginStatus?.complete
+          && previous.manualSnapshot
+          && authSnapshot(previous.manualSnapshot) !== authSnapshot(normalized)
+        );
+        state.applied = {
+          source: 'manual',
+          config: buildManualConfig(normalized, login),
+          appliedAt: new Date(),
+          logoFailed: false,
+          loginStatus: { ...login },
+          logoPreview: normalized.logoFile?.dataUrl || '',
+          manualSnapshot: { ...normalized },
+          switchedFrom: previousSource === 'server' ? 'server' : null,
+          authChanged
+        };
+        state.mode = 'manual';
+        state.screen = 'applied';
+        state.candidate = null;
+        state.error = null;
+        state.fieldError = '';
+        state.refreshError = null;
+        state.confirmRemove = false;
+        state.manualErrors = {};
+        state.openMore = !login.complete;
+        state.url = '';
+        render();
+        let text = login.complete ? t('toast.manualApplied') : t('toast.manualBrandOnly');
+        if (previousSource === 'server') text += t('toast.serverCleanupSuffix');
+        else if (authChanged) text = t('toast.manualAuthChanged');
+        toast(text);
+      }
+
+      function fillManualAuth() {
+        state.openMore = true;
+        for (const [key, value] of Object.entries(SAMPLE_LOGIN)) {
+          state.manual[key] = value;
+          const field = LOGIN_FIELDS.find((item) => item.key === key);
+          if (field) delete state.manualErrors[key];
+          const input = field ? document.getElementById(field.id) : null;
+          if (input) {
+            input.value = value;
+            input.setAttribute('aria-invalid', 'false');
+          }
+          if (field) {
+            const error = document.getElementById(`manual-${key}-error`);
+            if (error) error.remove();
+          }
+        }
+        render();
+      }
+
+      function syncManualInput(target) {
+        if (!target.isConnected) return false;
+        const key = MANUAL_INPUTS[target.id];
+        if (!key) return false;
+        state.manual[key] = target.type === 'checkbox' ? target.checked : target.value;
+        if (state.manualErrors[key]) {
+          delete state.manualErrors[key];
+          target.setAttribute('aria-invalid', 'false');
+          const error = document.getElementById(`manual-${key}-error`);
+          if (error) error.remove();
+        }
+        if ((key === 'logoUrl' || key === 'faviconUrl') && String(target.value || '').trim()) {
+          const fileKey = key === 'logoUrl' ? 'logoFile' : 'faviconFile';
+          if (state.manual[fileKey] || state.manualErrors[fileKey]) {
+            state.manual[fileKey] = null;
+            delete state.manualErrors[fileKey];
+            const container = target.closest('.field');
+            if (container) {
+              const row = container.querySelector('.local-file');
+              if (row) row.remove();
+              const error = container.querySelector(`#manual-${fileKey}-error`);
+              if (error) error.remove();
+            }
+          }
+        }
+        return true;
+      }
+
+      async function handleLocalImageSelection(kind, file) {
+        if (!file) return;
+        const fileKey = kind === 'logo' ? 'logoFile' : 'faviconFile';
+        const urlKey = kind === 'logo' ? 'logoUrl' : 'faviconUrl';
+        const result = await inspectLocalImage(file, kind);
+        if (result.error) {
+          state.manualErrors[fileKey] = result.error;
+          render();
+          return;
+        }
+        state.manual[fileKey] = result.asset;
+        state.manual[urlKey] = '';
+        delete state.manualErrors[fileKey];
+        delete state.manualErrors[urlKey];
+        render();
+      }
+
+      document.querySelector('#scenario').addEventListener('change', (event) => {
+        state.scenarioId = event.target.value;
+        if (state.mode !== 'server') return;
+        if (state.screen === 'preview' || state.screen === 'error') {
+          validate();
+        } else if (state.screen === 'applied' && state.applied?.source === 'server') {
+          toast(t('toast.scenarioChanged'));
+        }
+      });
+
+      document.querySelector('#resetDemo').addEventListener('click', reset);
+
+      document.querySelector('#demoTheme').addEventListener('change', (event) => {
+        state.theme = event.target.value;
+        applyTheme();
+      });
+
+      document.querySelector('#demoLocale').addEventListener('change', (event) => {
+        state.locale = event.target.value;
+        const toastEl = $('#toast');
+        if (toastEl) toastEl.hidden = true;
+        applyLocale();
+        populateScenarioSelect();
+        render();
+      });
+
+      document.addEventListener('submit', (event) => {
+        if (event.target.id === 'config-form') {
+          event.preventDefault();
+          validate();
+        } else if (event.target.id === 'manual-form') {
+          event.preventDefault();
+          submitManual();
+        }
+      });
+
+      document.addEventListener('click', (event) => {
+        const tab = event.target.closest('[data-mode]');
+        if (tab && tab.classList.contains('mode-tab')) {
+          switchMode(tab.dataset.mode);
+          return;
+        }
+        const button = event.target.closest('[data-action]');
+        if (!button) return;
+        const action = button.dataset.action;
+        if (action === 'fill') {
+          state.url = SAMPLE_URL;
+          state.fieldError = '';
+          render();
+          const field = $('#service-url');
+          if (field) field.focus();
+        } else if (action === 'fill-manual') {
+          state.manual = sampleManual();
+          state.manualErrors = {};
+          state.openMore = false;
+          render();
+        } else if (action === 'fill-manual-auth') {
+          fillManualAuth();
+        } else if (action === 'pick-logo') {
+          const input = document.getElementById('manual-logo-file');
+          if (input) input.click();
+        } else if (action === 'pick-favicon') {
+          const input = document.getElementById('manual-favicon-file');
+          if (input) input.click();
+        } else if (action === 'remove-logo-file' || action === 'remove-favicon-file') {
+          const fileKey = action === 'remove-logo-file' ? 'logoFile' : 'faviconFile';
+          state.manual[fileKey] = null;
+          delete state.manualErrors[fileKey];
+          render();
+        } else if (action === 'apply') apply();
+        else if (action === 'edit') edit();
+        else if (action === 'edit-manual') editManual();
+        else if (action === 'retry') validate();
+        else if (action === 'back-applied') backApplied();
+        else if (action === 'refresh') refresh();
+        else if (action === 'remove') { state.confirmRemove = true; render(); }
+        else if (action === 'remove-cancel') { state.confirmRemove = false; render(); }
+        else if (action === 'remove-confirm') removeConfirm();
+        else if (action === 'fix') fixTrusted();
+        else if (action === 'use-manual') useManual();
+      });
+
+      document.addEventListener('input', (event) => {
+        if (event.target.id === 'service-url') {
+          state.url = event.target.value;
+          if (state.fieldError) {
+            state.fieldError = '';
+            event.target.setAttribute('aria-invalid', 'false');
+            const error = document.getElementById('url-error');
+            if (error) error.remove();
+          }
+        }
+        if (event.target.id === 'trusted-origins') state.trustedOrigins = event.target.value;
+        syncManualInput(event.target);
+      });
+
+      document.addEventListener('change', (event) => {
+        if (event.target.id === 'manual-logo-file') {
+          handleLocalImageSelection('logo', event.target.files && event.target.files[0]);
+          return;
+        }
+        if (event.target.id === 'manual-favicon-file') {
+          handleLocalImageSelection('favicon', event.target.files && event.target.files[0]);
+          return;
+        }
+        if (event.target.tagName === 'SELECT' || event.target.type === 'checkbox') {
+          syncManualInput(event.target);
+        }
+      });
+
+      document.addEventListener('toggle', (event) => {
+        if (event.target.id === 'manual-more') state.openMore = event.target.open;
+        else if (event.target.id === 'config-guide') state.helpOpen = event.target.open;
+      }, true);
+
+      applyTheme();
+      applyLocale();
+      populateScenarioSelect();
+      render();
+    })();
+
+  </script>
+</body>
+</html>
