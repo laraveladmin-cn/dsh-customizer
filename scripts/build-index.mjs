@@ -69,7 +69,7 @@ function buildIndex() {
         name: pkg.name,
         title: titles,
         description: descriptions,
-        icon: `https://cdn.jsdelivr.net/npm/${pkg.name}/icon.svg`,
+        icon: `https://fastly.jsdelivr.net/npm/${pkg.name}/icon.svg`,
         author: typeof pkg.author === 'string' ? pkg.author : pkg.author?.name,
         homepage: pkg.homepage,
         repository: {

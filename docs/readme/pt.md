@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.0 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.1.1 · DSH `^0.4.0-rc.1` · MIT
 
 ## Prévia
 
@@ -54,9 +54,9 @@ Para um checkout local durante o desenvolvimento, selecione este diretório em *
 
 ## Integração com o servidor
 
-Guia público de integração (disponível após publicar `@laraveladmin/dsh-customizer@0.1.0`):
+Guia público de integração (disponível após publicar `@laraveladmin/dsh-customizer@0.1.1`):
 
-`https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.0/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/lib/SERVER_AGENT_GUIDE.md`
 
 O guia contém links públicos fixados por versão para o contrato completo e o OpenAPI. Implementações de servidor não devem depender de caminhos locais dentro do diretório de instalação do plugin; o contrato público e o OpenAPI são a única fonte de verdade.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-12-28
+
+- Switch the default public documentation CDN and market icon host from `cdn.jsdelivr.net` to `fastly.jsdelivr.net`, and move version-pinned documentation links to `0.1.1`. This keeps the docs, contract, OpenAPI, market index and icon reachable on networks where `cdn.jsdelivr.net` is blocked.
+
 ## 0.1.0 — 2026-12-28
 
 - Initial configuration-center release for DeepSeek Harness.

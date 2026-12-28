@@ -17,7 +17,7 @@ test('market index is a complete localized format-1 descriptor for this package 
   assert.equal(plugin.versions[0].version, pkg.version)
   assert.equal(plugin.versions[0].source.type, 'npm')
   assert.equal(plugin.versions[0].engines.dsh, pkg.engines.dsh)
-  assert.match(plugin.icon, /^https:\/\/cdn\.jsdelivr\.net\/npm\/@laraveladmin\/dsh-customizer\/icon\.svg$/)
+  assert.match(plugin.icon, /^https:\/\/fastly\.jsdelivr\.net\/npm\/@laraveladmin\/dsh-customizer\/icon\.svg$/)
   assert.equal(plugin.homepage, pkg.homepage)
   assert.equal(plugin.repository.url, pkg.repository.url.replace(/^git\+/, ''))
   const languageKeys = SUPPORTED_LOCALES.map((locale) => locale.toLowerCase())

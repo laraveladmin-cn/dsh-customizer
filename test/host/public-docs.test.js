@@ -5,10 +5,10 @@ import { getPublicDocs } from '../../src/host/public-docs.js'
 import { DOCS_BASE_ENV } from '../../src/shared/public-docs.js'
 
 test('Host exposes one version-pinned public guide URL and hides invalid overrides', () => {
-  const meta = { name: '@laraveladmin/dsh-customizer', version: '0.1.0' }
+  const meta = { name: '@laraveladmin/dsh-customizer', version: '0.1.1' }
   const docs = getPublicDocs({}, meta)
-  assert.equal(docs.url, 'https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.0/lib/SERVER_AGENT_GUIDE.md')
-  assert.equal(docs.version, '0.1.0')
+  assert.equal(docs.url, 'https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/lib/SERVER_AGENT_GUIDE.md')
+  assert.equal(docs.version, '0.1.1')
   assert.equal(docs.error, null)
   const staged = getPublicDocs({ [DOCS_BASE_ENV]: 'https://docs.example.test/customizer' }, meta)
   assert.equal(staged.url, 'https://docs.example.test/customizer/lib/SERVER_AGENT_GUIDE.md')

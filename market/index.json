@@ -99,7 +99,7 @@
         "tr": "DeepSeek Harness için CRM dağıtım yapılandırma merkezi: sunucu yönetimli bootstrap veya manuel marka, logo, hesap girişi ve senkronizasyon ayarları; 19 arayüz dili ve herkese açık bir entegrasyon belgesi URL'si.",
         "vi": "Trung tâm cấu hình triển khai CRM cho DeepSeek Harness: cấu hình bootstrap từ máy chủ hoặc thiết lập thủ công thương hiệu, logo, mục tài khoản và đồng bộ, với 19 ngôn ngữ giao diện và URL tài liệu tích hợp công khai."
       },
-      "icon": "https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer/icon.svg",
+      "icon": "https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer/icon.svg",
       "author": "laraveladmin",
       "homepage": "https://github.com/laraveladmin-cn/dsh-customizer#readme",
       "repository": {
@@ -122,8 +122,8 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798452982,
+          "version": "0.1.1",
+          "publishTimestamp": 1798470326,
           "source": {
             "type": "npm"
           },

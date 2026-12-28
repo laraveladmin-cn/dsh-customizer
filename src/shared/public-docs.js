@@ -11,7 +11,7 @@ export const DOCS_PLACEHOLDERS = Object.freeze({
 
 /** The npm-backed CDN location that becomes public when this exact version is published. */
 export function buildDocsBaseUrl({ name, version }) {
-  return `https://cdn.jsdelivr.net/npm/${name}@${version}`
+  return `https://fastly.jsdelivr.net/npm/${name}@${version}`
 }
 
 export function isPublicHttpsUrl(raw) {

@@ -12,9 +12,9 @@ import {
 test('public docs use version-pinned HTTPS jsDelivr URLs by default', () => {
   const resolved = resolvePublicDocs({ name: '@laraveladmin/dsh-customizer', version: '1.2.3' })
   assert.equal(resolved.ok, true)
-  assert.equal(resolved.urls.guide, 'https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer@1.2.3/lib/SERVER_AGENT_GUIDE.md')
-  assert.equal(resolved.urls.contract, 'https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer@1.2.3/docs/server-api-contract.md')
-  assert.equal(resolved.urls.openapi, 'https://cdn.jsdelivr.net/npm/@laraveladmin/dsh-customizer@1.2.3/docs/server-api-openapi.yaml')
+  assert.equal(resolved.urls.guide, 'https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@1.2.3/lib/SERVER_AGENT_GUIDE.md')
+  assert.equal(resolved.urls.contract, 'https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@1.2.3/docs/server-api-contract.md')
+  assert.equal(resolved.urls.openapi, 'https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@1.2.3/docs/server-api-openapi.yaml')
   for (const url of Object.values(resolved.urls)) assert.equal(isPublicHttpsUrl(url), true)
 })
 
