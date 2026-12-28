@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · **ไทย** · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.1 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
 
 ## ตัวอย่าง
 
@@ -54,9 +54,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## การเชื่อมต่อเซิร์ฟเวอร์
 
-คู่มือการเชื่อมต่อสาธารณะ (พร้อมใช้งานหลังเผยแพร่ `@laraveladmin/dsh-customizer@0.1.1`):
+คู่มือการเชื่อมต่อสาธารณะ (พร้อมใช้งานหลังเผยแพร่ `@laraveladmin/dsh-customizer@0.1.2`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
 
 คู่มือนี้มีลิงก์สาธารณะที่ระบุเวอร์ชันไปยังสัญญาฉบับเต็มและ OpenAPI การใช้งานฝั่งเซิร์ฟเวอร์ต้องไม่พึ่งพาพาธภายในไดเรกทอรีที่ติดตั้งปลั๊กอิน สัญญาสาธารณะและ OpenAPI เป็นแหล่งข้อมูลอ้างอิงเดียว
 

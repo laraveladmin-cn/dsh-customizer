@@ -1,6 +1,6 @@
 # 发布与插件市场上架说明
 
-本文件是发布操作手册。0.1.0 与 0.1.1 已发布到 npm 与 GitHub。后续版本推荐使用 GitHub Actions Trusted Publishing 自动发布；`dshmarket` 目录条目已提交 awesome-dsh-plugin（PR #27656），等待上游审核合并。
+本文件是发布操作手册。0.1.0 与 0.1.1 已发布到 npm 与 GitHub；从 0.1.2 起使用 GitHub Actions Trusted Publishing 自动发布。`dshmarket` 目录条目已提交 awesome-dsh-plugin（PR #27656），等待上游审核合并。
 
 ## 1. 发布前确认
 
@@ -41,7 +41,7 @@ npm pack --dry-run
 | Workflow filename | `release.yml` |
 | Environment name | 留空 |
 
-允许 `npm publish` 并完成 2FA 确认。仓库 secret `NPM_TOKEN`（Automation / bypass 2FA granular token）存在时，流水线会优先使用它。
+允许 `npm publish` 并完成 2FA 确认。流水线优先使用 OIDC；只有在 OIDC 不可用时才回退到仓库 secret `NPM_TOKEN`（Automation / bypass 2FA granular token）。
 
 日常发布步骤：
 
@@ -66,13 +66,13 @@ npm publish --access public --registry=https://registry.npmjs.org/
 pnpm run docs:check
 ```
 
-该命令检查三个 JSON/Markdown 资源的 HTTP 可达性，并确认指南正文包含当前版本的契约和 OpenAPI 链接。若 jsDelivr 缓存未刷新，可访问 `https://purge.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/` 后重试。
+该命令检查三个 JSON/Markdown 资源的 HTTP 可达性，并确认指南正文包含当前版本的契约和 OpenAPI 链接。若 jsDelivr 缓存未刷新，可访问 `https://purge.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/` 后重试。
 
 4. 检查公开地址可直接读取：
 
-- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/lib/SERVER_AGENT_GUIDE.md`
-- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/docs/server-api-contract.md`
-- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/docs/server-api-openapi.yaml`
+- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/docs/server-api-contract.md`
+- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/docs/server-api-openapi.yaml`
 
 ## 5. 插件市场索引
 
@@ -85,7 +85,7 @@ https://raw.githubusercontent.com/laraveladmin-cn/dsh-customizer/main/market/ind
 或 jsDelivr：
 
 ```text
-https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.1/market/index.json
+https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/market/index.json
 ```
 
 索引中的标题、描述和标签用于搜索 `DSH Customizer`、`dsh-customizer`、CRM、branding、i18n 等关键词。提交索引后确认 19 种语言标题/描述可见，图标可加载；页面中的 `meta.detail` 指向对应语言详情文档。

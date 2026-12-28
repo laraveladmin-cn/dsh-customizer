@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 2026-12-28
+
+- Add GitHub Actions CI and a tag-driven release workflow with npm Trusted Publishing (OIDC), automatic GitHub Release creation, and an NPM_TOKEN fallback.
+- Include the corrected awesome-dsh-plugin submission entry and the updated release manual in the published package.
+
 ## 0.1.1 — 2026-12-28
 
 - Switch the default public documentation CDN and market icon host from `cdn.jsdelivr.net` to `fastly.jsdelivr.net`, and move version-pinned documentation links to `0.1.1`. This keeps the docs, contract, OpenAPI, market index and icon reachable on networks where `cdn.jsdelivr.net` is blocked.
