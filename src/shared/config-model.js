@@ -25,6 +25,7 @@ export function createDefaultManualConfig() {
     branding: {
       name: { default: '' },
       pageTitle: { default: '' },
+      heroHeadline: { default: '' },
       logo: {},
       favicon: {},
       loginCopy: { description: { default: '' } },
@@ -84,6 +85,7 @@ export function normalizeManualConfig(raw) {
     branding: {
       name: normalizeLocalizedText(branding.name),
       pageTitle: normalizeLocalizedText(branding.pageTitle),
+      heroHeadline: normalizeLocalizedText(branding.heroHeadline),
       logo: normalizeImageSet(branding.logo),
       favicon: normalizeImageSet(branding.favicon),
       loginCopy,
@@ -167,6 +169,9 @@ export function validateManualInput(raw) {
   if (localizedTextDefault(branding.pageTitle).length > MAX_TEXT_LENGTH) {
     errors['branding.pageTitle'] = 'TEXT_TOO_LONG'
   }
+  if (localizedTextDefault(branding.heroHeadline).length > MAX_TEXT_LENGTH) {
+    errors['branding.heroHeadline'] = 'TEXT_TOO_LONG'
+  }
   const copy = isPlainObject(branding.loginCopy) ? branding.loginCopy : {}
   for (const key of ['heading', 'description', 'buttonLabel']) {
     if (localizedTextDefault(copy[key]).length > MAX_TEXT_LENGTH) {
@@ -230,6 +235,7 @@ export function buildManualEffectiveConfig(manual) {
   if (!name.default.trim()) return null
   const branding = { name }
   if (nonEmptyLocalized(normalized.branding.pageTitle)) branding.pageTitle = normalized.branding.pageTitle
+  if (nonEmptyLocalized(normalized.branding.heroHeadline)) branding.heroHeadline = normalized.branding.heroHeadline
   if (Object.keys(normalized.branding.logo).length > 0) branding.logo = normalized.branding.logo
   if (Object.keys(normalized.branding.favicon).length > 0) branding.favicon = normalized.branding.favicon
   const copy = {}

@@ -31,12 +31,12 @@ export function Tag({ tone = 'neutral', children }) {
   return <span className={`dc-tag dc-tag-${tone}`}>{children}</span>
 }
 
-export function Field({ id, label, required = false, optional = false, hint, error, t, children }) {
+export function Field({ id, label, required = false, optional = false, wide = false, hint, error, t, children }) {
   const hintId = hint && id ? `${id}-hint` : undefined
   const errorId = error && id ? `${id}-error` : undefined
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined
   return (
-    <div className="dc-field">
+    <div className={wide ? 'dc-field dc-field-wide' : 'dc-field'}>
       <label className="dc-label" htmlFor={id}>
         <span>{label}</span>
         {required && <span className="dc-label-required">{t('common.required')}</span>}

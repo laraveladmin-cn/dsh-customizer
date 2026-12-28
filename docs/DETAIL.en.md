@@ -2,7 +2,7 @@
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · **English** · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](images/market/applied.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name, new-session hero mark, and custom hero headline](images/market/applied.en.webp)
 
 | Chinese UI (light) | Dark theme (English) |
 | --- | --- |
@@ -18,8 +18,9 @@ Customize DeepSeek Harness with CRM branding and deployment configuration: manag
 
 - **Configuration center**: two option cards with short descriptions switch the same page between **Server configuration** and **Manual setup**, with a clear selected state and a content fade transition.
 - **Server configuration**: enter the full bootstrap URL, validate and preview it, then apply it. Failures use stable localized error codes.
-- **Manual setup**: brand name, page title, logo/favicon, account entry, official account-settings visibility, sync interval, login copy, and OAuth/sync endpoints. Usernames, passwords, and model/MCP tokens are never entered here.
+- **Manual setup**: brand name, page title, new-session headline, logo/favicon, account entry, official account-settings visibility, sync interval, login copy, and OAuth/sync endpoints. Usernames, passwords, and model/MCP tokens are never entered here.
 - **DSH main-interface branding**: with an active configuration, DSH's public slots replace the sidebar mark and name and the new-session hero mark with the configured logo (or brand initial) and localized brand name. The logo follows light/dark themes, the name follows the active UI locale, and removing the configuration or unloading the plugin restores DSH's official brand.
+- **New-session headline**: manual setup or the server's `branding.heroHeadline` can replace the default “Into the Unknown” headline on a blank new session; leave it empty to keep DSH's default for the active language. Only the new-session hero changes, not existing session titles.
 - **Local images**: the Host validates PNG/JPEG/WebP logos and PNG/ICO/static SVG favicons, stores them by content address in the plugin data directory, and configuration keeps only managed references or HTTPS URLs.
 - **Public integration docs**: one public “Server integration docs” URL with copy and open actions. That document links to the full contract and OpenAPI; the page does not copy the prompt body or local relative paths.
 - **Theme, language, and motion**: follows DSH theme and locale, supports 19 languages (including Arabic RTL) and the reduced-motion preference.

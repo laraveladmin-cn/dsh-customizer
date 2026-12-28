@@ -12,6 +12,7 @@ function state(name, source = 'manual') {
       config: {
         branding: {
           name: { default: name, translations: { en: 'Xingqiao CRM' } },
+          heroHeadline: { default: '欢迎使用', translations: { en: 'Welcome' } },
           logo: {},
         },
         ui: { accountEntry: 'dsh', showDshAccountSettings: true },
@@ -70,11 +71,13 @@ test('branding store loads state, follows locale changes, and reacts to save not
   assert.equal(store.getSnapshot().ready, true)
   assert.equal(store.getSnapshot().configured, true)
   assert.equal(store.getSnapshot().name, '星桥 CRM')
+  assert.equal(store.getSnapshot().heroHeadline, '欢迎使用')
   assert.equal(store.getSnapshot().source, 'manual')
 
   locales.set('en-US')
   assert.equal(calls, 1)
   assert.equal(store.getSnapshot().name, 'Xingqiao CRM')
+  assert.equal(store.getSnapshot().heroHeadline, 'Welcome')
   assert.equal(store.getSnapshot().locale, 'en-US')
 
   current = { ok: true, effective: { source: 'manual', configured: false, config: null } }

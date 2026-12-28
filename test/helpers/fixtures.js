@@ -11,6 +11,7 @@ export function baseBootstrap(overrides = {}) {
     branding: {
       name: { default: '星桥 CRM 智能助手', translations: { en: 'Xingqiao CRM Assistant' } },
       pageTitle: { default: '星桥 CRM' },
+      heroHeadline: { default: '欢迎使用星桥 CRM', translations: { en: 'Welcome to Xingqiao CRM' } },
       logo: { light: '/assets/logo-light.png', dark: '/assets/logo-dark.png' },
       favicon: { light: '/assets/favicon.png' },
     },

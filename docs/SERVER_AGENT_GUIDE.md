@@ -14,7 +14,7 @@
 
 1. **部署配置引导（bootstrap）**
    - 对应插件配置 `serviceUrl` 的完整地址，方法 `GET`，无用户鉴权，返回 JSON。`serviceUrl` 是部署管理员填写的完整 URL，插件直接请求它，不追加固定路径。
-   - 返回 `contractVersion`（v1 为 `1.x`，建议 `1.0`）、严格递增的 `revision`、`locales`（`default` + `supported`）、`branding`（`name` 必填；可选 `pageTitle`、`logo`/`favicon` 浅深色 `ImageSet`、`loginCopy`；用户可见文本使用 `LocalizedText`）、`ui.accountEntry`（`custom`/`dsh`，缺省 `dsh`）、`ui.showDshAccountSettings`（boolean，缺省 `true`）、`sync.intervalSeconds`（60–86400，缺省 300）、`auth`（`clientId`、`scopes`、`authorizationUrl`、`tokenUrl`、`revocationUrl`、`sessionRevokeUrl`）和 `api.entitlementsUrl`。
+   - 返回 `contractVersion`（v1 为 `1.x`，建议 `1.0`）、严格递增的 `revision`、`locales`（`default` + `supported`）、`branding`（`name` 必填；可选 `pageTitle`、`heroHeadline`、`logo`/`favicon` 浅深色 `ImageSet`、`loginCopy`；用户可见文本使用 `LocalizedText`）、`ui.accountEntry`（`custom`/`dsh`，缺省 `dsh`）、`ui.showDshAccountSettings`（boolean，缺省 `true`）、`sync.intervalSeconds`（60–86400，缺省 300）、`auth`（`clientId`、`scopes`、`authorizationUrl`、`tokenUrl`、`revocationUrl`、`sessionRevokeUrl`）和 `api.entitlementsUrl`。
    - bootstrap 不含任何员工数据、模型/MCP token、密码或密钥。响应体不超过 64 KiB。
    - 端点地址全部由 bootstrap 返回，没有默认路径；不要要求插件走固定 `/api/dsh-customizer/...` 路径。
    - 除 `serviceUrl` 外，bootstrap 返回的 OAuth/同步端点必须与 `serviceUrl` 同源，或属于部署管理员通过 `trustedOrigins` 预先授权的 HTTPS 源（本机回环开发地址可用 HTTP）。服务端响应不能扩大白名单。

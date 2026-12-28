@@ -97,6 +97,8 @@ export function validateBootstrap(raw, { serviceUrl, trustedOrigins = [] } = {})
   if (!nameCheck.ok) return nameCheck
   const pageTitleCheck = validateText(branding.pageTitle, 'branding.pageTitle')
   if (!pageTitleCheck.ok) return pageTitleCheck
+  const heroHeadlineCheck = validateText(branding.heroHeadline, 'branding.heroHeadline')
+  if (!heroHeadlineCheck.ok) return heroHeadlineCheck
   if (branding.loginCopy !== undefined) {
     if (!isPlainObject(branding.loginCopy)) return invalid('BOOTSTRAP_INVALID_FIELD', 'branding.loginCopy')
     for (const key of ['heading', 'description', 'buttonLabel']) {
@@ -156,6 +158,7 @@ export function validateBootstrap(raw, { serviceUrl, trustedOrigins = [] } = {})
 
   const normalizedBranding = { name: normalizeLocalizedText(branding.name) }
   if (branding.pageTitle !== undefined) normalizedBranding.pageTitle = normalizeLocalizedText(branding.pageTitle)
+  if (branding.heroHeadline !== undefined) normalizedBranding.heroHeadline = normalizeLocalizedText(branding.heroHeadline)
   if (logo.value) normalizedBranding.logo = logo.value
   if (favicon.value) normalizedBranding.favicon = favicon.value
   if (branding.loginCopy !== undefined) {

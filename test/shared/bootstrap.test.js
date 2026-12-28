@@ -10,6 +10,8 @@ test('valid bootstrap is normalized with defaults and relative image URLs resolv
   assert.equal(result.config.revision, 12)
   assert.equal(result.config.ui.accountEntry, 'custom')
   assert.equal(result.config.branding.logo.light, 'https://crm.example.com/assets/logo-light.png')
+  assert.equal(result.config.branding.heroHeadline.default, '欢迎使用星桥 CRM')
+  assert.equal(result.config.branding.heroHeadline.translations.en, 'Welcome to Xingqiao CRM')
   const withDefaults = structuredClone(baseBootstrap())
   delete withDefaults.ui
   delete withDefaults.sync
@@ -29,6 +31,12 @@ test('bootstrap rejects incompatible versions, missing fields, invalid limits an
   const badUrl = structuredClone(baseBootstrap())
   badUrl.auth.tokenUrl = 'http://example.com/token'
   assert.equal(validateBootstrap(badUrl, { serviceUrl: SERVICE_URL }).code, 'URL_HTTPS_REQUIRED')
+  const badHeadline = baseBootstrap()
+  badHeadline.branding.heroHeadline = { default: 42 }
+  assert.equal(validateBootstrap(badHeadline, { serviceUrl: SERVICE_URL }).code, 'BOOTSTRAP_INVALID_FIELD')
+  const longHeadline = baseBootstrap()
+  longHeadline.branding.heroHeadline = { default: 'x'.repeat(1001) }
+  assert.equal(validateBootstrap(longHeadline, { serviceUrl: SERVICE_URL }).code, 'BOOTSTRAP_INVALID_FIELD')
 })
 
 test('bootstrap endpoint and image origins must be same-origin or trusted', () => {

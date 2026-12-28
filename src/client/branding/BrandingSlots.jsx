@@ -104,11 +104,20 @@ function Name({ runtime }) {
   )
 }
 
-/** Create the three occupant components bound to one runtime instance. */
+function Headline({ runtime, children }) {
+  const snapshot = useBranding(runtime)
+  if (!snapshot.configured || !snapshot.heroHeadline) return children ?? null
+  return (
+    <span data-dsh-customizer-brand="hero-headline">{snapshot.heroHeadline}</span>
+  )
+}
+
+/** Create the brand occupant components bound to one runtime instance. */
 export function createBrandingComponents(runtime) {
   return {
     SidebarBrandMark: (props) => <Mark runtime={runtime} surface="sidebar-mark" {...props} />,
     SidebarBrandName: () => <Name runtime={runtime} />,
     HeroBrandMark: (props) => <Mark runtime={runtime} surface="hero-mark" {...props} />,
+    HeroHeadline: (props) => <Headline runtime={runtime} {...props} />,
   }
 }

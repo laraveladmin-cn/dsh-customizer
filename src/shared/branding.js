@@ -46,6 +46,7 @@ export function buildBrandingSnapshot(data, locale, options = {}) {
   const config = configured ? effective.config : null
   const branding = config?.branding
   const name = configured ? resolveLocalizedText(branding?.name, locale).trim() : ''
+  const heroHeadline = configured ? resolveLocalizedText(branding?.heroHeadline, locale).trim() : ''
   const ui = config?.ui || {}
   return {
     ready: Boolean(options.ready),
@@ -55,6 +56,7 @@ export function buildBrandingSnapshot(data, locale, options = {}) {
     locale: locale || '',
     name,
     initial: firstGrapheme(name),
+    heroHeadline,
     logo: configured ? buildLogo(branding?.logo) : { light: '', dark: '' },
     ui: {
       accountEntry: ACCOUNT_ENTRIES.includes(ui.accountEntry) ? ui.accountEntry : DEFAULT_ACCOUNT_ENTRY,

@@ -8,7 +8,7 @@
 
 ## Podgląd
 
-![Applied DSH main interface: custom sidebar brand mark and name and a custom new-session hero mark](../images/market/applied.en.webp)
+![Applied DSH main interface: custom sidebar brand mark and name, new-session hero mark, and custom hero headline](../images/market/applied.en.webp)
 
 | Chinese UI (light) | Dark theme (English) |
 | --- | --- |

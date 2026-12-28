@@ -21,6 +21,10 @@ function configuredState(overrides = {}) {
             default: '星桥 CRM',
             translations: { en: 'Xingqiao CRM' },
           },
+          heroHeadline: {
+            default: '欢迎使用星桥 CRM',
+            translations: { en: 'Welcome to Xingqiao CRM' },
+          },
           logo: {
             light: `asset:${ASSET_ID}`,
             dark: 'https://cdn.example.com/logo-dark.png',
@@ -40,6 +44,7 @@ test('branding snapshot resolves localized names and logo variants from the effe
   assert.equal(zh.configured, true)
   assert.equal(zh.name, '星桥 CRM')
   assert.equal(zh.initial, '星')
+  assert.equal(zh.heroHeadline, '欢迎使用星桥 CRM')
   assert.equal(zh.logo.light, `asset:${ASSET_ID}`)
   assert.equal(zh.logo.dark, 'https://cdn.example.com/logo-dark.png')
   assert.equal(zh.ui.accountEntry, 'dsh')
@@ -48,9 +53,11 @@ test('branding snapshot resolves localized names and logo variants from the effe
   const en = buildBrandingSnapshot(state, 'en-GB', { ready: true })
   assert.equal(en.name, 'Xingqiao CRM')
   assert.equal(en.initial, 'X')
+  assert.equal(en.heroHeadline, 'Welcome to Xingqiao CRM')
 
   const fallback = buildBrandingSnapshot(state, 'fr', { ready: true })
   assert.equal(fallback.name, '星桥 CRM')
+  assert.equal(fallback.heroHeadline, '欢迎使用星桥 CRM')
 })
 
 test('missing or inactive config never overrides the official DSH brand', () => {
@@ -59,6 +66,7 @@ test('missing or inactive config never overrides the official DSH brand', () => 
   assert.equal(empty.configured, false)
   assert.equal(empty.name, '')
   assert.equal(empty.initial, '')
+  assert.equal(empty.heroHeadline, '')
   assert.deepEqual(empty.logo, { light: '', dark: '' })
   assert.equal(empty.ui.accountEntry, 'dsh')
   assert.equal(empty.ui.showDshAccountSettings, true)

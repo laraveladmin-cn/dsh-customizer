@@ -22,6 +22,7 @@ const LOGIN_LABEL_KEYS = {
 const ERROR_FIELD_IDS = {
   'branding.name': 'dc-brand-name',
   'branding.pageTitle': 'dc-page-title',
+  'branding.heroHeadline': 'dc-hero-headline',
   'branding.logo.light': 'dc-image-logo',
   'branding.favicon.light': 'dc-image-favicon',
   'ui.accountEntry': 'dc-account-entry',
@@ -185,6 +186,24 @@ export function ManualPanel({ t, snapshot, draft, onDraftChange, onRefresh }) {
             placeholder={t('manual.pageTitlePlaceholder')}
             value={manual.branding.pageTitle.default || ''}
             onChange={(event) => setValue('branding.pageTitle.default', event.target.value)}
+          />
+        </Field>
+        <Field
+          id="dc-hero-headline"
+          label={t('manual.heroHeadlineLabel')}
+          optional
+          wide
+          t={t}
+          error={inputError('branding.heroHeadline')}
+        >
+          <TextInput
+            id="dc-hero-headline"
+            type="text"
+            maxLength={1000}
+            autoComplete="off"
+            placeholder={t('manual.heroHeadlinePlaceholder')}
+            value={manual.branding.heroHeadline.default || ''}
+            onChange={(event) => setValue('branding.heroHeadline.default', event.target.value)}
           />
         </Field>
         <ImageField

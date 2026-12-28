@@ -78,6 +78,11 @@ paths:
                         translations:
                           en: Customer CRM
                           zh-TW: 客戶通 CRM
+                      heroHeadline:
+                        default: 欢迎使用客户通 CRM 智能体
+                        translations:
+                          en: Welcome to Customer CRM Assistant
+                          zh-TW: 歡迎使用客戶通 CRM 智慧助手
                       logo:
                         light: /assets/customizer/logo-light.png
                         dark: /assets/customizer/logo-dark.png
@@ -531,6 +536,9 @@ components:
           $ref: '#/components/schemas/LocalizedText'
         pageTitle:
           $ref: '#/components/schemas/LocalizedText'
+        heroHeadline:
+          $ref: '#/components/schemas/LocalizedText'
+          description: 空白新会话首屏的主标题文案；缺省时保留 DSH 当前语言的默认文案。只替换新会话首屏，不改变已有会话标题。
         logo:
           $ref: '#/components/schemas/ImageSet'
         favicon:

@@ -2,7 +2,7 @@
 
 **简体中文** · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![应用品牌后的 DSH 主界面：侧边栏品牌图形、品牌名称与新会话首屏品牌图形](images/market/applied.zh.webp)
+![应用品牌与首屏文案后的 DSH 主界面：侧边栏品牌图形、品牌名称、新会话首屏品牌图形与自定义首屏文案](images/market/applied.zh.webp)
 
 | 英文界面（亮色） | 暗色主题（中文） |
 | --- | --- |
@@ -18,8 +18,9 @@
 
 - **配置中心**：同一页面用两张带说明的选项卡卡片在“服务端自动配置”和“手动设置”之间切换，带清晰的选中态与内容淡入动效。
 - **服务端配置**：填写完整 bootstrap 地址，验证并预览、再应用；失败原因使用稳定的本地化错误码说明。
-- **手动设置**：品牌名称、页面标题、Logo/Favicon、账号入口、官方账号设置显示开关、同步周期、登录页文案、OAuth/同步端点。用户名、密码、模型/MCP token 不在界面中填写。
+- **手动设置**：品牌名称、页面标题、新会话首屏文案、Logo/Favicon、账号入口、官方账号设置显示开关、同步周期、登录页文案、OAuth/同步端点。用户名、密码、模型/MCP token 不在界面中填写。
 - **DSH 主界面品牌位**：有效配置下，通过 DSH 公开 slot 替换侧边栏品牌图形、品牌名称与新会话首屏品牌图形，使用已配置的 Logo（或品牌首字母）与本地化品牌名；跟随明暗主题和当前界面语言，移除配置或卸载后恢复 DSH 官方品牌。
+- **新会话首屏文案**：手动设置或服务端 `branding.heroHeadline` 可替换空白新会话默认的“探索未至之境”标题；留空时保持 DSH 当前语言默认文案，切换界面语言时重新解析。只替换新会话首屏，不改变已有会话标题。
 - **本机图片**：Host 校验 PNG/JPEG/WebP Logo 与 PNG/ICO/静态 SVG Favicon，按内容寻址保存到插件数据目录；配置只存受管引用或 HTTPS URL。
 - **公开接入文档**：只提供一个公开“服务端接入文档”URL，支持复制和打开。文档内链接到完整契约与 OpenAPI；配置页不复制提示词全文或本地相对路径。
 - **主题、语言与动效**：跟随 DSH 主题与语言，支持 19 种语言（含阿拉伯语 RTL）和“减少动态效果”偏好。

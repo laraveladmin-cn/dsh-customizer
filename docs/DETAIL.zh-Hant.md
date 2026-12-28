@@ -4,7 +4,7 @@
 
 [简体中文](DETAIL.md) · **繁體中文** · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![套用品牌後的 DSH 主介面：側邊欄品牌圖形、品牌名稱與新工作階段首屏品牌圖形](images/market/applied.zh.webp)
+![套用品牌與首屏文案後的 DSH 主介面：側邊欄品牌圖形、品牌名稱、新工作階段首屏品牌圖形與自訂首屏文案](images/market/applied.zh.webp)
 
 | 英文介面（亮色） | 深色主題（中文） |
 | --- | --- |

@@ -9,6 +9,7 @@ export function ConfigSummary({ t, config, login, activeLocale, source }) {
   if (!config) return null
   const brandName = resolveLocalizedText(config.branding?.name, activeLocale) || t('summary.unnamedBrand')
   const pageTitle = resolveLocalizedText(config.branding?.pageTitle, activeLocale) || brandName
+  const heroHeadline = resolveLocalizedText(config.branding?.heroHeadline, activeLocale)
   const custom = config.ui?.accountEntry === 'custom'
   const showSettings = config.ui?.showDshAccountSettings !== false
   const isServer = source === 'server' || (typeof config.contractVersion === 'string' && Number.isInteger(config.revision))
@@ -35,6 +36,10 @@ export function ConfigSummary({ t, config, login, activeLocale, source }) {
         </span>
       </div>
       <dl className="dc-facts">
+        <div>
+          <dt>{t('summary.heroHeadline')}</dt>
+          <dd>{heroHeadline || t('summary.heroHeadlineDefault')}</dd>
+        </div>
         <div>
           <dt>{t('summary.accountEntry')}</dt>
           <dd><Tag tone={custom ? 'accent' : 'neutral'}>{custom ? t('summary.accountCustom') : t('summary.accountDsh')}</Tag></dd>

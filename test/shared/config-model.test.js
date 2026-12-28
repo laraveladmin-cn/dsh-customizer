@@ -26,6 +26,7 @@ test('manual config defaults are complete and manual save requires a brand', () 
   assert.equal(manual.ui.accountEntry, 'dsh')
   assert.equal(manual.ui.showDshAccountSettings, true)
   assert.equal(manual.sync.intervalSeconds, 300)
+  assert.equal(manual.branding.heroHeadline.default, '')
   const invalid = validateManualInput(manual)
   assert.equal(invalid.ok, false)
   assert.equal(invalid.errors['branding.name'], 'BRAND_REQUIRED')
@@ -86,10 +87,12 @@ test('sync interval, UI enum and URL validation produce stable codes', () => {
 test('manual effective config keeps brand-only mode and normalizes plugin sources', () => {
   const manual = manualWithBrand()
   manual.branding.pageTitle = { default: '页面标题' }
+  manual.branding.heroHeadline = { default: '欢迎使用星桥 CRM' }
   manual.branding.loginCopy = { description: { default: '使用 CRM 登录' } }
   const effective = buildManualEffectiveConfig(manual)
   assert.equal(effective.branding.name.default, '星桥 CRM')
   assert.equal(effective.branding.pageTitle.default, '页面标题')
+  assert.equal(effective.branding.heroHeadline.default, '欢迎使用星桥 CRM')
   assert.equal(effective.auth, undefined)
   const plugin = normalizePluginConfig({
     serviceUrl: 'https://crm.example.com/custom/bootstrap',
@@ -98,6 +101,17 @@ test('manual effective config keeps brand-only mode and normalizes plugin source
   })
   assert.equal(plugin.trustedOrigins[0], 'https://auth.partner.example')
   assert.equal(plugin.serviceUrl, 'https://crm.example.com/custom/bootstrap')
+})
+
+test('manual hero headline is optional, length-limited, and omitted when empty', () => {
+  const manual = manualWithBrand()
+  manual.branding.heroHeadline = { default: 'x'.repeat(1001) }
+  assert.equal(validateManualInput(manual).errors['branding.heroHeadline'], 'TEXT_TOO_LONG')
+  manual.branding.heroHeadline = { default: '' }
+  assert.equal(validateManualInput(manual).ok, true)
+  assert.equal(buildManualEffectiveConfig(manual).branding.heroHeadline, undefined)
+  manual.branding.heroHeadline = { default: '欢迎使用星桥 CRM' }
+  assert.equal(buildManualEffectiveConfig(manual).branding.heroHeadline.default, '欢迎使用星桥 CRM')
 })
 
 test('LocalizedText validation and resolution follow exact/base/default order', () => {

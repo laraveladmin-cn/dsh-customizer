@@ -185,6 +185,7 @@ resolve(text, dshLocale):
 |---|---|
 | `branding.name` | 是 |
 | `branding.pageTitle` | 是（缺省时插件回退到名称） |
+| `branding.heroHeadline` | 否，省略时使用 DSH 当前语言的默认新会话首屏文案 |
 | `branding.loginCopy.heading` / `.description` / `.buttonLabel` | 否，省略时用插件内置多语言文案 |
 | `model.displayName`、`model.models[].displayName` | 否 |
 | `mcpServers[].displayName` | 否 |
@@ -216,6 +217,7 @@ resolve(text, dshLocale):
 | `locales` | object | 是 | `default`、`supported`，见第 4 节。 |
 | `branding.name` | LocalizedText | 是 | 品牌名称，用于插件自有界面与 DSH 品牌位。 |
 | `branding.pageTitle` | LocalizedText | 否 | 页面/Desktop 窗口标题的产品名部分；缺省回退 `branding.name`。会话标题由 DSH 维护。 |
+| `branding.heroHeadline` | LocalizedText | 否 | 空白新会话首屏的主标题文案；缺省时保留 DSH 当前语言的默认文案（中文为「探索未至之境」）。只替换新会话首屏，不改变已有会话的标题。 |
 | `branding.logo` | ImageSet | 否 | `{ light, dark? }`。Host 拉取、校验并缓存；缺失时回退品牌名。 |
 | `branding.favicon` | ImageSet | 否 | `{ light, dark? }`。仅影响 Web 浏览器 favicon。 |
 | `branding.loginCopy` | object | 否 | 可选的 `heading` / `description` / `buttonLabel`，均为 LocalizedText。 |
@@ -262,6 +264,13 @@ resolve(text, dshLocale):
       "translations": {
         "en": "Customer CRM",
         "zh-TW": "客戶通 CRM"
+      }
+    },
+    "heroHeadline": {
+      "default": "欢迎使用客户通 CRM 智能体",
+      "translations": {
+        "en": "Welcome to Customer CRM Assistant",
+        "zh-TW": "歡迎使用客戶通 CRM 智慧助手"
       }
     },
     "logo": {
