@@ -58,7 +58,7 @@ jobs:
           node -e "const v=require('./package.json').version, t=process.env.GITHUB_REF_NAME.replace(/^v/,''); if(v!==t){console.error('package.json',v,'!= tag',t);process.exit(1)}"
       - name: Install, build, check and test
         run: |
-          pnpm install --frozen-lockfile
+          pnpm install --frozen-lockfile --ignore-scripts
           pnpm run verify
       - name: Committed build artifacts are current
         run: git diff --exit-code
