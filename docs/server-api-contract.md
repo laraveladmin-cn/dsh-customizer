@@ -4,7 +4,7 @@
 |---|---|
 | 契约版本 | **1.0**（v1 实施基线；同一主版本内按第 10 节兼容演进） |
 | 文档日期 | 2026-12-30 |
-| 目标读者 | 定制系统服务端、网关、授权服务、MCP 服务和技能服务的实现者 |
+| 目标读者 | 定制系统服务端、授权服务、MCP 服务和技能服务的实现者 |
 | 机器可读定义 | [OpenAPI 3.1：server-api-openapi.yaml](server-api-openapi.yaml) |
 | 关联需求 | [DSH 定制插件需求文档](requirements.md) |
 | 规范用语 | **必须／不得**（MUST / MUST NOT）、**应／不应**（SHOULD / SHOULD NOT）、**可**（MAY），含义按 RFC 2119 |
@@ -82,10 +82,10 @@ https://custom.example.com/customizer/config
 授权完成后浏览器回到 DSH Host 的本地回调；该地址不是定制系统服务端接口。插件会在授权请求的 `redirect_uri` 参数中直接给出完整地址，服务端必须以请求中收到的完整 `redirect_uri` 做精确校验和白名单，不要猜路径，也不要把下例当作定制系统自己的路由：
 
 ```text
-{DSH Host origin}/api/dsh-customizer/oauth/callback
+{DSH Host origin}/dsh-customizer/oauth/callback
 ```
 
-上面的路径只是 DSH 插件侧的参考示例，不是接口契约固定值；实际值以授权请求的 `redirect_uri` 为准。一期按本机/SSH 本地转发场景，Host origin 属于 `http://127.0.0.1:<port>`、`http://localhost:<port>` 或 `http://[::1]:<port>`。授权服务必须允许该公共客户端使用回环地址加动态端口的回调（RFC 8252 的 loopback 规则），并在授权请求和 token 请求中核对 `redirect_uri` 原样一致。其他 origin 的回调必须被拒绝；需要远程访问时由后续需求单独扩展。
+上面的路径是当前 DSH 插件实际使用的回调路径；历史文档/兼容部署中也可能出现 `/api/dsh-customizer/oauth/callback`，服务端不要写死任何单一示例路径，应以授权请求中实际收到的 `redirect_uri` 为准做登记与精确匹配。一期按本机/SSH 本地转发场景，Host origin 属于 `http://127.0.0.1:<port>`、`http://localhost:<port>` 或 `http://[::1]:<port>`。授权服务必须允许该公共客户端使用回环地址加动态端口的回调（RFC 8252 的 loopback 规则），并在授权请求和 token 请求中核对 `redirect_uri` 原样一致。其他 origin 的回调必须被拒绝；需要远程访问时由后续需求单独扩展。
 
 ## 3. 通用约定
 
@@ -152,10 +152,10 @@ bootstrap 的 `locales` 必须声明：
 
 ```json
 {
-  "default": "客户通智能助手",
+  "default": "示例应用",
   "translations": {
-    "en": "Customer Assistant",
-    "zh-TW": "客戶通智慧助手"
+    "en": "Example App",
+    "zh-TW": "範例應用"
   }
 }
 ```
@@ -186,10 +186,10 @@ resolve(text, dshLocale):
 | 位置 | 是否必须 |
 |---|---|
 | `branding.name` | 是 |
-| `branding.pageTitle` | 是（缺省时插件回退到名称） |
+| `branding.pageTitle` | 否，缺省时插件回退到名称 |
 | `branding.heroHeadline` | 否，省略时使用 DSH 当前语言的默认新会话首屏文案 |
 | `branding.loginCopy.heading` / `.description` / `.buttonLabel` | 否，省略时用插件内置多语言文案 |
-| `model.displayName`、`model.models[].displayName` | 否 |
+| `model.displayName`、`model.models[].displayName`、`model.models[].badge.text` | 否 |
 | `mcpServers[].displayName` | 否 |
 | `skills[].description`、`skills[].whenToUse` | `description` 是，`whenToUse` 否 |
 | `notices[].message` | 是（每条 notice 有 message 时） |
@@ -217,12 +217,12 @@ resolve(text, dshLocale):
 | `contractVersion` | string `major.minor` | 是 | 本契约版本；v1 契约对应 1.x。插件拒绝不兼容的主版本，不部分应用。 |
 | `revision` | integer ≥ 1 | 是 | 部署配置单调递增版本。任何字段变化必须递增，不得回退或重复。 |
 | `locales` | object | 是 | `default`、`supported`，见第 4 节。 |
-| `branding.name` | LocalizedText | 是 | 品牌名称，用于插件自有界面与 DSH 品牌位。 |
-| `branding.pageTitle` | LocalizedText | 否 | 页面/Desktop 窗口标题的产品名部分；缺省回退 `branding.name`。会话标题由 DSH 维护。 |
-| `branding.heroHeadline` | LocalizedText | 否 | 空白新会话首屏的主标题文案；缺省时保留 DSH 当前语言的默认文案（中文为「探索未至之境」）。只替换新会话首屏，不改变已有会话的标题。 |
-| `branding.logo` | ImageSet | 否 | `{ light, dark? }`。Host 拉取、校验并缓存；缺失时回退品牌名。 |
-| `branding.favicon` | ImageSet | 否 | `{ light, dark? }`。仅影响 Web 浏览器 favicon。 |
-| `branding.loginCopy` | object | 否 | 可选的 `heading` / `description` / `buttonLabel`，均为 LocalizedText。 |
+| `branding.name` | LocalizedText | 是 | 品牌名称，用于插件自有界面与 DSH 品牌位；**必须取当前系统实际配置的应用名称（如 `APP_NAME`）**，不得写死插件名、演示品牌或具体业务类别名称。 |
+| `branding.pageTitle` | LocalizedText | 否 | 页面/Desktop 窗口标题的产品名部分；缺省回退 `branding.name`；若返回也必须取当前系统应用名称。会话标题由 DSH 维护。 |
+| `branding.heroHeadline` | LocalizedText | 否 | 空白新会话首屏的主标题文案；缺省时保留 DSH 当前语言的默认文案（中文为「探索未至之境」）。只替换新会话首屏，不改变已有会话的标题。若配置，应使用当前系统应用名称。 |
+| `branding.logo` | ImageSet | 否 | `{ light, dark? }`。Host 拉取、校验并缓存；应取当前系统实际配置的品牌图片（如 `APP_LOGO`）；未配置缺失时回退品牌名。 |
+| `branding.favicon` | ImageSet | 否 | `{ light, dark? }`。仅影响 Web 浏览器 favicon；应取当前系统实际配置的品牌图片（如 `APP_LOGO` 或独立 favicon 配置）。 |
+| `branding.loginCopy` | object | 否 | 可选的 `heading` / `description` / `buttonLabel`，均为 LocalizedText。省略时插件使用内置多语言文案（自动带入当前应用名称）；若返回，文案应使用当前应用名称、登录按钮保持简洁，不要写死“定制系统账号”等占位文案。 |
 | `ui.accountEntry` | string enum：`custom` / `dsh` | 否 | 账号界面模式，同时决定左下角账号入口与 Settings 中显示哪套账号项：`custom` 使用对接系统的定制系统账号界面，`dsh` 保留 DSH 原生账号界面；缺省 **`dsh`**。语义见 5.4。 |
 | `ui.showDshAccountSettings` | boolean | 否 | **已废弃，仅为 v1 兼容接受并忽略**；取值不再影响界面，请统一使用 `ui.accountEntry`。 |
 | `sync.intervalSeconds` | integer | 否 | 60–86400，缺省 300。超出范围视为无效配置。 |
@@ -237,6 +237,8 @@ resolve(text, dshLocale):
 `auth.*Url` 与 `api.entitlementsUrl` 都支持绝对 HTTPS URL 或根相对 URL；根相对地址以 `/` 开头、按 `serviceUrl` 的原点解析，解析后必须满足 2.3 的同源/可信来源规则；`//host/...` 协议相对地址不接受。手动模式端点没有 `serviceUrl` 作为基准，仍须填写绝对 HTTPS URL。
 
 `ImageSet` 的 `light` 是默认/浅色图；`dark` 缺省时与 `light` 共用。Logo 和 favicon 的 URL 解析、格式与上限见 2.3、3.3、4.2。Logo 不是按语言区分的素材。
+
+**品牌来源要求：** `branding.name`、`pageTitle`、`logo`、`favicon` 必须来自当前系统实际配置（例如环境变量 `APP_NAME`、`APP_LOGO` 或系统品牌设置），不得写死为插件名、演示品牌或具体业务类别名称；系统品牌配置变化时 bootstrap 的 `revision` 必须递增。`heroHeadline` 与 `loginCopy` 未显式配置时可以省略，由插件使用内置文案；如配置，文案必须使用当前应用名称而不是“定制系统”等固定占位称呼。
 
 ### 5.2 版本与刷新
 
@@ -257,24 +259,24 @@ resolve(text, dshLocale):
   },
   "branding": {
     "name": {
-      "default": "客户通智能助手",
+      "default": "示例应用",
       "translations": {
-        "en": "Customer Assistant",
-        "zh-TW": "客戶通智慧助手"
+        "en": "Example App",
+        "zh-TW": "範例應用"
       }
     },
     "pageTitle": {
-      "default": "客户通",
+      "default": "示例应用",
       "translations": {
-        "en": "Customer",
-        "zh-TW": "客戶通"
+        "en": "Example App",
+        "zh-TW": "範例應用"
       }
     },
     "heroHeadline": {
-      "default": "欢迎使用客户通智能体",
+      "default": "欢迎使用示例应用",
       "translations": {
-        "en": "Welcome to Customer Assistant",
-        "zh-TW": "歡迎使用客戶通智慧助手"
+        "en": "Welcome to Example App",
+        "zh-TW": "歡迎使用範例應用"
       }
     },
     "logo": {
@@ -287,17 +289,17 @@ resolve(text, dshLocale):
     },
     "loginCopy": {
       "description": {
-        "default": "使用您的定制系统账号继续",
+        "default": "使用您的示例应用账号继续",
         "translations": {
-          "en": "Continue with your 定制系统 account",
-          "zh-TW": "使用您的定制系统帳號繼續"
+          "en": "Continue with your Example App account",
+          "zh-TW": "使用您的範例應用帳號繼續"
         }
       },
       "buttonLabel": {
-        "default": "使用定制系统账号登录",
+        "default": "登录",
         "translations": {
-          "en": "Sign in with 定制系统 account",
-          "zh-TW": "使用定制系统帳號登入"
+          "en": "Sign in",
+          "zh-TW": "登入"
         }
       }
     }
@@ -423,7 +425,7 @@ token 至少应有 256 位不可预测随机性；服务端必须在日志中脱
 
 退出登录的接口是 `auth.sessionRevokeUrl`（会话撤销/退出登录端点）。`auth.revocationUrl` 是 RFC 7009 撤销入口，撤销范围由 token 类型决定（见本节末），不能替代退出登录。两者的完整地址在服务端配置模式下由 bootstrap 返回，在手动配置模式下由部署管理员直接填写。
 
-**退出登录（会话撤销）**：`POST {auth.sessionRevokeUrl}`，带 `Authorization: Bearer <access_token>`，无请求体。成功返回 204。服务端必须使本次授权家族的 access token、refresh token、MCP token 及其他由本次授权派生的 CRM 凭据全部失效；部署级官方模型 API Key 不在撤销范围。重复调用幂等。若 token 已失效，返回 401。
+**退出登录（会话撤销）**：`POST {auth.sessionRevokeUrl}`，带 `Authorization: Bearer <access_token>`，无请求体。成功返回 204。服务端必须使本次授权家族的 access token、refresh token、MCP token 及其他由本次授权派生的定制系统凭据全部失效；部署级官方模型 API Key 不在撤销范围。重复调用幂等。若 token 已失效，返回 401。
 
 Host 的退出顺序：
 
@@ -431,7 +433,7 @@ Host 的退出顺序：
 2. 定制系统不可达、返回 401/429/503 或超时时，仍继续完成本地清理：本地凭证、模型路由、MCP、技能和账号资料；退出不能被网络故障阻塞。
 3. 卸载或切换 `serviceUrl` 同样执行本地清理，不依赖定制系统可达。
 
-**RFC 7009 单 token 撤销**：`POST {auth.revocationUrl}`，表单字段 `token`（必填）、`token_type_hint`（`access_token` 或 `refresh_token`，可选）、`client_id`（必填）；`token_type_hint` 只是优化提示，服务端以 token 实际类型为准。**撤销 refresh token 时，必须立即使该 token 所属授权家族的 refresh token、全部 access token、MCP token 及其他 CRM 派生凭据失效，并将家族置为不可恢复的撤销状态；撤销 access token 时，只使该 access token 失效，不撤销同家族的 refresh token 或 MCP 凭据。官方模型 API Key 由官方平台管理，不在 CRM 会话撤销范围。** 对未知/已撤销的 token 也返回 200（空响应体）；不要回显 token。该接口不代表退出登录（退出登录仍调用 `auth.sessionRevokeUrl`），也不提供恢复已撤销家族的能力。
+**RFC 7009 单 token 撤销**：`POST {auth.revocationUrl}`，表单字段 `token`（必填）、`token_type_hint`（`access_token` 或 `refresh_token`，可选）、`client_id`（必填）；`token_type_hint` 只是优化提示，服务端以 token 实际类型为准。**撤销 refresh token 时，必须立即使该 token 所属授权家族的 refresh token、全部 access token、MCP token 及其他定制系统派生凭据失效，并将家族置为不可恢复的撤销状态；撤销 access token 时，只使该 access token 失效，不撤销同家族的 refresh token 或 MCP 凭据。官方模型 API Key 由官方平台管理，不在定制系统会话撤销范围。** 对未知/已撤销的 token 也返回 200（空响应体）；不要回显 token。该接口不代表退出登录（退出登录仍调用 `auth.sessionRevokeUrl`），也不提供恢复已撤销家族的能力。
 
 ## 7. 员工能力同步（entitlements）
 
@@ -472,14 +474,17 @@ Host 的退出顺序：
 | 字段 | 类型 | 必填 | 说明 |
 |---|---|---:|---|
 | `provider` | string | 是 | 稳定路由标识，`[a-z][a-z0-9-]{0,31}`；插件映射到自己的 DSH provider 命名空间，不能与其他 provider 冲突。 |
-| `displayName` | LocalizedText | 否 | 模型 provider 的显示名。 |
+| `displayName` | LocalizedText | 否 | 模型 provider 的显示名；应使用当前系统配置的应用名称（如 `APP_NAME`），用于 DSH 模型选择器分组显示。 |
 | `protocol` | enum | 是 | v1 固定为 `openai-completions`（OpenAI Chat Completions 兼容协议）。其他协议不在 v1 范围；遇到未知 `protocol` 只禁用模型并显示不支持，不阻断登录、不切换 provider。 |
 | `baseUrl` | URL | 是 | 官方模型 API 地址（HTTPS；本地回环开发可 HTTP）。由定制系统后台配置/下发，DSH 直连，不经过定制系统网关；允许跨源，不要求同源或 `trustedOrigins`；不得包含用户信息、查询参数或锚点。 |
-| `token` | string | 是 | 官方模型 API Key，只在 Host 凭证存储中使用；可为部署级共享 Key，也可按员工配置不同 Key（不要求按员工唯一）。 |
+| `token` | string | 是 | 官方模型 API Key，只在 Host 凭证存储中使用；应支持按后台用户分别配置并加密存储（HyperfAdmin 当前实现），也可按部署约定共享；不要求按员工唯一；不得明文落库或出现在 bootstrap/日志中。 |
 | `expiresAt` | date-time | 否 | token 到期时间；缺失表示服务端未声明，不表示永不过期。 |
 | `defaultModel` | string | 是 | 默认模型 ID，必须存在于 `models`。 |
-| `models` | array | 是 | 1–100 个模型；每项至少包含 `id`，可有 `displayName`（LocalizedText）、`contextWindow`、`maxTokens`。 |
+| `models` | array | 是 | 1–100 个模型；每项至少包含 `id`，可有 `displayName`（LocalizedText）、`contextWindow`、`maxTokens`、`badge`（`{ text: LocalizedText, tone }`，tone 为 `neutral` / `info` / `success` / `warning`）。 |
 
+- **全局模型配置**：复用当前系统现有配置管理（例如 HyperfAdmin 的 `/admin/configs` 与 `configs` 表配置项 `dsh_customizer_model_config`），不要求另建插件专用配置页或数据表；默认建议 DeepSeek 官方 OpenAI 兼容接口 `https://api.deepseek.com` 与 `deepseek-flash`。管理员可维护 Base URL、provider/显示名、模型清单、默认模型和可选 `models[].badge`。`models[].badge.text` 必须是非空 `LocalizedText`，`tone` 必须为 `neutral` / `info` / `success` / `warning` 之一（缺省 `neutral`），用于 DSH 模型选择器徽标展示；不合法时应拒绝该模型配置。
+- **模型访问权限**：模型使用权限应由角色/菜单权限节点单独控制（例如 `/admin/dsh-model-access`「使用 DSH 模型」），与“谁可以编辑全局模型配置”分离；超管默认可用。没有权限、全局配置禁用/非法或员工自己的 API Key 为空/不可解密时返回 `model: null` 和对应 notice，不阻断登录、MCP 和技能。
+- **每个后台用户的 API Key**：在对应后台用户编辑页（例如 `/admin/admins/{id}`）维护，不要在配置表为每个用户单独建配置项；服务端必须采用**可逆的应用层加密**保存（需要解密后下发给对应 DSH），不得保存明文列；后台只展示“已配置”和末 4 位脱敏信息，完整 Key、密文与末 4 位原值不得回显或进入日志；输入新值保存时替换，留空保持原值，删除需显式操作并保存。bootstrap 永不返回 Key；entitlements 只返回当前授权用户自己的 Key；退出登录、会话撤销和员工失效不吊销官方 API Key。
 - 管理员轮换官方 API Key 或修改模型配置必须产生新的 `revision`；插件在成功接收新快照后使用新配置，不继续使用旧 Key。`token` 可以是部署级共享或按员工配置的官方 API Key（不要求按员工唯一）；`expiresAt` 可省略，不表示永不过期。退出登录只撤销定制系统会话与派生 MCP，不能吊销官方 API Key；旧 Key 是否失效由官方模型平台和管理员轮换决定。
 - `model: null`、模型不可用或 token 失效时，登录和工作区仍可用；插件阻止发送模型请求并显示原因，不自动切换到其他 provider。
 - 服务端不得把模型 API Key 以外的无关密钥放进此对象。
@@ -535,10 +540,10 @@ Host 的退出顺序：
     "contact": "wang@example.com"
   },
   "model": {
-    "provider": "customer-system",
+    "provider": "example-system",
     "displayName": {
-      "default": "客户通模型",
-      "translations": { "en": "Customer model" }
+      "default": "示例应用模型",
+      "translations": { "en": "Example model" }
     },
     "protocol": "openai-completions",
     "baseUrl": "https://model.example.com/v1",
@@ -549,8 +554,12 @@ Host 的退出顺序：
       {
         "id": "system-chat",
         "displayName": {
-          "default": "客户通对话",
-          "translations": { "en": "Customer chat" }
+          "default": "示例应用对话",
+          "translations": { "en": "Example chat" }
+        },
+        "badge": {
+          "text": { "default": "1214" },
+          "tone": "info"
         },
         "contextWindow": 128000,
         "maxTokens": 8192
@@ -571,18 +580,18 @@ Host 的退出顺序：
   ],
   "skills": [
     {
-      "name": "customer-follow-up",
+      "name": "weekly-report",
       "version": "1.2.0",
       "description": {
-        "default": "客户跟进摘要",
-        "translations": { "en": "Customer follow-up summary" }
+        "default": "周报摘要",
+        "translations": { "en": "Weekly report summary" }
       },
-      "content": "# 客户跟进\n\n按账号可见的数据输出续约风险、下一步动作和待确认事项。",
+      "content": "# 周报摘要\n\n按账号可见的数据输出本周进展、风险和下一步计划。",
       "resources": [
         {
           "path": "references/checklist.md",
           "mediaType": "text/markdown",
-          "content": "# 客户跟进检查清单\n"
+          "content": "# 周报检查清单\n"
         }
       ]
     }
@@ -601,7 +610,7 @@ bootstrap、退出登录（sessionRevokeUrl）和 entitlements 使用：
 {
   "error": {
     "code": "ACCOUNT_DISABLED",
-    "message": "The 定制系统 account is disabled.",
+    "message": "The account is disabled.",
     "retryable": false,
     "requestId": "req_7f1c..."
   }
@@ -675,6 +684,7 @@ token/revoke 端点使用 RFC 6749 的错误对象：
 - [ ] bootstrap 的 `auth.*Url` 与 `api.entitlementsUrl` 可返回绝对地址或根相对地址；根相对地址按 `serviceUrl` 原点解析后满足同源/可信白名单约束，`//host/...` 被拒绝。
 - [ ] bootstrap 的 `locales.default` 在 `supported` 中；所有用户可见文本字段使用 `LocalizedText`，缺翻译可回退 `default`。
 - [ ] `ui.accountEntry` 缺省为 `dsh`，只允许 `custom` / `dsh`，同时决定左下角与 Settings 的账号显示二选一；`custom` 下未登录时隐藏插件设置项，`dsh` 下不隐藏官方账号页；废弃的 `ui.showDshAccountSettings` 被接受并忽略；不改变 DSH 账号凭证、登录状态、余额或模型路由。
+- [ ] `branding.name`、`branding.pageTitle`、`branding.logo`、`branding.favicon` 来自当前系统实际品牌配置（如 `APP_NAME` / `APP_LOGO`），不写死演示品牌或业务类别名称；品牌配置变化时递增 `revision`；`loginCopy` 省略时使用插件内置应用名文案。
 - [ ] Logo/favicon 有浅/深色变体或单图可共用，URL 同源/白名单可访问；格式与大小满足 3.3。
 - [ ] OAuth 公共客户端使用授权码 + PKCE S256，无 client secret；code 一次性、≤120 秒，校验精确 `redirect_uri`。
 - [ ] 只接受回环来源且与授权请求/client 登记精确匹配的 `redirect_uri`；不硬编码文档示例回调路径，也不允许任意 `redirect_uri`。
@@ -685,6 +695,8 @@ token/revoke 端点使用 RFC 6749 的错误对象：
 - [ ] 401/403/429/503 使用第 8 节的状态与错误信封；429/503 返回 `Retry-After`。
 - [ ] 日志与错误消息无 token/密码；授权页与 API 的本地化行为符合第 4 节。
 - [ ] 服务端只下发官方模型 API Key 与模型配置（Base URL、模型清单、默认模型等），未要求或实现模型调用网关、虚拟 Key 管理或模型请求代理；模型请求由 DSH 直连官方 `baseUrl`。
+- [ ] 全局模型配置复用现有系统配置管理（如 `configs` 表），每个后台用户的官方 API Key 在后台用户编辑页维护而不是在配置表按用户建项；API Key 以可逆应用层加密存储、不存明文列、仅展示末 4 位脱敏状态，完整 Key/密文不进入响应或日志，bootstrap 不含 Key，退出/撤销不吊销官方 Key；模型权限与配置编辑权限分离，缺失任一条件时返回 `model: null` + notice；`models[].badge` 若提供则符合 text/tone 约束。
+- [ ] 技能支持多版本、资源和启用/停用；授权范围支持全部员工、多个角色（可多选）和指定员工；内容或资源变化必须升级版本并递增 revision；技能资源通过 7.5 校验。
 
 ## 12. 变更记录
 
@@ -699,5 +711,6 @@ token/revoke 端点使用 RFC 6749 的错误对象：
 | 2026-12-29 | 1.0 | MCP 能力归属更正（v1 实施基线，MCP 同步尚未实现）：`mcpServers` 为当前授权用户拥有的 MCP 服务，不再限定只读；移除必填的 `readOnly` 字段与写操作禁令，工具、资源、数据和写权限由 MCP 服务按该用户权限强制执行；对齐需求文档第十三轮 |
 | 2026-12-29 | 1.0 | 明确 RFC 7009 撤销语义（MCP 同步尚未实现，v1.0 尚未被消费端依赖）：撤销 refresh token 使该授权家族整体失效且不可恢复，撤销 access token 仅使该 token 失效；与 OpenAPI、定制系统服务端决定及主流实践（RFC 7009 §2.1、RFC 9700 §4.14.2）一致 |
 | 2026-12-30 | 1.0 | 账号界面统一由 `ui.accountEntry` 单独决定：`custom` 同时接管左下角与 Settings 账号显示（隐藏官方「账号与余额」，插件「账号」项仅登录后显示），`dsh` 保留 DSH 原生账号界面；`ui.showDshAccountSettings` 标记废弃、兼容接受并忽略 |
-| 2026-12-30 | 1.0 | 模型方案纠正：定制系统只维护并下发官方模型 API Key 与配置（官方 Base URL、模型清单、默认模型等），不要求实现模型网关/虚拟 Key/模型请求代理；`model.baseUrl` 可为跨源官方 HTTPS 接口（本地回环 HTTP 测试例外），不要求 `trustedOrigins`；退出登录与 RFC 7009 撤销只处理 CRM access/refresh 与派生 MCP，不吊销官方模型 API Key |
+| 2026-12-30 | 1.0 | 模型方案纠正：定制系统只维护并下发官方模型 API Key 与配置（官方 Base URL、模型清单、默认模型等），不要求实现模型网关/虚拟 Key/模型请求代理；`model.baseUrl` 可为跨源官方 HTTPS 接口（本地回环 HTTP 测试例外），不要求 `trustedOrigins`；退出登录与 RFC 7009 撤销只处理定制系统 access/refresh 与派生 MCP，不吊销官方模型 API Key |
 | 2026-12-30 | 1.0 | URL 适配扩展：bootstrap 的 `auth.*Url` 与 `api.entitlementsUrl` 支持绝对 HTTPS URL，或按 `serviceUrl` 原点解析的根相对 URL（`/` 开头）；解析后仍须满足同源/可信白名单，`//host/...` 拒绝；手动模式端点仍须绝对 URL，entitlements 中 `mcpServers[].url` 与 `model.baseUrl` 不变 |
+| 2026-12-30 | 1.0 | 品牌与模型配置补充：`branding.name`/`pageTitle`/`logo`/`favicon` 必须跟随当前系统实际品牌配置，不得写死演示品牌或业务类别名称；全局模型配置复用现有配置管理，后台用户 API Key 需可逆加密存储、仅末 4 位脱敏展示、不回显/不写日志；新增可选 `models[].badge` 展示字段，补充后台用户编辑页 API Key 管理、模型权限分离及技能多角色授权说明（无既有字段破坏性变更） |

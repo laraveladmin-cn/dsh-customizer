@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-30
+
+- Clarify in the server integration guide and contract that branding (name, page title, logo, favicon) must follow the current system's configured application name and logo, and remove CRM/customer-specific example names and wording from public documentation.
+- Document the recommended official-model configuration flow: reuse the existing config management (configs table / admin configs) for global model settings, store each back-office user's official model API key encrypted at rest in the user edit form with last-four masking and explicit replace/delete, keep model access permission separate, and never expose keys to bootstrap or logs.
+- Document the optional `models[].badge` field and skill multi-role assignment/management behavior; align `server-api-contract.md`, `server-api-openapi.yaml`, `docs/requirements.md`, and examples with the current server implementation.
+
 ## 0.2.0 — 2026-12-30
 
 - Add the Host-side OAuth 2.0 authorization-code + PKCE (S256) public-client flow for custom system accounts: temporary loopback callback listener, Host credential records, refresh-token rotation and single-flight refresh, session revocation, explicit-logout cleanup, restart-persistent login, and DSH public-service lifecycle wiring.

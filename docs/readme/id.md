@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.1 · DSH `^0.4.0-rc.1` · MIT
 
 ## Pratinjau
 
@@ -54,9 +54,9 @@ Untuk checkout lokal selama pengembangan, pilih direktori ini di **Plugin → Ta
 
 ## Integrasi server
 
-Panduan integrasi publik (tersedia setelah menerbitkan `@laraveladmin/dsh-customizer@0.2.0`):
+Panduan integrasi publik (tersedia setelah menerbitkan `@laraveladmin/dsh-customizer@0.2.1`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.1/lib/SERVER_AGENT_GUIDE.md`
 
 Panduan ini berisi tautan publik yang disematkan versinya ke kontrak lengkap dan OpenAPI. Implementasi server tidak boleh bergantung pada jalur lokal di dalam direktori pemasangan plugin; kontrak publik dan OpenAPI adalah satu-satunya sumber kebenaran.
 

@@ -79,8 +79,8 @@ function endpoint(value, field, context) {
 }
 
 /**
- * The model endpoint is an official provider API configured by the CRM admin,
- * not a CRM endpoint. It may be cross-origin; HTTPS (or loopback HTTP for
+ * The model endpoint is an official provider API configured by the custom system admin,
+ * not a custom-system endpoint. It may be cross-origin; HTTPS (or loopback HTTP for
  * local development) and URL safety still apply.
  */
 function modelEndpoint(value, field) {

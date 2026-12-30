@@ -1,6 +1,6 @@
 {
   "name": "@laraveladmin/dsh-customizer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Branding and deployment configuration for DeepSeek Harness",
   "keywords": [
     "dsh",

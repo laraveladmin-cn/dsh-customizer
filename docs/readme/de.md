@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.1 · DSH `^0.4.0-rc.1` · MIT
 
 ## Vorschau
 
@@ -54,9 +54,9 @@ Für einen lokalen Checkout während der Entwicklung wählen Sie dieses Verzeich
 
 ## Serverintegration
 
-Öffentliche Integrationsanleitung (verfügbar nach Veröffentlichung von `@laraveladmin/dsh-customizer@0.2.0`):
+Öffentliche Integrationsanleitung (verfügbar nach Veröffentlichung von `@laraveladmin/dsh-customizer@0.2.1`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.1/lib/SERVER_AGENT_GUIDE.md`
 
 Die Anleitung enthält versionsgebundene öffentliche Links zum vollständigen Vertrag und zu OpenAPI. Serverimplementierungen dürfen sich nicht auf lokale Pfade im Plugin-Installationsverzeichnis verlassen; der öffentliche Vertrag und OpenAPI sind die einzige maßgebliche Quelle.
 

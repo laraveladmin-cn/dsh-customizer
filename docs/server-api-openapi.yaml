@@ -72,20 +72,20 @@ paths:
                       supported: [zh-CN, zh-TW, en]
                     branding:
                       name:
-                        default: 客户通智能助手
+                        default: 示例应用
                         translations:
-                          en: Customer Assistant
-                          zh-TW: 客戶通智慧助手
+                          en: Example App
+                          zh-TW: 範例應用
                       pageTitle:
-                        default: 客户通
+                        default: 示例应用
                         translations:
-                          en: Customer
-                          zh-TW: 客戶通
+                          en: Example App
+                          zh-TW: 範例應用
                       heroHeadline:
-                        default: 欢迎使用客户通智能体
+                        default: 欢迎使用示例应用
                         translations:
-                          en: Welcome to Customer Assistant
-                          zh-TW: 歡迎使用客戶通智慧助手
+                          en: Welcome to Example App
+                          zh-TW: 歡迎使用範例應用
                       logo:
                         light: /assets/customizer/logo-light.png
                         dark: /assets/customizer/logo-dark.png
@@ -94,15 +94,15 @@ paths:
                         dark: /assets/customizer/favicon-dark.png
                       loginCopy:
                         description:
-                          default: 使用您的定制系统账号继续
+                          default: 使用您的示例应用账号继续
                           translations:
-                            en: Continue with your 定制系统 account
-                            zh-TW: 使用您的定制系统帳號繼續
+                            en: Continue with your Example App account
+                            zh-TW: 使用您的範例應用帳號繼續
                         buttonLabel:
-                          default: 使用定制系统账号登录
+                          default: 登录
                           translations:
-                            en: Sign in with 定制系统 account
-                            zh-TW: 使用定制系统帳號登入
+                            en: Sign in
+                            zh-TW: 登入
                     ui:
                       accountEntry: custom
                     sync:
@@ -277,9 +277,9 @@ paths:
         遵循 RFC 7009。公共客户端不提交 client secret。对未知或已撤销 token 也返回 200。
         token_type_hint 仅为提示，服务端按 token 实际类型处理：
         - 撤销 refresh token：立即撤销该 token 所属整个授权家族，包括全部 refresh/access token、
-          MCP token 及其他 CRM 派生凭据，家族置为不可恢复的撤销状态；
+          MCP token 及其他 定制系统派生凭据，家族置为不可恢复的撤销状态；
         - 撤销 access token：仅撤销该 access token，不撤销同家族的 refresh 或 MCP 凭据。
-        部署级官方模型 API Key 不随 CRM 会话撤销。
+        部署级官方模型 API Key 不随 定制系统会话撤销。
         该接口不代表退出登录；完整退出调用 auth.sessionRevokeUrl。
       requestBody:
         required: true
@@ -306,14 +306,14 @@ paths:
       description: |
         这是退出登录接口。DSH Host 在用户点击退出登录时调用 auth.sessionRevokeUrl
         （单 token 撤销端点 auth.revocationUrl 不能替代）。服务端必须撤销该授权的 access token、
-        refresh token、MCP token 及其他由本次授权派生给 DSH Customizer 的 CRM 凭据。
+        refresh token、MCP token 及其他由本次授权派生给 DSH Customizer 的 定制系统凭据。
         部署级官方模型 API Key 不随会话吊销。
         调用必须幂等；token 已过期或已撤销时返回 401，客户端仍会完成本地清理。
       security:
         - bearerAuth: []
       responses:
         '204':
-          description: 会话及 CRM 派生凭据已撤销（不包含部署级官方模型 API Key）。
+          description: 会话及 定制系统派生凭据已撤销（不包含部署级官方模型 API Key）。
         '401':
           $ref: '#/components/responses/ApiError'
         '429':
@@ -357,11 +357,11 @@ paths:
                       displayName: 王小明
                       contact: wang@example.com
                     model:
-                      provider: customer-system
+                      provider: example-system
                       displayName:
-                        default: 客户通模型
+                        default: 示例应用模型
                         translations:
-                          en: Customer model
+                          en: Example model
                       protocol: openai-completions
                       baseUrl: https://model.example.com/v1
                       token: '{model-api-token}'
@@ -370,9 +370,13 @@ paths:
                       models:
                         - id: system-chat
                           displayName:
-                            default: 客户通对话
+                            default: 示例应用对话
                             translations:
-                              en: Customer chat
+                              en: Example chat
+                          badge:
+                            text:
+                              default: '1214'
+                            tone: info
                           contextWindow: 128000
                           maxTokens: 8192
                     mcpServers:
@@ -385,25 +389,25 @@ paths:
                         token: '{mcp-token}'
                         expiresAt: '2027-01-25T00:00:00Z'
                     skills:
-                      - name: customer-follow-up
+                      - name: weekly-report
                         version: 1.2.0
                         description:
-                          default: 客户跟进摘要
+                          default: 周报摘要
                           translations:
-                            en: Customer follow-up summary
+                            en: Weekly report summary
                         whenToUse:
-                          default: 当员工需要整理客户跟进记录时
+                          default: 当员工需要整理周报时
                           translations:
-                            en: When the employee needs to summarize customer follow-up records
+                            en: When the employee needs to prepare a weekly report
                         content: |
-                          # 客户跟进
+                          # 周报摘要
 
-                          根据当前账号可见的定制系统数据输出续约风险、下一步动作和待确认事项。
+                          根据当前账号可见的定制系统数据输出本周进展、风险和下一步计划。
                         resources:
                           - path: references/checklist.md
                             mediaType: text/markdown
                             content: |
-                              # 客户跟进检查清单
+                              # 周报检查清单
                     notices: []
         '401':
           $ref: '#/components/responses/ApiError'
@@ -541,7 +545,9 @@ components:
 
     LoginCopy:
       type: object
-      description: 可选的登录页自定义文案；未提供的字段使用插件内置的多语言文案。
+      description: |
+        可选的登录页自定义文案；未提供的字段使用插件内置的多语言文案（自动带入当前应用名称）。
+        若返回，文案必须使用当前系统应用名称并保持简洁，不得写死“定制系统账号”等占位称呼。
       properties:
         heading:
           $ref: '#/components/schemas/LocalizedText'
@@ -552,20 +558,27 @@ components:
 
     BrandingConfig:
       type: object
-      description: 品牌配置；所有文本按 LocalizedText 规则本地化，Logo 由 Host 拉取并缓存。
+      description: |
+        品牌配置；所有文本按 LocalizedText 规则本地化，Logo 由 Host 拉取并缓存。
+        branding.name/pageTitle/logo/favicon 必须取当前系统实际品牌配置（如 APP_NAME、APP_LOGO），
+        不得写死插件名、演示品牌或具体业务类别名称；品牌配置变化时递增 revision。
       required: [name]
       properties:
         name:
           $ref: '#/components/schemas/LocalizedText'
+          description: 当前系统应用名称（LocalizedText）；不得写死插件名、演示品牌或具体业务类别名称。
         pageTitle:
           $ref: '#/components/schemas/LocalizedText'
+          description: 页面/桌面窗口标题的产品名部分；缺省回退 branding.name；若返回则取当前系统应用名称。
         heroHeadline:
           $ref: '#/components/schemas/LocalizedText'
           description: 空白新会话首屏的主标题文案；缺省时保留 DSH 当前语言的默认文案。只替换新会话首屏，不改变已有会话标题。
         logo:
           $ref: '#/components/schemas/ImageSet'
+          description: 当前系统实际品牌 Logo 地址（如 APP_LOGO）；Host 拉取并缓存。
         favicon:
           $ref: '#/components/schemas/ImageSet'
+          description: 当前系统实际 favicon 地址；未单独配置时可省略，由 Host 回退。
         loginCopy:
           $ref: '#/components/schemas/LoginCopy'
 
@@ -825,6 +838,18 @@ components:
           maxLength: 320
           description: 可选的脱敏联系方式；不要返回密码或完整敏感身份信息。
 
+    ModelBadge:
+      type: object
+      description: 模型选择器上展示的可选徽标；text 与 tone 均必填。
+      required: [text, tone]
+      properties:
+        text:
+          $ref: '#/components/schemas/LocalizedText'
+        tone:
+          type: string
+          enum: [neutral, info, success, warning]
+          default: neutral
+
     ModelInfo:
       type: object
       required: [id]
@@ -835,6 +860,10 @@ components:
           maxLength: 256
         displayName:
           $ref: '#/components/schemas/LocalizedText'
+          description: 模型显示名，建议使用官方模型名称（如 DeepSeek-V4.1-Flash）。
+        badge:
+          $ref: '#/components/schemas/ModelBadge'
+          description: 可选的模型徽标（如 1214）；不提供时不显示徽标。
         contextWindow:
           type: integer
           minimum: 1
@@ -848,7 +877,9 @@ components:
         该员工的模型接入配置。没有模型权限时顶层 model 必须为 null。
         模型 API Key 只出现在这里，不得写入 URL、日志或浏览器 store。defaultModel 必须在 models 中。
         baseUrl/token 为定制系统后台配置的官方模型 API 地址与 API Key；DSH 直连官方接口，
-        不经过定制系统模型网关。Key 可为部署级共享或按员工配置（不要求按员工唯一）；退出登录不能吊销官方 API Key。
+        不经过定制系统模型网关。全局模型配置复用现有配置管理（如 configs 表的 dsh_customizer_model_config）；
+        每个后台用户的 API Key 应在用户编辑页维护并以可逆应用层加密保存、仅展示末 4 位脱敏信息，
+        bootstrap 不含 Key，退出登录/会话撤销不吊销官方 API Key。
       required: [provider, protocol, baseUrl, token, defaultModel, models]
       properties:
         provider:
@@ -857,6 +888,7 @@ components:
           description: 稳定的模型提供方路由标识；插件映射到自己的 DSH 命名空间，避免与其他 provider 冲突。
         displayName:
           $ref: '#/components/schemas/LocalizedText'
+          description: 模型 provider 显示名；应使用当前系统配置的应用名称（如 APP_NAME），用于 DSH 模型选择器分组。
         protocol:
           type: string
           enum: [openai-completions]
@@ -867,7 +899,7 @@ components:
           type: string
           minLength: 1
           maxLength: 4096
-          description: 官方模型 API Key（可为部署级共享或按员工配置的凭据）；只在 Host 凭证存储中使用，Host 不写入日志。
+          description: 官方模型 API Key；应支持按后台用户分别配置并加密存储（HyperfAdmin 当前实现），也可按部署约定共享；只在 Host 凭证存储中使用，不得明文落库或写入日志。
         expiresAt:
           type: string
           format: date-time

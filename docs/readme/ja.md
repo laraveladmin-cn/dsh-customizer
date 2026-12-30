@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · **日本語** · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.1 · DSH `^0.4.0-rc.1` · MIT
 
 ## プレビュー
 
@@ -54,9 +54,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## サーバー連携
 
-公開連携ガイド（`@laraveladmin/dsh-customizer@0.2.0` の公開後に利用可能）：
+公開連携ガイド（`@laraveladmin/dsh-customizer@0.2.1` の公開後に利用可能）：
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.1/lib/SERVER_AGENT_GUIDE.md`
 
 このガイドには、バージョン固定された完全な契約と OpenAPI の公開リンクが含まれています。サーバー側の実装は、プラグインのインストールディレクトリ内のローカルパスに依存せず、公開契約と OpenAPI を唯一の情報源としてください。
 
