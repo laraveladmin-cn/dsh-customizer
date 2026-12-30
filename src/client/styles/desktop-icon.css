@@ -1,0 +1,47 @@
+/* macOS desktop app-icon compatibility section; colors come from DSH theme tokens. */
+.dc-desktop {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dc-desktop .dc-section-head {
+  margin-bottom: 6px;
+}
+
+.dc-desktop .dc-muted {
+  margin: 0 0 8px;
+}
+
+.dc-desktop .dc-hint {
+  margin: 8px 0 0;
+}
+
+.dc-desktop .dc-notice {
+  margin-top: 8px;
+}
+
+.dc-desktop .dc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dc-desktop-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 4px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .dc-desktop .dc-actions .dc-button {
+    flex: 1 1 auto;
+  }
+}

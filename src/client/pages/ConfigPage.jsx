@@ -13,6 +13,7 @@ import {
 import { apiErrorText } from '../text.js'
 import { Button, Notice, Spinner, Tag } from '../components/ui.jsx'
 import { ConfigSummary } from '../components/ConfigSummary.jsx'
+import { DesktopIconPanel } from '../components/DesktopIconPanel.jsx'
 import { GuidePanel } from '../components/GuidePanel.jsx'
 import { SupportPanel } from '../components/SupportPanel.jsx'
 import { isRtlLocale } from '../../shared/localize.js'
@@ -197,6 +198,7 @@ export function ConfigPage({ t, locale }) {
     ? effective.source === 'server' ? t('page.status.server') : t('page.status.manual')
     : t('page.status.notConfigured')
   const canRemove = Boolean(snapshot?.config?.serviceUrl || configured)
+  const desktopBrandKey = configured ? JSON.stringify(effective.config?.branding?.logo || {}) : ''
   const direction = isRtlLocale(locale) ? 'rtl' : 'ltr'
 
   if (phase === 'loading') {
@@ -315,6 +317,7 @@ export function ConfigPage({ t, locale }) {
           </div>
         )}
       </section>
+      <DesktopIconPanel t={t} brandKey={desktopBrandKey} />
       <GuidePanel t={t} />
       <div className={mode === 'server' ? 'dc-mode-panel dc-mode-panel-active' : 'dc-mode-panel'} hidden={mode !== 'server'}>
         <ServerPanel

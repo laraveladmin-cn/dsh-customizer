@@ -44,7 +44,7 @@ function urlOf(req) {
  * Build all routes. `guideFile` is the packaged markdown prompt, so the UI
  * always copies the same source the docs use.
  */
-export function createRoutes({ service, account, dataDir, getDocs, getAttachments, logger = console }) {
+export function createRoutes({ service, account, desktopIcon, dataDir, getDocs, getAttachments, logger = console }) {
   const routes = []
 
   routes.push({
@@ -56,6 +56,11 @@ export function createRoutes({ service, account, dataDir, getDocs, getAttachment
       if (!allowMethods(req, res, ['GET'])) return
       const acceptLanguage = String(req.headers?.['accept-language'] || '')
       const state = await service.getState(acceptLanguage)
+      try {
+        await desktopIcon?.reconcileConfiguration?.(state)
+      } catch {
+        logger?.warn?.('[dsh-customizer] desktop icon config reconcile failed')
+      }
       sendJson(res, 200, { ok: true, ...state })
     }, logger),
   })
@@ -100,6 +105,11 @@ export function createRoutes({ service, account, dataDir, getDocs, getAttachment
         result = await service.removeConfig()
       } else {
         throw new HttpError(400, 'UNKNOWN_ACTION')
+      }
+      try {
+        await desktopIcon?.reconcileConfiguration?.()
+      } catch {
+        logger?.warn?.('[dsh-customizer] desktop icon config reconcile failed')
       }
       sendJson(res, 200, { ok: true, ...result })
     }, logger),
@@ -213,6 +223,28 @@ export function createRoutes({ service, account, dataDir, getDocs, getAttachment
       if (!account) throw new HttpError(503, 'ACCOUNT_UNAVAILABLE')
       const acceptLanguage = String(req.headers?.['accept-language'] || '')
       const state = await account.sync({ acceptLanguage })
+      sendJson(res, 200, { ok: true, state })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-desktop-icon',
+    kind: 'exact',
+    path: `${API_BASE}/api/desktop-icon`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['GET', 'POST'])) return
+      if (!desktopIcon) throw new HttpError(503, 'DESKTOP_ICON_UNAVAILABLE')
+      if (req.method === 'GET') {
+        sendJson(res, 200, { ok: true, state: await desktopIcon.getStatus() })
+        return
+      }
+      const body = await readJson(req, 16 * 1024)
+      let state
+      if (body.action === 'apply') state = await desktopIcon.apply()
+      else if (body.action === 'restore') state = await desktopIcon.restore()
+      else if (body.action === 'cancel') state = await desktopIcon.cancel()
+      else throw new HttpError(400, 'DESKTOP_ICON_UNKNOWN_ACTION')
       sendJson(res, 200, { ok: true, state })
     }, logger),
   })

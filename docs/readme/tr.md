@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · **Türkçe** · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## Önizleme
 
@@ -27,6 +27,7 @@ Bir kuruluş DSH'yi dağıttığında marka, giriş noktası ve senkronizasyon u
 - **Sunucu yönetimli yapılandırma**: tam bootstrap URL'sini girin; eklenti sözleşme 1.x yanıtını getirip doğrular, önizleme gösterir ve yalnızca onaydan sonra kaydeder. Hatalar nedenini gösterir ve asla sessizce manuel kuruluma geri dönmez.
 - **Manuel kurulum**: marka adı, sayfa başlığı, yeni oturum başlığı, logo/favicon, hesap arayüzü modu (yerel DSH hesabı veya özel sistem hesabı; özel sistem hesabını seçmek için giriş/senkronizasyon ayarlarının eksiksiz ve geçerli olması gerekir), senkronizasyon aralığı ve isteğe bağlı OAuth/entitlements uç noktaları. Yalnızca marka ve arayüz uygulanacaksa giriş ayarları boş bırakılabilir.
 - **Yönetilen yerel görseller**: PNG/JPEG/WebP logolar ve PNG/ICO/statik SVG favicon'lar. Host biçimi, boyutları ve dosya boyutunu doğrular, içeriği içerik karmasına göre eklenti veri dizininde saklar ve yapılandırmada yalnızca bir `asset:<id>` referansı tutar — asla özgün yerel yolu değil.
+- **Masaüstü uygulama simgesi uyumluluk modu (macOS / Windows / Linux AppImage)**: ayarlar sayfasına, DSH tamamen kapandıktan sonra etkin marka logosunu (kare, ≥512 px önerilir; Windows/Linux'ta PNG gerekir) yerel masaüstü uygulamasının simgesine uygulayan **Masaüstü uygulama simgesi** bölümü eklenir. Bekleyen değişikliği iptal etme, hata durumunda geri alma, **Varsayılan simgeyi geri yükle** ve ayarlar sayfası açılamadığında çevrimdışı kurtarma betiği desteklenir; macOS geçici olarak ad-hoc imzaya geçer, Windows yüklü çalıştırılabilirin simge kaynaklarını değiştirir ve yamalı kopyadan Authenticode sertifikasını kaldırır, Linux ise yalnızca geçerli kullanıcının başlatıcı girdisini ve simgesini değiştirir. Windows/Linux gerçek makinelerde uçtan uca henüz doğrulanmadı, bu nedenle üretimden önce test edin; DSH güncellemesi yeniden uygulamayı gerektirebilir. Bkz. [docs/desktop-icon-compat.md](../desktop-icon-compat.md) ve [upstream uzantı önerisi](../upstream-desktop-app-icon-rfc.md).
 - **Herkese açık entegrasyon belgesi URL'si**: “Sunucu entegrasyon belgeleri” bölümü, **Belge URL'sini kopyala** ve **Belgeyi aç** düğmeleriyle herkese açık tek bir belge URL'si gösterir. Bir sunucu ajanı bu URL'yi okuyarak entegrasyon kılavuzuna, tam sözleşmeye ve OpenAPI'ye ulaşabilir; sayfa artık istemin tamamını veya eklenti kurulum dizinindeki göreli yolları kopyalamaz.
 - **Tema ve hareket**: sayfa DSH `--dsw-alias-*` tema belirteçlerini kullanır ve DSH'nin açık/koyu temalarını izler. Sekmelerde net bir seçili durum ve sistemin hareketi azaltma tercihine uyan kayan/kesişen bir geçiş vardır.
 - **19 arayüz dili**: etkin DSH dilini izler: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; Arapça RTL düzenini kullanır.
@@ -49,14 +50,15 @@ Geliştirme sırasında yerel bir kaynak kopyası için **Eklentiler → Eklenti
 
 1. **Sunucu yapılandırması** bölümünde özel sistem sunucunuzun verdiği tam bootstrap URL'sini yapıştırın, **Doğrula ve yapılandırmayı yükle** düğmesine tıklayın, önizlemeyi inceleyin ve ardından **Yapılandırmayı uygula** düğmesine tıklayın.
 2. Sunucu yoksa **Manuel kurulum** sekmesine geçin, bir marka adı girin ve kaydedin. Gerektiğinde logo, favicon, hesap girişi, senkronizasyon aralığı ve eksiksiz giriş/senkronizasyon uç noktalarını doldurun.
-3. **Sunucu entegrasyon belgeleri** bölümünde herkese açık belge URL'sini kopyalayıp sunucu ajanınıza gönderin. Belge, tam sözleşmeye ve OpenAPI'ye bağlantı verir.
-4. Yapılandırmayı kaldırmak için etkin yapılandırma bölümündeki **Yapılandırmayı kaldır** seçeneğini kullanın ve onaylayın. Kaldırma, DSH'nin yerel hesaplarını etkilemeden eklenti önbelleğini, yönetilen görselleri ve sonraki eklenti durumunu temizler.
+3. Markayı yerel masaüstü uygulamasının simgesine uygulamak için **Masaüstü uygulama simgesi** bölümünde **Masaüstü simgesi olarak uygula** düğmesine tıklayın, ardından DSH'yi tamamen kapatıp yeniden açın. Çıkmadan önce iptal edebilir ve istediğiniz zaman varsayılan simgeyi geri yükleyebilirsiniz.
+4. **Sunucu entegrasyon belgeleri** bölümünde herkese açık belge URL'sini kopyalayıp sunucu ajanınıza gönderin. Belge, tam sözleşmeye ve OpenAPI'ye bağlantı verir.
+5. Yapılandırmayı kaldırmak için etkin yapılandırma bölümündeki **Yapılandırmayı kaldır** seçeneğini kullanın ve onaylayın. Kaldırma, DSH'nin yerel hesaplarını etkilemeden eklenti önbelleğini, yönetilen görselleri ve sonraki eklenti durumunu temizler.
 
 ## Sunucu entegrasyonu
 
-Herkese açık entegrasyon kılavuzu (`@laraveladmin/dsh-customizer@0.2.4` yayınlandıktan sonra kullanılabilir):
+Herkese açık entegrasyon kılavuzu (`@laraveladmin/dsh-customizer@0.2.5` yayınlandıktan sonra kullanılabilir):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 Kılavuz, tam sözleşmeye ve OpenAPI'ye sürümü sabitlenmiş herkese açık bağlantılar içerir. Sunucu uygulamaları eklenti kurulum dizinindeki yerel yollara güvenmemelidir; herkese açık sözleşme ve OpenAPI tek doğruluk kaynağıdır.
 

@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## Prévia
 
@@ -27,6 +27,7 @@ Quando uma organização implanta o DSH, a marca, a entrada de login e os endpoi
 - **Configuração gerenciada pelo servidor**: informe a URL de bootstrap completa; o plugin busca e valida uma resposta do contrato 1.x, mostra uma prévia e salva somente após a confirmação. Falhas exibem o motivo e nunca recorrem silenciosamente à configuração manual.
 - **Configuração manual**: nome da marca, título da página, título da nova sessão, logotipo/favicon, modo da interface de conta (conta nativa do DSH ou conta do sistema personalizado; escolher esta última exige configurações de login e sincronização completas e válidas), intervalo de sincronização e endpoints opcionais de OAuth/entitlements. As configurações de login podem ficar vazias quando apenas marca e interface forem aplicadas.
 - **Imagens locais gerenciadas**: logotipos PNG/JPEG/WebP e favicons PNG/ICO/SVG estático. O Host verifica formato, dimensões e tamanho, armazena o conteúdo no diretório de dados do plugin por hash de conteúdo e salva na configuração apenas uma referência `asset:<id>` — nunca o caminho local original.
+- **Modo de compatibilidade do ícone do aplicativo de desktop (macOS / Windows / Linux AppImage)**: a página de configurações adiciona a seção **Ícone do aplicativo de desktop**, que aplica o logotipo da marca ativo (quadrado, ≥512 px recomendado; PNG obrigatório no Windows/Linux) ao ícone do aplicativo local depois que o DSH é encerrado por completo. Suporta cancelar uma alteração pendente, reverter em caso de falha, **Restaurar ícone padrão** e um script de recuperação offline quando a página de configurações não pode ser aberta; o macOS alterna temporariamente para assinatura ad-hoc, o Windows altera os recursos de ícone do executável instalado e remove o certificado Authenticode da cópia modificada, e o Linux altera apenas a entrada do inicializador e o ícone do usuário atual. Windows/Linux ainda não foram verificados de ponta a ponta em máquinas reais, então teste antes de usar em produção; uma atualização do DSH pode exigir reaplicação. Veja [docs/desktop-icon-compat.md](../desktop-icon-compat.md) e [proposta de extensão upstream](../upstream-desktop-app-icon-rfc.md).
 - **URL pública da documentação de integração**: a seção “Documentação de integração do servidor” exibe uma URL de documento publicada publicamente com **Copiar URL da documentação** e **Abrir documentação**. Um agente de servidor pode ler essa URL para acessar o guia de integração, o contrato completo e o OpenAPI; a página não copia mais o prompt completo nem caminhos relativos de instalação do plugin.
 - **Tema e movimento**: a página usa os tokens de tema `--dsw-alias-*` do DSH e acompanha os temas claro/escuro do DSH. As abas têm um estado selecionado claro, com transição de deslizamento/fade que respeita a preferência do sistema de reduzir movimento.
 - **19 idiomas de interface**: acompanha o idioma ativo do DSH: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; o árabe usa layout RTL.
@@ -49,14 +50,15 @@ Para um checkout local durante o desenvolvimento, selecione este diretório em *
 
 1. Em **Configuração do servidor**, cole a URL de bootstrap completa do servidor sistema personalizado, clique em **Verificar e carregar configuração**, revise a prévia e clique em **Aplicar configuração**.
 2. Sem um servidor, mude para **Configuração manual**, informe um nome de marca e salve. Preencha o logotipo, o favicon, a entrada de conta, o intervalo de sincronização e os endpoints completos de login/sincronização conforme necessário.
-3. Em **Documentação de integração do servidor**, copie a URL pública do documento e envie-a ao agente de servidor. O documento leva ao contrato completo e ao OpenAPI.
-4. Para remover a configuração, use **Remover configuração** na seção de configuração ativa e confirme. A remoção limpa o cache do plugin, as imagens gerenciadas e o estado posterior do plugin, sem afetar as contas nativas do DSH.
+3. Para aplicar a marca ao ícone do aplicativo de desktop local, clique em **Aplicar como ícone de desktop** na seção **Ícone do aplicativo de desktop**, encerre completamente o DSH e abra-o novamente. Você pode cancelar antes de sair e restaurar o ícone padrão a qualquer momento.
+4. Em **Documentação de integração do servidor**, copie a URL pública do documento e envie-a ao agente de servidor. O documento leva ao contrato completo e ao OpenAPI.
+5. Para remover a configuração, use **Remover configuração** na seção de configuração ativa e confirme. A remoção limpa o cache do plugin, as imagens gerenciadas e o estado posterior do plugin, sem afetar as contas nativas do DSH.
 
 ## Integração com o servidor
 
-Guia público de integração (disponível após publicar `@laraveladmin/dsh-customizer@0.2.4`):
+Guia público de integração (disponível após publicar `@laraveladmin/dsh-customizer@0.2.5`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 O guia contém links públicos fixados por versão para o contrato completo e o OpenAPI. Implementações de servidor não devem depender de caminhos locais dentro do diretório de instalação do plugin; o contrato público e o OpenAPI são a única fonte de verdade.
 

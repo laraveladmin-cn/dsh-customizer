@@ -1,0 +1,517 @@
+From 0f5df05c35552f1c2078292febef93631d7f91e3 Mon Sep 17 00:00:00 2001
+From: laraveladmin <laraveladmin@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 20:42:08 +0800
+Subject: [PATCH] feat(desktop): expose runtime app appearance to plugins
+
+---
+ apps/desktop-host/src/desktop-appearance.ts   | 151 ++++++++++++++++++
+ apps/desktop-host/src/index.ts                |   2 +
+ apps/desktop-host/src/types.ts                |   8 +
+ .../tests/desktop-appearance.spec.ts          |  69 ++++++++
+ apps/desktop/README.md                        |   2 +
+ apps/desktop/src/host-process.ts              |  21 +++
+ apps/desktop/src/main.ts                      |  71 +++++++-
+ apps/desktop/src/tray.ts                      |   7 +-
+ apps/desktop/tests/host-process.spec.ts       |   2 +
+ 9 files changed, 330 insertions(+), 3 deletions(-)
+ create mode 100644 apps/desktop-host/src/desktop-appearance.ts
+ create mode 100644 apps/desktop-host/tests/desktop-appearance.spec.ts
+
+diff --git a/apps/desktop-host/src/desktop-appearance.ts b/apps/desktop-host/src/desktop-appearance.ts
+new file mode 100644
+index 000000000000..880f43045b1c
+--- /dev/null
++++ b/apps/desktop-host/src/desktop-appearance.ts
+@@ -0,0 +1,151 @@
++/** Plugin-facing desktop appearance registry and its Host → Main wire messages. */
++
++import type { Context } from '@deepseek-ai/cordis'
++
++/** One plugin-provided appearance patch. Omitted fields inherit from lower-priority providers. */
++export interface DesktopAppearancePatch {
++  /**
++   * PNG image bytes. The recommended format is a square 1024 px icon; Main validates
++   * the decoded image and limits it to 2048 px per side. Use `null` to clear the icon.
++   */
++  readonly iconPng?: Uint8Array | null
++  /** Optional about-panel display name. Use `null` to clear it. */
++  readonly displayName?: string | null
++}
++
++/** A provider runs when the registry publishes; the most recently registered provider wins. */
++export type DesktopAppearanceProvider = () => DesktopAppearancePatch | null | undefined
++
++export interface DesktopAppearanceSnapshot {
++  readonly iconPng: Uint8Array | null
++  readonly displayName: string | null
++}
++
++/** Public Host Service available only in the Desktop composition. */
++export interface DesktopAppearanceService {
++  readonly available: true
++  /** Register a provider; returns an idempotent disposer. Providers are consulted in LIFO order. */
++  registerProvider(provider: DesktopAppearanceProvider): () => void
++  /** Current merged appearance without exposing transport encoding. */
++  snapshot(): DesktopAppearanceSnapshot
++}
++
++/** Host → Main message payload; `iconPng` is base64 PNG or null to restore the official icon. */
++export interface DesktopAppearanceWirePatch {
++  readonly iconPng: string | null
++  readonly displayName: string | null
++}
++
++export const MAX_DESKTOP_APPEARANCE_ICON_BYTES = 1024 * 1024
++export const MAX_DESKTOP_APPEARANCE_NAME_LENGTH = 128
++
++const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const
++
++function isValidIcon(value: unknown): value is Uint8Array {
++  if (!(value instanceof Uint8Array)) return false
++  if (value.length === 0 || value.length > MAX_DESKTOP_APPEARANCE_ICON_BYTES) return false
++  return PNG_SIGNATURE.every((byte, index) => value[index] === byte)
++}
++
++function normalizeDisplayName(value: string): string | null {
++  const trimmed = value.trim().slice(0, MAX_DESKTOP_APPEARANCE_NAME_LENGTH)
++  return trimmed.length === 0 ? null : trimmed
++}
++
++/**
++ * Install the registry as `ctx.desktopAppearance` and publish merged changes to Main.
++ * Main owns all Electron window/tray/dock changes and validates the wire payload again.
++ */
++export function installDesktopAppearance(
++  ctx: Context,
++  publish: (patch: DesktopAppearanceWirePatch) => void = (patch) => {
++    if (process.connected) process.send?.({ type: 'desktop-appearance', patch })
++  },
++  warn: (code: string) => void = (code) => { console.warn(`desktop appearance: ${code}`) },
++): () => void {
++  const providers: { readonly marker: symbol; readonly provider: DesktopAppearanceProvider }[] = []
++  let lastKey = ''
++  let sent = false
++
++  function merged(): DesktopAppearanceSnapshot {
++    let iconPng: Uint8Array | null = null
++    let displayName: string | null = null
++    let seenIcon = false
++    let seenName = false
++    for (let index = providers.length - 1; index >= 0 && !(seenIcon && seenName); index -= 1) {
++      let patch: DesktopAppearancePatch | null | undefined
++      try {
++        patch = providers[index]!.provider()
++      } catch {
++        warn('provider-failed')
++        continue
++      }
++      if (patch === null || patch === undefined || typeof patch !== 'object') continue
++      if (!seenIcon && 'iconPng' in patch) {
++        if (patch.iconPng === null) {
++          seenIcon = true
++        } else if (isValidIcon(patch.iconPng)) {
++          iconPng = patch.iconPng
++          seenIcon = true
++        } else {
++          warn('invalid-icon')
++        }
++      }
++      if (!seenName && 'displayName' in patch) {
++        if (patch.displayName === null) {
++          seenName = true
++        } else if (typeof patch.displayName === 'string') {
++          displayName = normalizeDisplayName(patch.displayName)
++          seenName = true
++        } else {
++          warn('invalid-name')
++        }
++      }
++    }
++    return { iconPng, displayName }
++  }
++
++  function publishNow(): void {
++    const current = merged()
++    const wire: DesktopAppearanceWirePatch = {
++      iconPng: current.iconPng === null ? null : Buffer.from(current.iconPng).toString('base64'),
++      displayName: current.displayName,
++    }
++    const key = JSON.stringify(wire)
++    if (key === lastKey) return
++    lastKey = key
++    if (!sent && wire.iconPng === null && wire.displayName === null) return
++    sent = true
++    publish(wire)
++  }
++
++  const service: DesktopAppearanceService = {
++    available: true,
++    registerProvider(provider) {
++      if (typeof provider !== 'function') throw new TypeError('desktop appearance provider must be a function')
++      const entry = { marker: Symbol('desktop-appearance-provider'), provider }
++      providers.push(entry)
++      publishNow()
++      let active = true
++      return () => {
++        if (!active) return
++        active = false
++        const index = providers.findIndex(candidate => candidate.marker === entry.marker)
++        if (index >= 0) providers.splice(index, 1)
++        publishNow()
++      }
++    },
++    snapshot() {
++      return merged()
++    },
++  }
++
++  const disposeService = ctx.provide('desktopAppearance', service)
++  ctx.effect(() => () => {
++    providers.length = 0
++    if (sent) publish({ iconPng: null, displayName: null })
++    sent = false
++    lastKey = ''
++  }, 'desktop-host: desktop appearance cleanup')
++  return disposeService
++}
+diff --git a/apps/desktop-host/src/index.ts b/apps/desktop-host/src/index.ts
+index b7ca54cd5ee7..59ac28740274 100644
+--- a/apps/desktop-host/src/index.ts
++++ b/apps/desktop-host/src/index.ts
+@@ -18,6 +18,7 @@ import { installDesktopUpdateTaskControl } from './update-tasks.ts'
+ import { installDesktopQuitInspection } from './quit-inspection.ts'
+ import { installPlatformSessionPublisher } from './platform-session.ts'
+ import { installOperationDiagnostics } from './operation-diagnostics.ts'
++import { installDesktopAppearance } from './desktop-appearance.ts'
+ import { DesktopAuthenticationEnd, receiveDesktopSecret } from './authentication.ts'
+ import * as DesktopAuthentication from '@deepseek-ai/dsh-host-authentication-desktop'
+ 
+@@ -156,6 +157,7 @@ async function main(): Promise<void> {
+   const { ctx } = await application
+   const canPublish = (): boolean => stopping === undefined && process.connected && !authentication.signal.aborted
+   if (!canPublish()) return
++  installDesktopAppearance(ctx)
+   ctx.effect(() => () => {
+     authentication.signal.removeEventListener('abort', onAuthenticationEnd)
+     authentication.dispose()
+diff --git a/apps/desktop-host/src/types.ts b/apps/desktop-host/src/types.ts
+index 5a1b6bc0c860..ecb5600b53dd 100644
+--- a/apps/desktop-host/src/types.ts
++++ b/apps/desktop-host/src/types.ts
+@@ -44,3 +44,11 @@ export interface SharedTextureMainReply {
+   value?: unknown
+   error?: string
+ }
++
++/** Plugin-facing runtime appearance types; see `desktop-appearance.ts`. */
++export type {
++  DesktopAppearancePatch,
++  DesktopAppearanceProvider,
++  DesktopAppearanceService,
++  DesktopAppearanceSnapshot,
++} from './desktop-appearance.ts'
+diff --git a/apps/desktop-host/tests/desktop-appearance.spec.ts b/apps/desktop-host/tests/desktop-appearance.spec.ts
+new file mode 100644
+index 000000000000..91e6561b7578
+--- /dev/null
++++ b/apps/desktop-host/tests/desktop-appearance.spec.ts
+@@ -0,0 +1,69 @@
++import { Context } from '@deepseek-ai/cordis'
++import { afterEach, beforeEach, describe, expect, it } from 'vitest'
++import {
++  installDesktopAppearance,
++  type DesktopAppearanceService,
++  type DesktopAppearanceWirePatch,
++} from '../src/desktop-appearance.ts'
++
++function png(...extra: number[]): Uint8Array {
++  return Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...extra])
++}
++
++let ctx: Context
++const messages: DesktopAppearanceWirePatch[] = []
++const warnings: string[] = []
++
++beforeEach(() => {
++  ctx = new Context()
++  messages.length = 0
++  warnings.length = 0
++})
++
++afterEach(async () => {
++  await ctx.fiber.dispose()
++})
++
++describe('desktop appearance service', () => {
++  it('publishes base64 PNG and display name, then clears when the provider is disposed', () => {
++    installDesktopAppearance(ctx, (patch) => { messages.push(patch) }, (code) => { warnings.push(code) })
++    const service = ctx.get('desktopAppearance') as DesktopAppearanceService
++    expect(service.available).toBe(true)
++    const bytes = png(1, 2, 3)
++    const dispose = service.registerProvider(() => ({ iconPng: bytes, displayName: 'Partner' }))
++    expect(messages).toHaveLength(1)
++    expect(messages[0]).toEqual({ iconPng: Buffer.from(bytes).toString('base64'), displayName: 'Partner' })
++    expect(service.snapshot().displayName).toBe('Partner')
++    dispose()
++    expect(messages.at(-1)).toEqual({ iconPng: null, displayName: null })
++    dispose()
++    expect(messages).toHaveLength(2)
++  })
++
++  it('merges providers last-registered-first and falls back per field', () => {
++    installDesktopAppearance(ctx, (patch) => { messages.push(patch) }, (code) => { warnings.push(code) })
++    const service = ctx.get('desktopAppearance') as DesktopAppearanceService
++    const first = png(1)
++    const second = png(2)
++    service.registerProvider(() => ({ iconPng: first, displayName: 'First' }))
++    service.registerProvider(() => ({ iconPng: second }))
++    expect(service.snapshot().displayName).toBe('First')
++    expect(service.snapshot().iconPng).toEqual(second)
++    service.registerProvider(() => ({ displayName: 'Top' }))
++    expect(service.snapshot()).toMatchObject({ displayName: 'Top' })
++    expect(service.snapshot().iconPng).toEqual(second)
++  })
++
++  it('ignores invalid provider payloads without breaking other providers', () => {
++    installDesktopAppearance(ctx, (patch) => { messages.push(patch) }, (code) => { warnings.push(code) })
++    const service = ctx.get('desktopAppearance') as DesktopAppearanceService
++    const disposeBad = service.registerProvider(() => ({ iconPng: new Uint8Array([1, 2, 3]), displayName: 'Bad' }))
++    expect(warnings).toContain('invalid-icon')
++    expect(service.snapshot().iconPng).toBeNull()
++    disposeBad()
++    const throwing = service.registerProvider(() => { throw new Error('boom') })
++    expect(warnings).toContain('provider-failed')
++    expect(service.snapshot()).toEqual({ iconPng: null, displayName: null })
++    throwing()
++  })
++})
+diff --git a/apps/desktop/README.md b/apps/desktop/README.md
+index 227a9723028b..6749129c7e21 100644
+--- a/apps/desktop/README.md
++++ b/apps/desktop/README.md
+@@ -109,6 +109,8 @@ electron-builder copies only the manifest's `dependencies` into `app.asar/node_m
+ 
+ Desktop's [shared-texture service](../../packages/shared-texture/shared-texture/src/index.ts) accepts an exclusive Host claim from [frame forwarding](../../packages/shared-texture/frame-forwarding/README.md#security-semantics) and transfers GPU-backed frames to the product main document. On macOS and Windows, a pair of [Node-API addons](native/shared-texture/) opens a native two-way channel between the Host and Main; the Host's IPC channel carries only capability and adapter queries. On macOS the channel carries IOSurfaces; on Windows Main duplicates the Host's NT handle into its own process. A native addon in the Host submits frames through the entry that `nativeSink` returns; each frame's submission, delivery reply, and settlement travel on that channel without passing through the Host's JavaScript event loop, and a refused submission tells whether only that frame was refused or the channel is gone. At most 32 frames wait for Main's JavaScript thread; Main refuses a frame beyond them, and the Host can reuse that frame at once. The Host admits up to 128 unsettled frames; a delivery timeout keeps its slot until settlement. Main imports each texture once per ingress and transfers that import, with the Host's metadata text, to the document via `dshDesktop.textures` for every frame of the texture; the preload parses the metadata. An import is dropped 3 s after its last frame settled, when 32 imports are kept and another texture arrives, and at every cleanup. A frame whose metadata is not JSON, or that arrives while the document has no consumer, is refused before the renderer imports it, and the Host can reuse it at once. The Host can reuse a frame after the renderer releases its reference and GPU work completes; Main's import does not hold it. Loss of the document, GPU process, or channel invalidates unsettled frames, and the next frame opens a new channel; a `nativeSink` object belongs to one channel. If Electron cannot synchronize a frame's GPU release, that frame is also invalidated. On Windows, Main identifies the adapter of Chromium's compositor itself: it reads the adapter LUID of one compositor texture it exports and releases at once, and reuses that answer until Chromium's GPU process exits, so no probe texture enters the Host. Main resolves the preinstalled receiver alongside the other runtime resources and sets its absolute path when constructing each Desktop Host. Starting that Host passes the path as `--frame-receiver-path`. Host plugins read it from `desktopFrameReceiver.path`.
+ 
++Desktop also exposes a narrow runtime appearance service to Host plugins (`ctx.desktopAppearance`). A provider registered through `registerProvider()` returns PNG application-icon bytes (at most 1 MiB, recommended square 1024 px) and an optional about-panel display name; providers are merged last-registered-first and the public types live in [`apps/desktop-host/src/desktop-appearance.ts`](../desktop-host/src/desktop-appearance.ts). The Desktop Host forwards changes to Main over its existing validated child-process IPC channel (`desktop-appearance`). Main decodes and validates the PNG, applies it to the macOS Dock, Windows/Linux browser-window and taskbar icons, the tray and the About panel, and restores the packaged defaults when the provider is disposed, the Host exits, or the app quits. Plugins never receive filesystem write access through this service and never modify app bundles, installers, icons or shortcuts.
++
+ The Electron main process declares `@deepseek-ai/dsh-error` as a production dependency to supply the required peer of `@deepseek-ai/dsh-typert-protocol`. The standalone command-management worker at `resources/runtime/cli/command-manager.js` has no adjacent `node_modules`, so its bundle inlines `@deepseek-ai/dsh-atomic-write` and `@deepseek-ai/dsh-error`.
+ 
+ Signed Windows packaging scans the primary runtime and application production dependencies for PE content, including files without a conventional extension. The final scan covers the entire unpacked application. Directory links, malformed `MZ` files and non-PE `.exe`, `.dll` or `.pyd` files stop packaging; data files beginning with `MZ` are also rejected unless they contain a valid PE header. It preserves valid vendor signatures and signs unsigned code before sealing runtime hashes or executing smoke checks. Public-key inspection uses batches of 32 files with at most four processes; hardware-token signing remains serial, and each new signature must match the configured certificate and carry a timestamp. Hardware signing and verification failures stop the run; isolated timestamp requests follow the [bounded retry policy](windows-signing/README.md#windows-ev-signing). Electron-builder preserves copied runtime executables only after signature and exact-byte verification. A final PE-signature audit and a fresh-cache ASAR payload and Host smoke must pass before the release completion record is written. Development, preparation-only and unsigned builds do not use the hardware token and can be blocked by Windows code-integrity policy; no build mode disables that policy. Passing smoke checks does not establish compatibility with every enterprise policy.
+diff --git a/apps/desktop/src/host-process.ts b/apps/desktop/src/host-process.ts
+index 784c25566057..14f560e14516 100644
+--- a/apps/desktop/src/host-process.ts
++++ b/apps/desktop/src/host-process.ts
+@@ -50,7 +50,18 @@ interface PlatformSessionEvent {
+   readonly session: PlatformSession | null
+ }
+ 
++/** Plugin-provided appearance merged by the Desktop Host; all fields are revalidated here. */
++export interface DesktopAppearanceWirePatch {
++  /** Base64 PNG bytes or null to restore the official application icon. */
++  readonly iconPng: string | null
++  /** About-panel display name or null to restore the official name. */
++  readonly displayName: string | null
++}
++
+ type DesktopHostEvent = ReadyEvent | FatalEvent | PlatformSessionEvent | {
++  readonly type: 'desktop-appearance'
++  readonly patch: DesktopAppearanceWirePatch
++} | {
+   readonly type: 'starting'
+   readonly runId: PluginOperationRunId
+ } | { readonly type: 'shutdown-complete' } | {
+@@ -142,6 +153,13 @@ function isDesktopHostEvent(message: unknown): message is DesktopHostEvent {
+     case 'quit-inspection':
+       return Number.isSafeInteger(candidate.requestId) && typeof candidate.activeTasks === 'boolean'
+         && typeof candidate.scheduledTasks === 'boolean' && (candidate.error === undefined || typeof candidate.error === 'string')
++    case 'desktop-appearance': {
++      const patch = candidate.patch
++      if (typeof patch !== 'object' || patch === null || !('iconPng' in patch) || !('displayName' in patch)) return false
++      if (patch.iconPng !== null && (typeof patch.iconPng !== 'string' || patch.iconPng.length === 0
++        || patch.iconPng.length > 1_500_000 || !/^[A-Za-z0-9+/]+={0,2}$/u.test(patch.iconPng))) return false
++      return patch.displayName === null || (typeof patch.displayName === 'string' && patch.displayName.length <= 128)
++    }
+     default:
+       return false
+   }
+@@ -209,6 +227,8 @@ export interface DesktopHostProcessOptions {
+   readonly onFailure?: ((error: Error) => void) | undefined
+   /** Private credential updates for embedded Platform views. */
+   readonly onPlatformSession?: (session: PlatformSession | null) => void
++  /** Validated plugin-provided appearance; Main applies it to its own Electron objects. */
++  readonly onDesktopAppearance?: (patch: DesktopAppearanceWirePatch) => void
+   /** Diagnostic sink; malformed records are ignored without failing the Host. */
+   readonly onPluginOperation?: (record: PluginOperationRecord) => void
+   /** Feature exchanges attached before the spawned Host sends its first message. */
+@@ -318,6 +338,7 @@ export class DesktopHostProcess {
+         })
+       }
+       else if (message.type === 'platform-session') this.options.onPlatformSession?.(message.session)
++      else if (message.type === 'desktop-appearance') this.options.onDesktopAppearance?.(message.patch)
+       else if (message.type === 'shutdown-complete') {
+         if (this.stopping) this.shutdownCompleted = true
+         else this.fail(new Error('dsh desktop host acknowledged an unrequested shutdown'))
+diff --git a/apps/desktop/src/main.ts b/apps/desktop/src/main.ts
+index cf813b0b3076..13ce55b31385 100644
+--- a/apps/desktop/src/main.ts
++++ b/apps/desktop/src/main.ts
+@@ -7,7 +7,7 @@ import { DesktopUpdateSettings, type DesktopUpdateConfigVersion } from './update
+ import { isDesktopUpdateChannel } from './settings-file.ts'
+ import type { ProductEventMap, ProductEvent } from '@deepseek-ai/dsh-client-product-analytics/types'
+ import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
+-import { access, readFile, writeFile } from 'node:fs/promises'
++import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+ import { isAbsolute, join } from 'node:path'
+ import { adoptMovedAppImage, installLinuxAppImageEntry } from './linux-appimage-entry.ts'
+ import { fileURLToPath } from 'node:url'
+@@ -27,11 +27,12 @@ import {
+   type IpcMainEvent,
+   type IpcMainInvokeEvent,
+   type MenuItemConstructorOptions,
++  type NativeImage,
+ } from 'electron'
+ import { resolveDesktopPaths } from './paths.ts'
+ import { DesktopProjectManager } from './project-manager.ts'
+ import { createDesktopSharedTextures } from './shared-texture/main.ts'
+-import { DesktopHostFatalError, DesktopHostProcess, DesktopHostUncleanExitError } from './host-process.ts'
++import { DesktopHostFatalError, DesktopHostProcess, DesktopHostUncleanExitError, type DesktopAppearanceWirePatch } from './host-process.ts'
+ import { DesktopPlatformView, PLATFORM_IPC, platformBounds } from './platform-view.ts'
+ import { installDesktopFileDrag } from './file-drag.ts'
+ import { installDesktopDirectoryPicker } from './directory-picker.ts'
+@@ -113,6 +114,14 @@ if (process.platform === 'linux' && app.isPackaged) {
+   })
+ }
+ 
++/** Latest plugin-provided window/taskbar icon; applied to windows created after the change. */
++let desktopAppearanceWindowIcon: NativeImage | undefined
++app.on('browser-window-created', (_event, window) => {
++  if (process.platform !== 'darwin' && desktopAppearanceWindowIcon !== undefined && !window.isDestroyed()) {
++    window.setIcon(desktopAppearanceWindowIcon)
++  }
++})
++
+ function currentDesktopLocale(): ReturnType<typeof resolveDesktopLocale> {
+   return resolveDesktopLocale(windowsLanguage ?? app.getLocale())
+ }
+@@ -494,6 +503,8 @@ async function main(): Promise<void> {
+   let mandatoryUI: DesktopMandatoryUpdateWindow | undefined
+   let policyAuth: DesktopPolicyTestAuth | undefined
+   let tray: DesktopTray | undefined
++  let desktopAppearanceIcon: NativeImage | undefined
++  let desktopAppearanceAboutFile: string | undefined
+   /**
+    * The operating system is ending the session: the quit skips its confirmation. Windows sets it
+    * on the definitive session-end message. macOS sets it on the power-off notification, which
+@@ -603,6 +614,9 @@ async function main(): Promise<void> {
+         onFailure(error)
+       },
+       onPlatformSession: (next) => { platformView.setSession(next) },
++      onDesktopAppearance(patch) {
++        void applyDesktopAppearance(patch).catch(() => { console.warn('desktop appearance: apply failed') })
++      },
+       onPluginOperation(record) {
+         operationJournal ??= new OperationJournal(join(app.getPath('userData'), 'plugin-operations'), {
+           segmentBytes: 256 * 1024, recordBytes: 4096, queuedBytes: 64 * 1024,
+@@ -1388,11 +1402,64 @@ async function main(): Promise<void> {
+   }
+   refreshApplicationMenu()
+   const trayIconPath = development ? join(app.getAppPath(), 'resources', 'tray-windows.ico') : join(process.resourcesPath, 'tray.ico')
++  async function applyDesktopAppearance(patch: DesktopAppearanceWirePatch): Promise<void> {
++    let image: NativeImage | undefined
++    let bytes: Buffer | undefined
++    if (patch.iconPng !== null) {
++      if (patch.iconPng.length === 0 || patch.iconPng.length > 1_500_000) throw new Error('invalid appearance icon')
++      bytes = Buffer.from(patch.iconPng, 'base64')
++      if (bytes.length === 0 || bytes.length > 1024 * 1024
++        || bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('invalid appearance icon')
++      image = nativeImage.createFromBuffer(bytes)
++      if (image.isEmpty()) throw new Error('invalid appearance icon')
++      const size = image.getSize()
++      if (size.width <= 0 || size.height <= 0 || size.width > 2048 || size.height > 2048) {
++        throw new Error('invalid appearance icon')
++      }
++    }
++    const displayName = patch.displayName === null ? null : patch.displayName.trim() || null
++    let filePath: string | undefined
++    if (bytes !== undefined) {
++      const directory = join(app.getPath('userData'), 'appearance')
++      await mkdir(directory, { recursive: true })
++      filePath = join(directory, 'app-icon.png')
++      await writeFile(filePath, bytes)
++    }
++    const previousFile = desktopAppearanceAboutFile
++    desktopAppearanceIcon = image
++    desktopAppearanceAboutFile = filePath
++    desktopAppearanceWindowIcon = image
++    if (process.platform === 'darwin') {
++      const fallback = nativeImage.createFromPath(join(process.resourcesPath, 'icon.icns'))
++      if (!fallback.isEmpty()) app.dock?.setIcon(image ?? fallback)
++    } else {
++      const fallback = nativeImage.createFromPath(applicationIconPath)
++      const windowIcon = image ?? fallback
++      for (const window of BrowserWindow.getAllWindows()) {
++        if (!window.isDestroyed()) window.setIcon(windowIcon)
++      }
++    }
++    if (tray !== undefined) {
++      const defaultTrayPath = process.platform === 'linux' ? applicationIconPath : trayIconPath
++      tray.setImage(image ?? nativeImage.createFromPath(defaultTrayPath))
++    }
++    app.setAboutPanelOptions({
++      applicationName: displayName ?? 'DeepSeek Harness',
++      applicationVersion: app.getVersion(),
++      version: '',
++      copyright: '',
++      iconPath: filePath ?? applicationIconPath,
++    })
++    if (previousFile !== undefined && previousFile !== filePath) {
++      await rm(previousFile, { force: true }).catch(() => undefined)
++    }
++  }
+   const createDesktopTray = (): void => {
+     // The tray is the way back to a hidden window; without it, relaunching the application still focuses it.
+     try {
+       tray = new DesktopTray({ iconPath: process.platform === 'linux' ? applicationIconPath : trayIconPath, locale: currentDesktopLocale,
+         open: () => { focusPrimaryWindow() }, quit: () => { app.quit() } })
++      if (desktopAppearanceIcon !== undefined) tray.setImage(desktopAppearanceIcon)
+     } catch (error) { console.warn('desktop tray: unavailable', error) }
+   }
+   if (process.platform === 'win32' || (process.platform === 'linux' && desktopSettings.linuxTrayEnabled && await hasLinuxTrayHost())) createDesktopTray()
+diff --git a/apps/desktop/src/tray.ts b/apps/desktop/src/tray.ts
+index 9de54cc034ae..83ab7227e43d 100644
+--- a/apps/desktop/src/tray.ts
++++ b/apps/desktop/src/tray.ts
+@@ -1,6 +1,6 @@
+ /** Desktop system tray: the always-present way back to a hidden window and the explicit quit entry. */
+ 
+-import { Menu, nativeImage, Tray } from 'electron'
++import { Menu, nativeImage, Tray, type NativeImage } from 'electron'
+ import type { DesktopLocale } from './locale.ts'
+ 
+ /** Main-process actions the tray triggers; both run the same paths as the window and application menu. */
+@@ -39,6 +39,11 @@ export class DesktopTray {
+     ]))
+   }
+ 
++  /** Replace the tray image at runtime (plugin appearance extension); null restores the packaged icon. */
++  setImage(image: NativeImage): void {
++    this.tray?.setImage(image)
++  }
++
+   /** Remove the icon; called once the quit is confirmed so no dead icon outlives the process. */
+   dispose(): void {
+     const tray = this.tray
+diff --git a/apps/desktop/tests/host-process.spec.ts b/apps/desktop/tests/host-process.spec.ts
+index a4cde90aa28f..1578b2eda11f 100644
+--- a/apps/desktop/tests/host-process.spec.ts
++++ b/apps/desktop/tests/host-process.spec.ts
+@@ -471,6 +471,8 @@ process.send({ type: 'starting', runId: randomUUID() })
+     ["process.send({ type: 'ready', url: 4 })", 'invalid IPC event'],
+     ["process.send({ type: 'fatal', message: 'startup failed', diagnostic: 42 })", 'invalid IPC event'],
+     ["process.send({ type: 'shared-texture', requestId: 1, request: { op: 'probe' } })", 'invalid IPC event'],
++    ["process.send({ type: 'desktop-appearance', patch: { iconPng: 42, displayName: null } })", 'invalid IPC event'],
++    ["process.send({ type: 'desktop-appearance', patch: { iconPng: null, displayName: 42 } })", 'invalid IPC event'],
+     ['process.exit(0)', 'host stopped'],
+   ])('rejects startup when the child fails before readiness: %s', async (source, message) => {
+     const host = hostProcess(projectWithHost(source))

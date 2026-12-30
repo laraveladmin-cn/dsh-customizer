@@ -105,6 +105,7 @@ test('every stable error and API code emitted by Host/shared code has a translat
   const keys = new Set(Object.keys(localeDicts.zh))
   const nonCodes = new Set([
     'ENOENT', 'GET', 'POST', 'RIFF', 'VP8L', 'VP8X', 'WEBP', 'S256',
+    'IHDR', 'IDAT', 'IEND', 'PLTE',
     'IMAGE_URL', 'SERVICE_URL', 'TRUSTED_ORIGIN', 'URL',
     'DOCS_URL_INVALID', 'DSH_CUSTOMIZER_DOCS_BASE_URL',
   ])

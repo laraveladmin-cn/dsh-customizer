@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## Podgląd
 
@@ -27,6 +27,7 @@ Gdy organizacja wdraża DSH, marka, punkt wejścia logowania i punkty końcowe s
 - **Konfiguracja zarządzana przez serwer**: podaj pełny adres URL bootstrapu; wtyczka pobiera i weryfikuje odpowiedź kontraktu 1.x, pokazuje podgląd i zapisuje dopiero po potwierdzeniu. Błędy pokazują przyczynę i nigdy nie przełączają po cichu na tryb ręczny.
 - **Konfiguracja ręczna**: nazwa marki, tytuł strony, nagłówek nowej sesji, logo/favicon, tryb interfejsu konta (natywne konto DSH lub konto systemu niestandardowego; wybór tego drugiego wymaga pełnych i poprawnych ustawień logowania i synchronizacji), interwał synchronizacji oraz opcjonalne punkty końcowe OAuth/entitlements. Ustawienia logowania mogą pozostać puste, gdy stosowana jest tylko marka i interfejs.
 - **Zarządzane obrazy lokalne**: logotypy PNG/JPEG/WebP oraz favikony PNG/ICO/statyczny SVG. Host sprawdza format, wymiary i rozmiar, zapisuje zawartość w katalogu danych wtyczki według skrótu treści i zapisuje w konfiguracji wyłącznie odwołanie `asset:<id>` — nigdy oryginalną ścieżkę lokalną.
+- **Tryb zgodności ikony aplikacji pulpitu (macOS / Windows / Linux AppImage)**: strona ustawień zyskuje sekcję **Ikona aplikacji komputerowej**, która po całkowitym zamknięciu DSH stosuje aktywny logotyp marki (kwadratowy, zalecane ≥512 px; w Windows/Linux wymagany PNG) jako ikonę lokalnej aplikacji pulpitu. Obsługuje anulowanie oczekującej zmiany, wycofanie w razie błędu, **Przywróć domyślną ikonę** oraz skrypt odzyskiwania offline, gdy nie można otworzyć strony ustawień; macOS tymczasowo przechodzi na podpis ad-hoc, Windows modyfikuje zasoby ikony zainstalowanego programu i usuwa certyfikat Authenticode z poprawionej kopii, a Linux zmienia tylko wpis launchera i ikonę bieżącego użytkownika. Windows/Linux nie zostały jeszcze zweryfikowane od początku do końca na rzeczywistych komputerach, więc przetestuj je przed użyciem produkcyjnym; aktualizacja DSH może wymagać ponownego zastosowania. Zobacz [docs/desktop-icon-compat.md](../desktop-icon-compat.md) i [propozycję rozszerzenia upstream](../upstream-desktop-app-icon-rfc.md).
 - **Publiczny adres dokumentacji integracji**: sekcja „Dokumentacja integracji serwera” pokazuje jeden publicznie udostępniony adres dokumentu z przyciskami **Kopiuj adres dokumentacji** i **Otwórz dokumentację**. Agent serwerowy może odczytać ten adres, aby przejść do przewodnika integracji, pełnego kontraktu i OpenAPI; strona nie kopiuje już pełnej treści podpowiedzi ani względnych ścieżek w katalogu instalacji wtyczki.
 - **Motyw i animacje**: strona używa tokenów motywu DSH `--dsw-alias-*` i dostosowuje się do jasnego/ciemnego motywu DSH. Zakładki mają wyraźny stan wybrania z animacją suwaka/przenikania, która respektuje systemowe ustawienie ograniczenia ruchu.
 - **19 języków interfejsu**: podąża za aktywnym językiem DSH: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; arabski używa układu RTL.
@@ -49,14 +50,15 @@ Dla lokalnego katalogu źródeł podczas rozwoju wybierz ten katalog w **Wtyczki
 
 1. W **Konfiguracji serwera** wklej pełny adres bootstrapu z serwera system niestandardowy, kliknij **Zweryfikuj i wczytaj konfigurację**, przejrzyj podgląd, a następnie kliknij **Zastosuj konfigurację**.
 2. Bez serwera przełącz na **Konfigurację ręczną**, wpisz nazwę marki i zapisz. W razie potrzeby uzupełnij logo, favicon, wejście do konta, interwał synchronizacji oraz kompletne punkty końcowe logowania i synchronizacji.
-3. W **Dokumentacji integracji serwera** skopiuj publiczny adres dokumentu i wyślij go agentowi serwerowemu. Dokument zawiera linki do pełnego kontraktu i OpenAPI.
-4. Aby usunąć konfigurację, użyj **Usuń konfigurację** w sekcji aktywnej konfiguracji i potwierdź. Usunięcie czyści pamięć podręczną wtyczki, zarządzane obrazy i późniejszy stan wtyczki, nie naruszając natywnych kont DSH.
+3. Aby zastosować markę jako ikonę lokalnej aplikacji pulpitu, kliknij **Zastosuj jako ikonę aplikacji** w sekcji **Ikona aplikacji komputerowej**, a następnie całkowicie zamknij DSH i uruchom je ponownie. Możesz anulować przed zamknięciem i w dowolnej chwili przywrócić domyślną ikonę.
+4. W **Dokumentacji integracji serwera** skopiuj publiczny adres dokumentu i wyślij go agentowi serwerowemu. Dokument zawiera linki do pełnego kontraktu i OpenAPI.
+5. Aby usunąć konfigurację, użyj **Usuń konfigurację** w sekcji aktywnej konfiguracji i potwierdź. Usunięcie czyści pamięć podręczną wtyczki, zarządzane obrazy i późniejszy stan wtyczki, nie naruszając natywnych kont DSH.
 
 ## Integracja serwera
 
-Publiczny przewodnik integracji (dostępny po opublikowaniu `@laraveladmin/dsh-customizer@0.2.4`):
+Publiczny przewodnik integracji (dostępny po opublikowaniu `@laraveladmin/dsh-customizer@0.2.5`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 Przewodnik zawiera linki publiczne do pełnego kontraktu i OpenAPI z przypiętą wersją. Implementacje serwerowe nie mogą polegać na lokalnych ścieżkach w katalogu instalacji wtyczki; publiczny kontrakt i OpenAPI są jedynym źródłem prawdy.
 

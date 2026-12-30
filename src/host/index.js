@@ -2,6 +2,7 @@ import { normalizePluginConfig } from '../shared/config-model.js'
 import { resolveLocalizedText } from '../shared/localize.js'
 import { createAccountService } from './auth/account-service.js'
 import { createConfigService } from './config-service.js'
+import { createDesktopIconService } from './desktop-icon/service.js'
 import { resolveDataDir } from './paths.js'
 import { createRoutes } from './routes.js'
 import { getPublicDocs } from './public-docs.js'
@@ -90,6 +91,11 @@ export function apply(ctx, config = {}) {
     const routes = createRoutes({
       service,
       account,
+      desktopIcon: createDesktopIconService({
+        dataDir,
+        getState: (acceptLanguage) => service.getState(acceptLanguage),
+        logger,
+      }),
       dataDir,
       getDocs: () => docs,
       getAttachments,

@@ -168,3 +168,11 @@ export function logoutAccount() {
 export function syncAccount() {
   return request('/api/account/sync', { method: 'POST' })
 }
+
+export function getDesktopIcon(signal) {
+  return request('/api/desktop-icon', { signal })
+}
+
+export function desktopIconAction(action, signal) {
+  return request('/api/desktop-icon', { method: 'POST', body: { action }, signal })
+}

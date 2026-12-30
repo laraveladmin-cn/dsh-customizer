@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## Vista previa
 
@@ -27,6 +27,7 @@ Cuando una organización despliega DSH, el branding, el acceso de inicio de sesi
 - **Configuración gestionada por el servidor**: introduzca la URL de bootstrap completa; el plugin obtiene y valida una respuesta del contrato 1.x, muestra una vista previa y guarda solo tras la confirmación. Los errores muestran el motivo y nunca recurren silenciosamente a la configuración manual.
 - **Configuración manual**: nombre de marca, título de página, titular de nueva sesión, logotipo/favicon, modo de interfaz de cuenta (cuenta nativa de DSH o cuenta del sistema personalizado; elegir esta última requiere completar y validar los ajustes de inicio de sesión y sincronización), intervalo de sincronización y endpoints opcionales de OAuth/entitlements. Los ajustes de inicio de sesión pueden quedar vacíos si solo se aplican marca e interfaz.
 - **Imágenes locales gestionadas**: logotipos PNG/JPEG/WebP y favicons PNG/ICO/SVG estático. El Host comprueba formato, dimensiones y tamaño, almacena el contenido en el directorio de datos del plugin mediante direccionamiento por contenido y guarda en la configuración solo una referencia `asset:<id>`, nunca la ruta local original.
+- **Modo de compatibilidad de icono de la aplicación de escritorio (macOS / Windows / Linux AppImage)**: la página de configuración añade la sección **Icono de la aplicación de escritorio**, que aplica el logotipo de marca activo (cuadrado, ≥512 px recomendado; PNG obligatorio en Windows/Linux) al icono de la aplicación de escritorio local tras cerrar DSH por completo. Admite cancelar un cambio pendiente, revertir en caso de error, **Restaurar icono predeterminado** y un script de recuperación sin conexión si no se puede abrir la página de configuración; macOS cambia temporalmente a firma ad-hoc, Windows modifica los recursos de icono del ejecutable instalado y elimina el certificado Authenticode de la copia modificada, y Linux solo cambia la entrada del lanzador y el icono del usuario actual. Windows/Linux aún no se han verificado de extremo a extremo en equipos reales, así que pruébelos antes de usarlos en producción; una actualización de DSH puede requerir volver a aplicarlo. Consulte [docs/desktop-icon-compat.md](../desktop-icon-compat.md) y [la propuesta de extensión upstream](../upstream-desktop-app-icon-rfc.md).
 - **URL pública del documento de integración**: la sección «Documentación de integración con el servidor» muestra una URL de documento publicada públicamente con **Copiar URL de la documentación** y **Abrir documentación**. Un agente del servidor puede leer esa URL para acceder a la guía de integración, al contrato completo y a OpenAPI; la página ya no copia el prompt completo ni rutas relativas de instalación del plugin.
 - **Tema y movimiento**: la página usa los tokens de tema de DSH `--dsw-alias-*` y sigue los temas claro y oscuro de DSH. Las pestañas tienen un estado seleccionado claro con una transición deslizante/de fundido que respeta la preferencia del sistema de movimiento reducido.
 - **19 idiomas de interfaz**: sigue la configuración regional activa de DSH: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; el árabe usa diseño RTL.
@@ -49,14 +50,15 @@ Para un checkout local durante el desarrollo, elija este directorio en **Plugins
 
 1. En **Configuración del servidor**, pegue la URL de bootstrap completa de su servidor de sistema personalizado, haga clic en **Verificar y cargar configuración**, revise la vista previa y, a continuación, haga clic en **Aplicar configuración**.
 2. Si no tiene servidor, cambie a **Configuración manual**, introduzca un nombre de marca y guarde. Complete el logotipo, el favicon, el acceso a la cuenta, el intervalo de sincronización y los endpoints de inicio de sesión/sincronización según sea necesario.
-3. En **Documentación de integración con el servidor**, copie la URL pública del documento y envíela a su agente del servidor. El documento enlaza al contrato completo y a OpenAPI.
-4. Para eliminar la configuración, use **Eliminar configuración** en la sección de configuración activa y confirme. La eliminación borra la caché del plugin, las imágenes gestionadas y el estado posterior del plugin sin afectar a las cuentas nativas de DSH.
+3. Para aplicar la marca al icono de la aplicación de escritorio local, haga clic en **Aplicar como icono de escritorio** en la sección **Icono de la aplicación de escritorio** y, a continuación, cierre DSH por completo y vuelva a abrirlo. Puede cancelar antes de cerrar y restaurar el icono predeterminado en cualquier momento.
+4. En **Documentación de integración con el servidor**, copie la URL pública del documento y envíela a su agente del servidor. El documento enlaza al contrato completo y a OpenAPI.
+5. Para eliminar la configuración, use **Eliminar configuración** en la sección de configuración activa y confirme. La eliminación borra la caché del plugin, las imágenes gestionadas y el estado posterior del plugin sin afectar a las cuentas nativas de DSH.
 
 ## Integración con el servidor
 
-Guía pública de integración (disponible tras publicar `@laraveladmin/dsh-customizer@0.2.4`):
+Guía pública de integración (disponible tras publicar `@laraveladmin/dsh-customizer@0.2.5`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 La guía contiene enlaces públicos fijados a la versión del contrato completo y de OpenAPI. Las implementaciones del servidor no deben depender de rutas locales dentro del directorio de instalación del plugin; el contrato público y OpenAPI son la única fuente de verdad.
 

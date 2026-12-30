@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## What it solves
 
@@ -18,6 +18,7 @@ When an organization deploys DSH, branding, the login entry, and sync endpoints 
 - **DSH main-interface branding**: with an active configuration, DSH's public slots replace `sidebar.brand.mark`, `sidebar.brand.name`, and `conversation.hero.brand.mark` with the configured logo (or brand initial) and localized brand name. The logo follows the light/dark theme, the name follows the active UI locale, and removing the configuration or unloading the plugin restores DSH's official brand.
 - **New-session headline**: manual setup or the server's `branding.heroHeadline` can replace the default “Into the Unknown” headline on a blank new session (`LocalizedText` supported). Leave it empty to keep DSH's default for the active language; the headline is re-resolved when the UI language changes. Only the new-session hero changes; existing session titles stay untouched.
 - **Managed local images**: PNG/JPEG/WebP logos and PNG/ICO/static SVG favicons. The Host checks format, dimensions, and size, stores the content in the plugin data directory by content hash, and saves only an `asset:<id>` reference in configuration — never the original local path.
+- **Desktop application icon compatibility mode (macOS / Windows / Linux AppImage)**: the settings page adds a **Desktop app icon** section that applies the active brand logo (square, ≥512 px recommended; PNG required on Windows/Linux) to the local desktop application icon after DSH fully quits. It supports cancelling a pending change, rollback on failure, **Restore default icon**, and an offline recovery script when the settings page cannot open; macOS temporarily switches to an ad-hoc signature, Windows patches the installed executable icon resources and removes the Authenticode certificate from the patched copy, and Linux only changes the current user launcher entry and icon. Windows/Linux are not yet verified end-to-end on real machines, so test before production use; a DSH update may require reapplying. See [docs/desktop-icon-compat.md](../desktop-icon-compat.md) and the [upstream extension proposal](../upstream-desktop-app-icon-rfc.md).
 - **Public integration document URL**: the “Server integration docs” section displays one publicly released document URL with **Copy docs URL** and **Open docs**. A server agent can read that URL to reach the integration guide, full contract, and OpenAPI; the page no longer copies the full prompt or relative plugin-install paths.
 - **Theme and motion**: the page uses DSH `--dsw-alias-*` theme tokens and follows DSH light/dark themes. The two configuration sources appear as option cards with short descriptions, a clear selected state, and a content fade transition that respects the system reduced-motion preference.
 - **19 UI languages**: follows the active DSH locale: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; Arabic uses RTL layout. Languages not built into DSH are contributed to DSH's shared language menu by the plugin, without duplicating an id another language pack already owns.
@@ -54,14 +55,15 @@ For a local checkout during development, choose this directory in **Plugins → 
 
 1. In **Server configuration**, paste the full bootstrap URL from your custom system server, click **Verify and load configuration**, review the preview, then click **Apply configuration**.
 2. Without a server, switch to **Manual setup**, enter a brand name, and save. Fill in the logo, favicon, account entry, sync interval, and complete login/sync endpoints as needed.
-3. In **Server integration docs**, copy the public document URL and send it to your server agent. The document links to the complete contract and OpenAPI.
-4. To remove configuration, use **Remove configuration** in the active-configuration section and confirm. Removal clears plugin cache, managed images, and later plugin state without affecting native DSH accounts.
+3. To apply the brand to the local desktop application icon, click **Apply desktop icon** in the **Desktop app icon** section, then fully quit and reopen DSH. You can cancel before quitting and restore the default icon at any time.
+4. In **Server integration docs**, copy the public document URL and send it to your server agent. The document links to the complete contract and OpenAPI.
+5. To remove configuration, use **Remove configuration** in the active-configuration section and confirm. Removal clears plugin cache, managed images, and later plugin state without affecting native DSH accounts.
 
 ## Server integration
 
-Public integration guide (available after publishing `@laraveladmin/dsh-customizer@0.2.4`):
+Public integration guide (available after publishing `@laraveladmin/dsh-customizer@0.2.5`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 The guide contains version-pinned public links to the full contract and OpenAPI. Server implementations must not rely on local paths inside the plugin installation directory; the public contract and OpenAPI are the single source of truth.
 

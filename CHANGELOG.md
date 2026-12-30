@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.5 — 2026-12-30
+
+- Add the opt-in desktop application icon compatibility mode for DSH Desktop on macOS (Apple silicon and Intel), Windows x64, and Linux x64 AppImage: the settings page can apply the active brand Logo after DSH quits, with pending-state cancellation, backup/rollback, "Restore default icon", and an offline recovery script (`scripts/restore-desktop-icon.mjs`) for when the settings page cannot be opened. macOS rewrites `icon.icns`/`icon.png` and ad-hoc re-signs the outer bundle; Windows patches the installed executable's icon resources and `resources/icon.png`/`tray.ico`; Linux rewrites only the current user's `deepseek-harness.desktop` launcher entry and pixmap. Includes platform-specific probes, PNG/ICO generation, PE icon patching, helper tests, routes, 19-language copy, and documentation of limitations and real-machine verification gaps in `docs/desktop-icon-compat.md`. Adds the upstream RFC draft `docs/upstream-desktop-app-icon-rfc.md`. Windows/Linux paths remain unverified end-to-end until tested on real machines.
+- The desktop icon compatibility mode only replaces icon resources: it never modifies the application display name, `Contents/Info.plist`, or `app.asar`. Rewriting `CFBundleDisplayName`/`CFBundleName` together with an ad-hoc re-sign caused DSH 0.4.0-rc.2 to crash on macOS 27 and that experimental path has been removed.
+
 ## 0.2.4 — 2026-12-30
 
 - Fix custom DeepSeek models being rejected with "the current model does not support images": advertise image input for official DeepSeek vision models (`deepseek-flash`, legacy `deepseek-v4-flash-vision-exp`, and DeepSeek `vision` IDs) while keeping `deepseek-v4-pro` and unknown models text-only.

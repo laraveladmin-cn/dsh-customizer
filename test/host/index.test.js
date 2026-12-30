@@ -65,6 +65,7 @@ test('Host entry registers config and account routes and disposes account state'
   for (const path of [
     '/dsh-customizer/api/state',
     '/dsh-customizer/api/docs',
+    '/dsh-customizer/api/desktop-icon',
     '/dsh-customizer/api/account/state',
     '/dsh-customizer/api/account/start',
     '/dsh-customizer/api/account/cancel',

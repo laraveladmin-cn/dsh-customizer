@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## 效果預覽
 
@@ -27,6 +27,7 @@
 - **伺服器自動設定**：輸入完整的 bootstrap URL；外掛會擷取並驗證契約 1.x 回應，顯示預覽，並且只在確認後儲存。失敗時會顯示原因，不會在未提示的情況下退回手動設定。
 - **手動設定**：品牌名稱、頁面標題、新工作階段首屏文案、Logo/Favicon、帳號介面模式（DSH 原生帳號或自訂系統帳號；選擇自訂系統帳號前必須完整填寫並驗證登入／同步設定）、同步週期，以及選用的 OAuth／權益同步端點。僅套用品牌與介面時可不填登入設定。
 - **外掛管理的本機圖片**：支援 PNG/JPEG/WebP Logo 與 PNG/ICO/靜態 SVG Favicon。Host 會檢查格式、尺寸與檔案大小，依內容雜湊儲存在外掛資料目錄；設定中只儲存 `asset:<id>` 參照，絕不記錄原始本機路徑。
+- **桌面應用程式圖示相容模式（macOS / Windows / Linux AppImage）**：設定頁新增「桌面應用程式圖示」區塊，用目前生效的品牌 Logo（建議正方形 ≥512 px，Windows/Linux 需 PNG）在完全結束 DSH 後取代本機桌面應用程式的圖示。支援取消待執行變更、失敗回復、「還原預設圖示」及設定頁無法開啟時的離線復原指令碼；macOS 會暫時改為 ad-hoc 簽章，Windows 會改寫安裝程式的圖示資源並移除修補副本的 Authenticode 憑證，Linux 只改目前使用者的啟動器項目與圖示。Windows/Linux 尚未完成真實電腦端到端驗證，正式使用前請先測試；DSH 更新後可能需要重新套用。詳見 [docs/desktop-icon-compat.md](../desktop-icon-compat.md)。上游正式擴充點建議見 [docs/upstream-desktop-app-icon-rfc.md](../upstream-desktop-app-icon-rfc.md)。
 - **公開串接文件 URL**：「伺服器串接文件」區塊只會顯示一個公開發布的文件 URL，並提供「複製文件位址」和「開啟文件」。伺服器端代理只要讀取該 URL，就能取得串接指南、完整契約與 OpenAPI；頁面不再複製完整提示詞或外掛安裝目錄中的相對路徑。
 - **主題與動效**：頁面使用 DSH 的 `--dsw-alias-*` 主題 token，並跟隨 DSH 的淺色／深色主題。頁籤有清楚的選取狀態，以及滑動／淡入轉場，並遵循系統的「減少動態效果」偏好。
 - **19 種介面語言**：跟隨 DSH 目前的介面語言：`zh`、`zh-Hant`、`en`、`ar`、`de`、`es`、`fr`、`hi`、`id`、`it`、`ja`、`ko`、`nl`、`pl`、`pt`、`ru`、`th`、`tr`、`vi`；阿拉伯語使用 RTL 版面配置。
@@ -49,14 +50,15 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 1. 在 **伺服器設定** 中貼上自訂系統伺服器提供的完整 bootstrap URL，按一下 **驗證並讀取設定**，確認預覽後再按 **套用設定**。
 2. 沒有伺服器時，切換到 **手動設定**，輸入品牌名稱並儲存。視需要填寫 Logo、Favicon、帳號入口、同步週期，以及完整的登入／同步端點。
-3. 在 **伺服器串接文件** 中複製公開文件 URL 並傳給伺服器端代理。該文件會連結到完整契約與 OpenAPI。
-4. 若要移除設定，請在目前生效設定區塊中選擇 **移除設定** 並確認。移除會清除外掛快取、外掛管理的圖片和後續外掛狀態，不影響 DSH 原生帳號。
+3. 需要把品牌套用到本機桌面應用程式圖示時，在「桌面應用程式圖示」區塊點擊「套用為桌面圖示」，然後完全結束並重新開啟 DSH。可在結束前取消，之後隨時可還原預設圖示。
+4. 在 **伺服器串接文件** 中複製公開文件 URL 並傳給伺服器端代理。該文件會連結到完整契約與 OpenAPI。
+5. 若要移除設定，請在目前生效設定區塊中選擇 **移除設定** 並確認。移除會清除外掛快取、外掛管理的圖片和後續外掛狀態，不影響 DSH 原生帳號。
 
 ## 伺服器串接
 
-公開串接指南（發布 `@laraveladmin/dsh-customizer@0.2.4` 後可用）：
+公開串接指南（發布 `@laraveladmin/dsh-customizer@0.2.5` 後可用）：
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 這份指南包含帶版本號的公開連結，指向完整契約與 OpenAPI。伺服器實作不得依賴外掛安裝目錄中的本機路徑；公開契約與 OpenAPI 是唯一事實來源。
 

@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
 
 ## Xem trước
 
@@ -27,6 +27,7 @@ Khi một tổ chức triển khai DSH, thương hiệu, lối vào đăng nhậ
 - **Cấu hình do máy chủ quản lý**: nhập URL bootstrap đầy đủ; plugin tìm nạp và xác minh phản hồi theo hợp đồng 1.x, hiển thị bản xem trước và chỉ lưu sau khi xác nhận. Khi thất bại, lỗi hiển thị lý do và không bao giờ âm thầm chuyển sang thiết lập thủ công.
 - **Thiết lập thủ công**: tên thương hiệu, tiêu đề trang, tiêu đề phiên mới, logo/favicon, chế độ giao diện tài khoản (tài khoản DSH gốc hoặc tài khoản hệ thống tùy chỉnh; chọn tài khoản hệ thống tùy chỉnh cần cài đặt đăng nhập/đồng bộ đầy đủ và hợp lệ), chu kỳ đồng bộ và các điểm cuối OAuth/entitlements tuỳ chọn. Có thể để trống cài đặt đăng nhập khi chỉ áp dụng thương hiệu và giao diện.
 - **Ảnh cục bộ được quản lý**: logo PNG/JPEG/WebP và favicon PNG/ICO/SVG tĩnh. Host kiểm tra định dạng, kích thước và dung lượng, lưu nội dung vào thư mục dữ liệu của plugin theo hash nội dung, và cấu hình chỉ lưu tham chiếu `asset:<id>` — không bao giờ lưu đường dẫn cục bộ gốc.
+- **Chế độ tương thích biểu tượng ứng dụng máy tính (macOS / Windows / Linux AppImage)**: trang cài đặt bổ sung mục **Biểu tượng ứng dụng máy tính**, áp dụng logo thương hiệu đang hoạt động (hình vuông, khuyến nghị ≥512 px; Windows/Linux cần PNG) làm biểu tượng ứng dụng máy tính cục bộ sau khi DSH thoát hoàn toàn. Hỗ trợ hủy thay đổi đang chờ, hoàn tác khi thất bại, **Khôi phục biểu tượng mặc định** và tập lệnh khôi phục ngoại tuyến khi không thể mở trang cài đặt; macOS tạm thời chuyển sang chữ ký ad-hoc, Windows sửa đổi tài nguyên biểu tượng của tệp thực thi đã cài đặt và xóa chứng chỉ Authenticode khỏi bản sao đã vá, còn Linux chỉ thay đổi mục trình khởi chạy và biểu tượng của người dùng hiện tại. Windows/Linux chưa được kiểm chứng đầu cuối trên máy thật, vì vậy hãy kiểm tra trước khi dùng trong môi trường sản xuất; bản cập nhật DSH có thể yêu cầu áp dụng lại. Xem [docs/desktop-icon-compat.md](../desktop-icon-compat.md) và [đề xuất mở rộng upstream](../upstream-desktop-app-icon-rfc.md).
 - **URL tài liệu tích hợp công khai**: mục “Tài liệu tích hợp máy chủ” hiển thị một URL tài liệu đã phát hành công khai cùng với **Sao chép URL tài liệu** và **Mở tài liệu**. Tác nhân máy chủ có thể đọc URL đó để truy cập hướng dẫn tích hợp, hợp đồng đầy đủ và OpenAPI; trang không còn sao chép toàn bộ nội dung prompt hay đường dẫn tương đối trong thư mục cài đặt plugin.
 - **Giao diện và chuyển động**: trang sử dụng token giao diện `--dsw-alias-*` của DSH và tuân theo giao diện sáng/tối của DSH. Các tab có trạng thái được chọn rõ ràng với hiệu ứng trượt/mờ dần, tôn trọng tuỳ chọn giảm chuyển động của hệ thống.
 - **19 ngôn ngữ giao diện**: tuân theo locale đang dùng của DSH: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`; tiếng Ả Rập dùng bố cục RTL.
@@ -49,14 +50,15 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 1. Trong **Cấu hình máy chủ**, dán URL bootstrap đầy đủ từ máy chủ hệ thống tùy chỉnh của bạn, nhấp **Xác minh và tải cấu hình**, xem lại bản xem trước, rồi nhấp **Áp dụng cấu hình**.
 2. Khi không có máy chủ, hãy chuyển sang **Thiết lập thủ công**, nhập tên thương hiệu và lưu. Điền logo, favicon, mục tài khoản, chu kỳ đồng bộ và các điểm cuối đăng nhập/đồng bộ đầy đủ khi cần.
-3. Trong **Tài liệu tích hợp máy chủ**, sao chép URL tài liệu công khai và gửi cho tác nhân máy chủ của bạn. Tài liệu liên kết tới hợp đồng đầy đủ và OpenAPI.
-4. Để xoá cấu hình, hãy dùng **Xoá cấu hình** trong mục cấu hình đang áp dụng và xác nhận. Việc xoá sẽ dọn bộ nhớ đệm của plugin, ảnh được quản lý và trạng thái plugin về sau mà không ảnh hưởng đến tài khoản DSH gốc.
+3. Để áp dụng thương hiệu cho biểu tượng ứng dụng máy tính cục bộ, hãy nhấp **Áp dụng làm biểu tượng máy tính** trong mục **Biểu tượng ứng dụng máy tính**, sau đó thoát hoàn toàn DSH và mở lại. Bạn có thể hủy trước khi thoát và khôi phục biểu tượng mặc định bất cứ lúc nào.
+4. Trong **Tài liệu tích hợp máy chủ**, sao chép URL tài liệu công khai và gửi cho tác nhân máy chủ của bạn. Tài liệu liên kết tới hợp đồng đầy đủ và OpenAPI.
+5. Để xoá cấu hình, hãy dùng **Xoá cấu hình** trong mục cấu hình đang áp dụng và xác nhận. Việc xoá sẽ dọn bộ nhớ đệm của plugin, ảnh được quản lý và trạng thái plugin về sau mà không ảnh hưởng đến tài khoản DSH gốc.
 
 ## Tích hợp máy chủ
 
-Hướng dẫn tích hợp công khai (khả dụng sau khi phát hành `@laraveladmin/dsh-customizer@0.2.4`):
+Hướng dẫn tích hợp công khai (khả dụng sau khi phát hành `@laraveladmin/dsh-customizer@0.2.5`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
 
 Hướng dẫn chứa các liên kết công khai gắn với phiên bản cụ thể tới hợp đồng đầy đủ và OpenAPI. Phần triển khai máy chủ không được dựa vào đường dẫn cục bộ bên trong thư mục cài đặt plugin; hợp đồng công khai và OpenAPI là nguồn sự thật duy nhất.
 

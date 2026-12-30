@@ -14,6 +14,7 @@ import { createAccountSettingsVisibility } from './account/settings-visibility.j
 import { createDocumentMetaRuntime } from './document-meta.js'
 import css from './styles/config.css'
 import controlsCss from './styles/controls.css'
+import desktopIconCss from './styles/desktop-icon.css'
 import { localeDefinitions, localeDicts } from './i18n/index.js'
 
 const NS = 'dshCustomizer'
@@ -213,7 +214,7 @@ export function apply(ctx) {
     const activeLocale = ctx.locale.getSnapshot().active
     return (
       <>
-        <style>{css}{controlsCss}</style>
+        <style>{css}{controlsCss}{desktopIconCss}</style>
         <ConfigPage {...props} locale={activeLocale} />
       </>
     )
