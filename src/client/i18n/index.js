@@ -17,30 +17,31 @@ import { tr } from './tr.js'
 import { vi } from './vi.js'
 import { zh } from './zh.js'
 import { zhHant } from './zhHant.js'
+import { localeDisplayName } from '../../shared/locale-names.js'
 
 export { SUPPORTED_LOCALES as supportedLocales } from '../../shared/constants.js'
 
 /** Display labels, fallbacks and DSH-native flags for DSH's shared language menu. */
 export const localeDefinitions = [
-  { id: 'zh', label: '简体中文', fallback: null, builtin: true },
-  { id: 'zh-Hant', label: '繁體中文', fallback: 'zh', builtin: false },
-  { id: 'en', label: 'English', fallback: null, builtin: true },
-  { id: 'ar', label: 'العربية', fallback: 'en', builtin: false },
-  { id: 'de', label: 'Deutsch', fallback: 'en', builtin: true },
-  { id: 'es', label: 'Español', fallback: 'en', builtin: true },
-  { id: 'fr', label: 'Français', fallback: 'en', builtin: true },
-  { id: 'hi', label: 'हिन्दी', fallback: 'en', builtin: false },
-  { id: 'id', label: 'Bahasa Indonesia', fallback: 'en', builtin: false },
-  { id: 'it', label: 'Italiano', fallback: 'en', builtin: false },
-  { id: 'ja', label: '日本語', fallback: 'en', builtin: true },
-  { id: 'ko', label: '한국어', fallback: 'en', builtin: false },
-  { id: 'nl', label: 'Nederlands', fallback: 'en', builtin: false },
-  { id: 'pl', label: 'Polski', fallback: 'en', builtin: false },
-  { id: 'pt', label: 'Português', fallback: null, builtin: true },
-  { id: 'ru', label: 'Русский', fallback: 'en', builtin: true },
-  { id: 'th', label: 'ไทย', fallback: 'en', builtin: false },
-  { id: 'tr', label: 'Türkçe', fallback: 'en', builtin: false },
-  { id: 'vi', label: 'Tiếng Việt', fallback: 'en', builtin: false },
+  { id: 'zh', label: localeDisplayName('zh'), fallback: null, builtin: true },
+  { id: 'zh-Hant', label: localeDisplayName('zh-Hant'), fallback: 'zh', builtin: false },
+  { id: 'en', label: localeDisplayName('en'), fallback: null, builtin: true },
+  { id: 'ar', label: localeDisplayName('ar'), fallback: 'en', builtin: false },
+  { id: 'de', label: localeDisplayName('de'), fallback: 'en', builtin: true },
+  { id: 'es', label: localeDisplayName('es'), fallback: 'en', builtin: true },
+  { id: 'fr', label: localeDisplayName('fr'), fallback: 'en', builtin: true },
+  { id: 'hi', label: localeDisplayName('hi'), fallback: 'en', builtin: false },
+  { id: 'id', label: localeDisplayName('id'), fallback: 'en', builtin: false },
+  { id: 'it', label: localeDisplayName('it'), fallback: 'en', builtin: false },
+  { id: 'ja', label: localeDisplayName('ja'), fallback: 'en', builtin: true },
+  { id: 'ko', label: localeDisplayName('ko'), fallback: 'en', builtin: false },
+  { id: 'nl', label: localeDisplayName('nl'), fallback: 'en', builtin: false },
+  { id: 'pl', label: localeDisplayName('pl'), fallback: 'en', builtin: false },
+  { id: 'pt', label: localeDisplayName('pt'), fallback: null, builtin: true },
+  { id: 'ru', label: localeDisplayName('ru'), fallback: 'en', builtin: true },
+  { id: 'th', label: localeDisplayName('th'), fallback: 'en', builtin: false },
+  { id: 'tr', label: localeDisplayName('tr'), fallback: 'en', builtin: false },
+  { id: 'vi', label: localeDisplayName('vi'), fallback: 'en', builtin: false },
 ]
 
 export const localeDicts = {

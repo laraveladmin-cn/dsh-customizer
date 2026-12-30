@@ -1,0 +1,285 @@
+import { localizedTextDefault } from '../../shared/localize.js'
+import { buildOpenAiChatRequest, chatCompletionsUrl } from '../../shared/openai-request.js'
+import { OpenAiStreamMapper } from '../../shared/openai-stream.js'
+import { createSseParser } from '../../shared/sse.js'
+
+const ATTRIBUTION_USER_AGENT = 'deepseek-harness/0.4.0 (+https://github.com/deepseek-ai/deepseek-harness)'
+
+/**
+ * DSH's selector badge expects `string | { en, [locale]: string }`,
+ * while the server contract delivers `LocalizedText({ default, translations })`.
+ */
+function badgeForDsh(badge) {
+  if (!badge || typeof badge !== 'object') return undefined
+  const text = badge.text
+  if (typeof text === 'string') return { text, tone: badge.tone }
+  const def = typeof text?.default === 'string' ? text.default : ''
+  const translations = text?.translations && typeof text.translations === 'object' ? text.translations : {}
+  const localized = {}
+  for (const [key, value] of Object.entries(translations)) {
+    if (typeof value === 'string' && value.trim() !== '') localized[key.toLowerCase()] = value
+  }
+  if (Object.keys(localized).length === 0) {
+    return def.trim() !== '' ? { text: def, tone: badge.tone } : undefined
+  }
+  localized.en = localized.en || def
+  if (!localized.en) return undefined
+  return { text: localized, tone: badge.tone }
+}
+
+function failureChunk(code, message, { aborted = false, status } = {}) {
+  return {
+    type: 'finish',
+    reason: {
+      kind: aborted ? 'aborted' : 'error',
+      failure: {
+        code,
+        message,
+        ...(status === undefined ? {} : { status }),
+      },
+    },
+  }
+}
+
+function httpFailureCode(status) {
+  if (status === 401 || status === 403) return 'AUTH'
+  if (status === 429) return 'RATE_LIMIT'
+  if (status === 400 || status === 422) return 'INVALID_REQUEST'
+  if (status === 404) return 'MODEL_UNSUPPORTED'
+  if (status >= 500) return 'SERVER'
+  return `HTTP_${status}`
+}
+
+/**
+ * OpenAI Chat Completions adapter for one entitlement model generation.
+ * The token is always read from the Host credential record on each request.
+ */
+export class OpenAiCompletionsAdapter {
+  constructor({
+    routeName,
+    snapshot,
+    generationId,
+    readModelRecord,
+    fetchImpl = fetch,
+    now = () => Date.now(),
+  }) {
+    const { token: _token, ...safeSnapshot } = snapshot || {}
+    this.routeName = routeName
+    this.snapshot = safeSnapshot
+    this.generationId = generationId
+    this.readModelRecord = readModelRecord
+    this.fetchImpl = fetchImpl
+    this.now = now
+    this.expiresAtMs = snapshot.expiresAt ? Date.parse(snapshot.expiresAt) : null
+  }
+
+  providerInfo(provider) {
+    const name = localizedTextDefault(this.snapshot.displayName) || this.snapshot.provider || provider
+    return { id: provider, name: name || provider }
+  }
+
+  providerRetryPolicy() {
+    return undefined
+  }
+
+  imageRequestPricing() {
+    return undefined
+  }
+
+  imageRequestTarget(_provider, _model, image) {
+    return {
+      width: image.width,
+      height: image.height,
+      maxImageBytes: image.bytes,
+      imageTargetBytes: image.bytes,
+    }
+  }
+
+  async listModels() {
+    return this.snapshot.models.map((model) => ({
+      provider: this.routeName,
+      id: model.id,
+      name: localizedTextDefault(model.displayName) || model.id,
+      ...(badgeForDsh(model.badge) ? { badge: badgeForDsh(model.badge) } : {}),
+      inputModalities: ['text'],
+    }))
+  }
+
+  async resolveModel(provider, model, signal) {
+    if (signal?.aborted) throw Object.assign(new Error('aborted'), { code: 'ABORTED' })
+    const entry = this.snapshot.models.find((item) => item.id === model)
+    const resolved = {
+      provider,
+      id: model,
+      name: localizedTextDefault(entry?.displayName) || model,
+      inputModalities: ['text'],
+    }
+    if (entry?.contextWindow) resolved.context = { contextWindow: entry.contextWindow }
+    if (entry?.maxTokens) resolved.defaultMaxTokens = entry.maxTokens
+    return resolved
+  }
+
+  async prepareCall(provider, model, signal) {
+    const resolved = await this.resolveModel(provider, model, signal)
+    return {
+      model: resolved,
+      stream: (options) => this.stream(options),
+    }
+  }
+
+  async *stream(options) {
+    const signal = options?.signal
+    if (signal?.aborted) {
+      yield failureChunk('ABORTED', 'Request aborted', { aborted: true })
+      return
+    }
+    let record = null
+    try {
+      record = await this.readModelRecord()
+    } catch {
+      record = null
+    }
+    if (
+      !record
+      || record.generationId !== this.generationId
+      || typeof record.token !== 'string'
+      || record.token.length === 0
+    ) {
+      yield failureChunk('MISSING_CREDENTIAL', 'The model credential is not available')
+      return
+    }
+    const recordExpiry = record.expiresAt ? Date.parse(record.expiresAt) : Number.NaN
+    if (
+      (Number.isFinite(this.expiresAtMs) && this.now() >= this.expiresAtMs)
+      || (Number.isFinite(recordExpiry) && this.now() >= recordExpiry)
+    ) {
+      yield failureChunk('AUTH', 'The model credential has expired')
+      return
+    }
+    if (signal?.aborted) {
+      yield failureChunk('ABORTED', 'Request aborted', { aborted: true })
+      return
+    }
+
+    let body
+    try {
+      body = buildOpenAiChatRequest({
+        model: options.model,
+        messages: options.messages,
+        system: options.system,
+        tools: options.tools,
+        temperature: options.temperature,
+        maxTokens: options.maxTokens,
+        stop: options.stop,
+      })
+    } catch {
+      yield failureChunk('INVALID_REQUEST', 'The model request could not be prepared')
+      return
+    }
+
+    let response
+    try {
+      response = await this.fetchImpl(chatCompletionsUrl(this.snapshot.baseUrl), {
+        method: 'POST',
+        redirect: 'manual',
+        headers: {
+          accept: 'text/event-stream',
+          'content-type': 'application/json',
+          authorization: `Bearer ${record.token}`,
+          'user-agent': ATTRIBUTION_USER_AGENT,
+        },
+        body: JSON.stringify(body),
+        signal,
+      })
+    } catch {
+      if (signal?.aborted) yield failureChunk('ABORTED', 'Request aborted', { aborted: true })
+      else yield failureChunk('TRANSPORT', 'The model provider could not be reached')
+      return
+    }
+    if (signal?.aborted) {
+      try { await response.body?.cancel?.() } catch { /* ignore */ }
+      yield failureChunk('ABORTED', 'Request aborted', { aborted: true })
+      return
+    }
+    if (response.status >= 300 && response.status < 400) {
+      try { await response.body?.cancel?.() } catch { /* ignore */ }
+      yield failureChunk('SERVER', 'The model provider returned a redirect', { status: response.status })
+      return
+    }
+    if (!response.ok) {
+      try { await response.body?.cancel?.() } catch { /* ignore */ }
+      yield failureChunk(httpFailureCode(response.status), `Model request failed with HTTP ${response.status}`, {
+        status: response.status,
+      })
+      return
+    }
+    if (!response.body) {
+      yield failureChunk('EMPTY_RESPONSE', 'The model provider returned an empty stream')
+      return
+    }
+
+    const mapper = new OpenAiStreamMapper()
+    const pending = []
+    let parseError = false
+    let sawDone = false
+    const parser = createSseParser(({ data }) => {
+      if (data === '[DONE]') {
+        sawDone = true
+        return
+      }
+      let parsed
+      try {
+        parsed = JSON.parse(data)
+      } catch {
+        parseError = true
+        return
+      }
+      pending.push(...mapper.push(parsed))
+    })
+    const decoder = new TextDecoder('utf-8')
+    const reader = response.body.getReader()
+    try {
+      while (true) {
+        if (signal?.aborted) {
+          try { await reader.cancel() } catch { /* ignore */ }
+          yield* mapper.fail('ABORTED', 'Request aborted', { aborted: true })
+          return
+        }
+        const { done, value } = await reader.read()
+        if (done) break
+        parser.push(decoder.decode(value, { stream: true }))
+        while (pending.length > 0) yield pending.shift()
+        if (parseError || mapper.error) {
+          try { await reader.cancel() } catch { /* ignore */ }
+          break
+        }
+      }
+      parser.push(decoder.decode())
+      parser.end()
+      while (pending.length > 0) yield pending.shift()
+    } catch {
+      if (signal?.aborted) yield* mapper.fail('ABORTED', 'Request aborted', { aborted: true })
+      else yield* mapper.fail('STREAM_CLOSED', 'The model stream ended unexpectedly')
+      return
+    } finally {
+      try { reader.releaseLock?.() } catch { /* ignore */ }
+    }
+    if (signal?.aborted) {
+      yield* mapper.fail('ABORTED', 'Request aborted', { aborted: true })
+      return
+    }
+    if (parseError) {
+      yield* mapper.fail('MALFORMED_RESPONSE', 'The model provider returned a malformed stream event')
+      return
+    }
+    if (mapper.error) {
+      yield* mapper.end()
+      return
+    }
+    if (!sawDone && !mapper.hasFinishReason) {
+      yield* mapper.fail('STREAM_CLOSED', 'The model stream closed before completion')
+      return
+    }
+    yield* mapper.end()
+  }
+}

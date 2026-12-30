@@ -21,6 +21,9 @@ export function createBrandingStore(options = {}) {
     target = typeof window !== 'undefined' ? window : undefined,
     documentTarget = target?.document,
     eventName = CONFIG_CHANGED_EVENT,
+    retryMs = 4000,
+    setTimeoutImpl = setTimeout,
+    clearTimeoutImpl = clearTimeout,
   } = options
 
   let started = false
@@ -31,6 +34,7 @@ export function createBrandingStore(options = {}) {
   let activeController
   let sequence = 0
   let unsubscribeLocale = () => {}
+  let retryTimer = null
   let snapshot = emptyBrandingSnapshot(readLocale(), { ready: false })
   const listeners = new Set()
 
@@ -49,6 +53,21 @@ export function createBrandingStore(options = {}) {
     }
   }
 
+  function clearRetry() {
+    if (retryTimer === null) return
+    try { clearTimeoutImpl(retryTimer) } catch { /* ignore */ }
+    retryTimer = null
+  }
+
+  function scheduleRetry() {
+    if (disposed || retryTimer !== null) return
+    retryTimer = setTimeoutImpl(() => {
+      retryTimer = null
+      void refresh()
+    }, retryMs)
+    retryTimer?.unref?.()
+  }
+
   async function refresh() {
     if (disposed) return
     activeController?.abort()
@@ -58,12 +77,22 @@ export function createBrandingStore(options = {}) {
     try {
       const next = await loadState(controller.signal)
       if (disposed || token !== sequence || controller.signal.aborted) return
+      clearRetry()
       data = next
       error = null
       ready = true
     } catch (caught) {
       if (disposed || token !== sequence || controller.signal.aborted) return
-      error = caught
+      // A missing plugin route means the bundle was disabled or removed even
+      // if the browser retained this client module. Clear the applied brand
+      // so slots fall back to DSH instead of leaving stale custom UI behind.
+      if (caught?.status === 404 || caught?.code === 'HTTP_404') {
+        data = null
+        error = null
+        if (!disposed) scheduleRetry()
+      } else {
+        error = caught
+      }
       ready = true
     } finally {
       if (activeController === controller) activeController = undefined
@@ -115,6 +144,7 @@ export function createBrandingStore(options = {}) {
     target?.removeEventListener('focus', handleRefresh)
     target?.removeEventListener('pageshow', handleRefresh)
     documentTarget?.removeEventListener('visibilitychange', handleVisibility)
+    clearRetry()
     listeners.clear()
   }
 

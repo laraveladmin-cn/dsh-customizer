@@ -92,9 +92,29 @@ export function isTrustedOrigin(url, serviceUrl, trustedOrigins = []) {
   return origins.has(url.origin)
 }
 
-/** Validate an absolute endpoint that must be same-origin or trusted. */
-export function validateTrustedEndpoint(raw, { serviceUrl, trustedOrigins = [], required = true } = {}) {
-  const base = validateUrl(raw, { required, codePrefix: 'URL' })
+/**
+ * Validate an endpoint that must be same-origin or trusted. With
+ * `allowRootRelative`, a `/...` reference resolves against the service origin
+ * (protocol-relative `//host/...` stays rejected).
+ */
+export function validateTrustedEndpoint(raw, {
+  serviceUrl,
+  trustedOrigins = [],
+  required = true,
+  allowRootRelative = false,
+} = {}) {
+  const value = String(raw ?? '').trim()
+  let base
+  if (allowRootRelative && value.startsWith('/') && !value.startsWith('//')) {
+    if (!serviceUrl) return { ok: false, code: 'UNTRUSTED_ORIGIN' }
+    try {
+      base = { ok: true, url: new URL(value, serviceUrl) }
+    } catch {
+      return { ok: false, code: 'URL_INVALID' }
+    }
+  } else {
+    base = validateUrl(raw, { required, codePrefix: 'URL' })
+  }
   if (!base.ok) return base
   if (!base.url) return { ok: true, url: null }
   if (!isTrustedOrigin(base.url, serviceUrl, trustedOrigins)) return { ok: false, code: 'UNTRUSTED_ORIGIN' }

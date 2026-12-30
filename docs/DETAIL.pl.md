@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-Dostosuj DeepSeek Harness za pomocą marki CRM i konfiguracji wdrożenia: zarządzaj konfiguracją serwera lub ręczną z poziomu strony ustawień wtyczki i przekaż agentowi serwerowemu publiczny adres dokumentacji integracji.
+Dostosuj DeepSeek Harness za pomocą marki system niestandardowy i konfiguracji wdrożenia: zarządzaj konfiguracją serwera lub ręczną z poziomu strony ustawień wtyczki i przekaż agentowi serwerowemu publiczny adres dokumentacji integracji.
 
 ## Funkcje
 
 - **Centrum konfiguracji**: jedna strona przełącza między **Konfiguracją serwera** i **Konfiguracją ręczną**, z wyraźnym stanem wybrania, ruchomym znacznikiem i płynnym przenikaniem treści.
 - **Konfiguracja serwera**: podaj pełny adres bootstrapu, sprawdź go, przejrzyj podgląd, a następnie zastosuj. Błędy używają stabilnych, zlokalizowanych kodów błędów.
-- **Konfiguracja ręczna**: nazwa marki, tytuł strony, logo/favicon, wejście do konta, widoczność oficjalnych ustawień konta, interwał synchronizacji, tekst strony logowania oraz punkty końcowe OAuth/synchronizacji. Nazwy użytkowników, hasła i tokeny modeli/MCP nigdy nie są tu wprowadzane.
+- **Konfiguracja ręczna**: nazwa marki, tytuł strony, nagłówek nowej sesji, logo/favicon, tryb interfejsu konta (natywne konto DSH lub konto systemu niestandardowego; wybór tego drugiego wymaga pełnych i poprawnych ustawień logowania i synchronizacji), interwał synchronizacji oraz opcjonalne punkty końcowe OAuth/entitlements. Ustawienia logowania mogą pozostać puste, gdy stosowana jest tylko marka i interfejs.
 - **Obrazy lokalne**: Host sprawdza logotypy PNG/JPEG/WebP oraz favikony PNG/ICO/statyczny SVG, przechowuje je adresowane treścią w katalogu danych wtyczki, a konfiguracja zachowuje wyłącznie zarządzane odwołania lub adresy HTTPS.
 - **Publiczna dokumentacja integracji**: jeden publiczny adres URL „Dokumentacja integracji serwera” z akcjami kopiowania i otwierania. Dokument zawiera linki do pełnego kontraktu i OpenAPI; strona nie kopiuje treści podpowiedzi ani lokalnych ścieżek względnych.
 - **Motyw, język i animacje**: podąża za motywem i językiem DSH, obsługuje 19 języków (w tym arabski RTL) i preferencję ograniczenia ruchu.
@@ -38,9 +38,9 @@ Sekcja „Dokumentacja integracji serwera” pokazuje wersjonowany adres publicz
 
 Obsługiwane języki: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Część języków jest wbudowana w DSH, a pozostałe zapewniają pakiety językowe DSH; wtyczka rejestruje każdy słownik. Nie ma własnego selektora motywu ani języka.
 
-## Bieżący zakres (0.1.x)
+## Bieżący zakres
 
-To wydanie implementuje centrum konfiguracji, weryfikację/podgląd bootstrapu serwera, konfigurację ręczną, obrazy lokalne, publiczny adres dokumentacji, wpis wsparcia oraz interfejs w 19 językach. **Jeszcze nie zaimplementowano**: logowania OAuth + PKCE i poświadczeń, synchronizacji entitlements, routingu modeli, montowania MCP, dostarczania umiejętności, sterowania widocznością interfejsu konta. Przyszłe wydania będą korzystać z tej samej konfiguracji dla tych możliwości. Branding głównego interfejsu DSH jest teraz stosowany: logo i nazwa na pasku bocznym oraz znak ekranu nowej sesji podążają za aktywną konfiguracją; usunięcie konfiguracji przywraca oficjalną markę DSH.
+Najnowsze zaimplementowane funkcje, uwagi o zgodności i status weryfikacji znajdziesz w `CHANGELOG.md` w katalogu głównym repozytorium. Powierzchnie konta są teraz wybierane przez jeden tryb konta zamiast osobnego przełącznika ustawień konta.
 
 ## Dane i uprawnienia
 

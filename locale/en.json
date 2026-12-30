@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Customizer",
-    "description": "A CRM deployment configuration center for DeepSeek Harness: server-managed bootstrap or manual branding, logos, account entry, and sync settings, with 19 UI languages and a public integration-document URL.",
+    "description": "A deployment configuration center for DeepSeek Harness: server-managed bootstrap or manual branding, logos, account entry, and sync settings, with 19 UI languages and a public integration-document URL.",
     "detail": "docs/DETAIL.en.md"
   }
 }

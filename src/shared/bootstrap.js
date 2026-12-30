@@ -61,6 +61,7 @@ function validateEndpoint(value, field, context, required = true) {
     serviceUrl: context.serviceUrl,
     trustedOrigins: context.trustedOrigins,
     required,
+    allowRootRelative: true,
   })
   if (!result.ok) return invalid(result.code, field)
   return { ok: true, value: result.url.href }
@@ -112,16 +113,11 @@ export function validateBootstrap(raw, { serviceUrl, trustedOrigins = [] } = {})
   if (!favicon.ok) return favicon
 
   let accountEntry = DEFAULT_ACCOUNT_ENTRY
-  let showDshAccountSettings = true
   if (raw.ui !== undefined) {
     if (!isPlainObject(raw.ui)) return invalid('BOOTSTRAP_INVALID_FIELD', 'ui')
     if (raw.ui.accountEntry !== undefined) {
       if (!ACCOUNT_ENTRIES.includes(raw.ui.accountEntry)) return invalid('BOOTSTRAP_INVALID_FIELD', 'ui.accountEntry')
       accountEntry = raw.ui.accountEntry
-    }
-    if (raw.ui.showDshAccountSettings !== undefined) {
-      if (typeof raw.ui.showDshAccountSettings !== 'boolean') return invalid('BOOTSTRAP_INVALID_FIELD', 'ui.showDshAccountSettings')
-      showDshAccountSettings = raw.ui.showDshAccountSettings
     }
   }
 
@@ -176,7 +172,7 @@ export function validateBootstrap(raw, { serviceUrl, trustedOrigins = [] } = {})
       revision: raw.revision,
       locales: { default: defaultLocale, supported: [...supported] },
       branding: normalizedBranding,
-      ui: { accountEntry, showDshAccountSettings },
+      ui: { accountEntry },
       sync: { intervalSeconds },
       auth: {
         clientId: raw.auth.clientId.trim(),

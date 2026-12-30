@@ -11,11 +11,11 @@ function state(name, source = 'manual') {
       configured: true,
       config: {
         branding: {
-          name: { default: name, translations: { en: 'Xingqiao CRM' } },
+          name: { default: name, translations: { en: 'Xingqiao' } },
           heroHeadline: { default: '欢迎使用', translations: { en: 'Welcome' } },
           logo: {},
         },
-        ui: { accountEntry: 'dsh', showDshAccountSettings: true },
+        ui: { accountEntry: 'dsh' },
       },
     },
   }
@@ -48,7 +48,7 @@ async function until(predicate) {
 test('branding store loads state, follows locale changes, and reacts to save notifications', async () => {
   const locales = localeSource('zh')
   const target = new EventTarget()
-  let current = state('星桥 CRM')
+  let current = state('星桥')
   let calls = 0
   const store = createBrandingStore({
     loadState: async () => {
@@ -70,13 +70,13 @@ test('branding store loads state, follows locale changes, and reacts to save not
   assert.equal(calls, 1)
   assert.equal(store.getSnapshot().ready, true)
   assert.equal(store.getSnapshot().configured, true)
-  assert.equal(store.getSnapshot().name, '星桥 CRM')
+  assert.equal(store.getSnapshot().name, '星桥')
   assert.equal(store.getSnapshot().heroHeadline, '欢迎使用')
   assert.equal(store.getSnapshot().source, 'manual')
 
   locales.set('en-US')
   assert.equal(calls, 1)
-  assert.equal(store.getSnapshot().name, 'Xingqiao CRM')
+  assert.equal(store.getSnapshot().name, 'Xingqiao')
   assert.equal(store.getSnapshot().heroHeadline, 'Welcome')
   assert.equal(store.getSnapshot().locale, 'en-US')
 
@@ -97,7 +97,7 @@ test('branding store keeps the last active brand when a refresh fails', async ()
   const store = createBrandingStore({
     loadState: async () => {
       if (fail) throw new Error('offline')
-      return state('星桥 CRM')
+      return state('星桥')
     },
     getLocale: () => 'zh',
     target,
@@ -109,7 +109,7 @@ test('branding store keeps the last active brand when a refresh fails', async ()
   fail = true
   await store.refresh()
   assert.equal(store.getSnapshot().configured, true)
-  assert.equal(store.getSnapshot().name, '星桥 CRM')
+  assert.equal(store.getSnapshot().name, '星桥')
   assert.ok(store.getSnapshot().error)
 
   const offline = createBrandingStore({
@@ -144,4 +144,55 @@ test('a slow, outdated state response cannot replace a newer branding state', as
   await first
   await new Promise((resolve) => setImmediate(resolve))
   assert.equal(store.getSnapshot().name, 'New Brand')
+})
+
+test('a missing plugin state route clears stale branding so DSH UI is restored', async () => {
+  const store = createBrandingStore({
+    loadState: async () => {
+      const error = new Error('HTTP_404')
+      error.status = 404
+      error.code = 'HTTP_404'
+      throw error
+    },
+    getLocale: () => 'zh',
+    target: new EventTarget(),
+  })
+  await store.start()
+  assert.equal(store.getSnapshot().ready, true)
+  assert.equal(store.getSnapshot().configured, false)
+  assert.equal(store.getSnapshot().ui.accountEntry, 'dsh')
+  assert.equal(store.getSnapshot().error, null)
+})
+
+test('branding store retries a missing route and restores the applied brand after re-enable', async () => {
+  let missing = true
+  const retries = []
+  const store = createBrandingStore({
+    loadState: async () => {
+      if (missing) {
+        const error = new Error('HTTP_404')
+        error.status = 404
+        error.code = 'HTTP_404'
+        throw error
+      }
+      return state('星桥')
+    },
+    getLocale: () => 'zh',
+    target: new EventTarget(),
+    retryMs: 1,
+    setTimeoutImpl: (callback) => {
+      retries.push(callback)
+      return { unref() {} }
+    },
+    clearTimeoutImpl: () => {},
+  })
+  await store.start()
+  assert.equal(store.getSnapshot().configured, false)
+  assert.equal(retries.length, 1)
+
+  missing = false
+  retries[0]()
+  await until(() => store.getSnapshot().configured === true)
+  assert.equal(store.getSnapshot().name, '星桥')
+  store.dispose()
 })

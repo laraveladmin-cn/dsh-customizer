@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**為 DeepSeek Harness 提供視覺化設定中心的外掛：以 CRM 的名稱、Logo、帳號入口與選用的登入／同步端點，為 DSH 建立品牌識別。支援伺服器自動設定、本機手動設定、外掛管理的本機圖片，以及可供伺服器端代理直接閱讀的公開串接文件。**
+**為 DeepSeek Harness 提供視覺化設定中心的外掛：以自訂系統的名稱、Logo、帳號入口與選用的登入／同步端點，為 DSH 建立品牌識別。支援伺服器自動設定、本機手動設定、外掛管理的本機圖片，以及可供伺服器端代理直接閱讀的公開串接文件。**
 
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## 效果預覽
 
@@ -20,12 +20,12 @@
 
 ## 解決什麼問題
 
-企業部署 DSH 時，品牌、登入入口與同步端點通常由 CRM 伺服器統一管理，不應要求每位員工或每台機器重複填寫。DSH Customizer 在 **外掛 → DSH Customizer → 設定** 中新增設定中心：部署管理員可以輸入伺服器 bootstrap 位址並預覽設定，也可以在沒有伺服器時手動設定品牌與介面。兩種來源互斥，絕不合併。
+企業部署 DSH 時，品牌、登入入口與同步端點通常由自訂系統伺服器統一管理，不應要求每位員工或每台機器重複填寫。DSH Customizer 在 **外掛 → DSH Customizer → 設定** 中新增設定中心：部署管理員可以輸入伺服器 bootstrap 位址並預覽設定，也可以在沒有伺服器時手動設定品牌與介面。兩種來源互斥，絕不合併。
 
 ## 功能
 
 - **伺服器自動設定**：輸入完整的 bootstrap URL；外掛會擷取並驗證契約 1.x 回應，顯示預覽，並且只在確認後儲存。失敗時會顯示原因，不會在未提示的情況下退回手動設定。
-- **手動設定**：品牌名稱、頁面標題、Logo/Favicon、左下角帳號入口、官方「帳號與餘額」設定的顯示控制、同步週期，以及選用的 OAuth／權益同步端點。即使登入與同步端點不完整，仍可儲存品牌與介面設定。
+- **手動設定**：品牌名稱、頁面標題、新工作階段首屏文案、Logo/Favicon、帳號介面模式（DSH 原生帳號或自訂系統帳號；選擇自訂系統帳號前必須完整填寫並驗證登入／同步設定）、同步週期，以及選用的 OAuth／權益同步端點。僅套用品牌與介面時可不填登入設定。
 - **外掛管理的本機圖片**：支援 PNG/JPEG/WebP Logo 與 PNG/ICO/靜態 SVG Favicon。Host 會檢查格式、尺寸與檔案大小，依內容雜湊儲存在外掛資料目錄；設定中只儲存 `asset:<id>` 參照，絕不記錄原始本機路徑。
 - **公開串接文件 URL**：「伺服器串接文件」區塊只會顯示一個公開發布的文件 URL，並提供「複製文件位址」和「開啟文件」。伺服器端代理只要讀取該 URL，就能取得串接指南、完整契約與 OpenAPI；頁面不再複製完整提示詞或外掛安裝目錄中的相對路徑。
 - **主題與動效**：頁面使用 DSH 的 `--dsw-alias-*` 主題 token，並跟隨 DSH 的淺色／深色主題。頁籤有清楚的選取狀態，以及滑動／淡入轉場，並遵循系統的「減少動態效果」偏好。
@@ -47,22 +47,22 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 使用
 
-1. 在 **伺服器設定** 中貼上 CRM 伺服器提供的完整 bootstrap URL，按一下 **驗證並讀取設定**，確認預覽後再按 **套用設定**。
+1. 在 **伺服器設定** 中貼上自訂系統伺服器提供的完整 bootstrap URL，按一下 **驗證並讀取設定**，確認預覽後再按 **套用設定**。
 2. 沒有伺服器時，切換到 **手動設定**，輸入品牌名稱並儲存。視需要填寫 Logo、Favicon、帳號入口、同步週期，以及完整的登入／同步端點。
 3. 在 **伺服器串接文件** 中複製公開文件 URL 並傳給伺服器端代理。該文件會連結到完整契約與 OpenAPI。
 4. 若要移除設定，請在目前生效設定區塊中選擇 **移除設定** 並確認。移除會清除外掛快取、外掛管理的圖片和後續外掛狀態，不影響 DSH 原生帳號。
 
 ## 伺服器串接
 
-公開串接指南（發布 `@laraveladmin/dsh-customizer@0.1.2` 後可用）：
+公開串接指南（發布 `@laraveladmin/dsh-customizer@0.2.0` 後可用）：
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 這份指南包含帶版本號的公開連結，指向完整契約與 OpenAPI。伺服器實作不得依賴外掛安裝目錄中的本機路徑；公開契約與 OpenAPI 是唯一事實來源。
 
-## 目前範圍（0.1.x）
+## 目前範圍
 
-本版本實作設定中心、伺服器 bootstrap 驗證／預覽、手動設定、外掛管理的本機圖片、設定移除、公開文件 URL、支持入口，以及完整的多語言介面。**尚未實作**：OAuth 登入與權杖儲存、權益同步、模型路由與預設模型、動態 MCP 掛載、技能派送、以及帳號介面顯示狀態的套用。請勿將這些規劃中的能力視為本版本已經提供。 DSH 主介面品牌位已經套用：側邊欄品牌圖形與名稱、新工作階段首屏品牌圖形會跟隨目前設定；移除設定後恢復 DSH 官方品牌。
+最新已實作功能、相容性說明與驗證狀態以倉庫根目錄的 `CHANGELOG.md` 為準；帳號介面由統一的帳號模式決定，不再提供獨立的官方帳號設定開關。
 
 ## 開發
 

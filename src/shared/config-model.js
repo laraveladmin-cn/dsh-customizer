@@ -30,7 +30,7 @@ export function createDefaultManualConfig() {
       favicon: {},
       loginCopy: { description: { default: '' } },
     },
-    ui: { accountEntry: DEFAULT_ACCOUNT_ENTRY, showDshAccountSettings: true },
+    ui: { accountEntry: DEFAULT_ACCOUNT_ENTRY },
     sync: { intervalSeconds: DEFAULT_SYNC_INTERVAL },
     auth: {
       clientId: '',
@@ -81,7 +81,7 @@ export function normalizeManualConfig(raw) {
   const sync = isPlainObject(raw.sync) ? raw.sync : {}
   const auth = isPlainObject(raw.auth) ? raw.auth : {}
   const api = isPlainObject(raw.api) ? raw.api : {}
-  return {
+  const normalized = {
     branding: {
       name: normalizeLocalizedText(branding.name),
       pageTitle: normalizeLocalizedText(branding.pageTitle),
@@ -92,7 +92,6 @@ export function normalizeManualConfig(raw) {
     },
     ui: {
       accountEntry: ACCOUNT_ENTRIES.includes(ui.accountEntry) ? ui.accountEntry : DEFAULT_ACCOUNT_ENTRY,
-      showDshAccountSettings: ui.showDshAccountSettings !== false,
     },
     sync: { intervalSeconds: normalizeInterval(sync.intervalSeconds) },
     auth: {
@@ -107,6 +106,10 @@ export function normalizeManualConfig(raw) {
       entitlementsUrl: typeof api.entitlementsUrl === 'string' ? api.entitlementsUrl.trim() : '',
     },
   }
+  if (normalized.ui.accountEntry === 'custom' && !loginState(normalized).complete) {
+    normalized.ui.accountEntry = DEFAULT_ACCOUNT_ENTRY
+  }
+  return normalized
 }
 
 export function normalizePluginConfig(raw) {
@@ -192,9 +195,6 @@ export function validateManualInput(raw) {
   if (ui.accountEntry !== undefined && !ACCOUNT_ENTRIES.includes(ui.accountEntry)) {
     errors['ui.accountEntry'] = 'ACCOUNT_ENTRY_INVALID'
   }
-  if (ui.showDshAccountSettings !== undefined && typeof ui.showDshAccountSettings !== 'boolean') {
-    errors['ui.showDshAccountSettings'] = 'UI_SETTING_INVALID'
-  }
   const intervalRaw = input.sync?.intervalSeconds
   if (intervalRaw !== undefined && intervalRaw !== '' && intervalRaw !== null) {
     const interval = typeof intervalRaw === 'string' && /^\d+$/.test(intervalRaw.trim())
@@ -221,7 +221,11 @@ export function validateManualInput(raw) {
     if (!result.ok) errors['api.entitlementsUrl'] = result.code
   }
   const manual = normalizeManualConfig(input)
-  return { ok: Object.keys(errors).length === 0, errors, manual, login: loginState(manual) }
+  const login = loginState(manual)
+  if (input.ui?.accountEntry === 'custom' && !login.complete) {
+    errors['ui.accountEntry'] = 'ACCOUNT_ENTRY_LOGIN_REQUIRED'
+  }
+  return { ok: Object.keys(errors).length === 0, errors, manual, login }
 }
 
 function nonEmptyLocalized(value) {

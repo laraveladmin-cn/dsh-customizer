@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**DeepSeek Harness için görsel bir yapılandırma merkezi: DSH'yi CRM markası, logosu, hesap girişi ve isteğe bağlı giriş/senkronizasyon uç noktalarıyla özelleştirin. Sunucu yönetimli yapılandırma, yerel manuel kurulum, yönetilen yerel görseller ve sunucu ajanlarının doğrudan okuyabileceği herkese açık bir entegrasyon belgesi sunar.**
+**DeepSeek Harness için görsel bir yapılandırma merkezi: DSH'yi özel sistem markası, logosu, hesap girişi ve isteğe bağlı giriş/senkronizasyon uç noktalarıyla özelleştirin. Sunucu yönetimli yapılandırma, yerel manuel kurulum, yönetilen yerel görseller ve sunucu ajanlarının doğrudan okuyabileceği herkese açık bir entegrasyon belgesi sunar.**
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · **Türkçe** · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## Önizleme
 
@@ -20,12 +20,12 @@
 
 ## Neyi çözer
 
-Bir kuruluş DSH'yi dağıttığında marka, giriş noktası ve senkronizasyon uç noktaları genellikle her çalışanın her makinede yeniden girmesi yerine CRM sunucusu tarafından merkezî olarak yönetilir. DSH Customizer, **Eklentiler → DSH Customizer → Ayarlar** altında bir yapılandırma merkezi ekler. Bir dağıtım yöneticisi sunucu bootstrap URL'sini girip yapılandırmayı önizleyebilir veya sunucu yoksa markayı ve arayüzü manuel olarak ayarlayabilir. İki kaynak birbirini dışlar ve hiçbir zaman birleştirilmez.
+Bir kuruluş DSH'yi dağıttığında marka, giriş noktası ve senkronizasyon uç noktaları genellikle her çalışanın her makinede yeniden girmesi yerine özel sistem sunucusu tarafından merkezî olarak yönetilir. DSH Customizer, **Eklentiler → DSH Customizer → Ayarlar** altında bir yapılandırma merkezi ekler. Bir dağıtım yöneticisi sunucu bootstrap URL'sini girip yapılandırmayı önizleyebilir veya sunucu yoksa markayı ve arayüzü manuel olarak ayarlayabilir. İki kaynak birbirini dışlar ve hiçbir zaman birleştirilmez.
 
 ## Özellikler
 
 - **Sunucu yönetimli yapılandırma**: tam bootstrap URL'sini girin; eklenti sözleşme 1.x yanıtını getirip doğrular, önizleme gösterir ve yalnızca onaydan sonra kaydeder. Hatalar nedenini gösterir ve asla sessizce manuel kuruluma geri dönmez.
-- **Manuel kurulum**: marka adı, sayfa başlığı, logo/favicon, sol alt köşedeki hesap girişi, resmî hesap ayarlarının görünürlüğü, senkronizasyon aralığı ve isteğe bağlı OAuth/entitlements uç noktaları. Giriş ve senkronizasyon uç noktaları eksik olsa bile marka ve arayüz ayarları kaydedilebilir.
+- **Manuel kurulum**: marka adı, sayfa başlığı, yeni oturum başlığı, logo/favicon, hesap arayüzü modu (yerel DSH hesabı veya özel sistem hesabı; özel sistem hesabını seçmek için giriş/senkronizasyon ayarlarının eksiksiz ve geçerli olması gerekir), senkronizasyon aralığı ve isteğe bağlı OAuth/entitlements uç noktaları. Yalnızca marka ve arayüz uygulanacaksa giriş ayarları boş bırakılabilir.
 - **Yönetilen yerel görseller**: PNG/JPEG/WebP logolar ve PNG/ICO/statik SVG favicon'lar. Host biçimi, boyutları ve dosya boyutunu doğrular, içeriği içerik karmasına göre eklenti veri dizininde saklar ve yapılandırmada yalnızca bir `asset:<id>` referansı tutar — asla özgün yerel yolu değil.
 - **Herkese açık entegrasyon belgesi URL'si**: “Sunucu entegrasyon belgeleri” bölümü, **Belge URL'sini kopyala** ve **Belgeyi aç** düğmeleriyle herkese açık tek bir belge URL'si gösterir. Bir sunucu ajanı bu URL'yi okuyarak entegrasyon kılavuzuna, tam sözleşmeye ve OpenAPI'ye ulaşabilir; sayfa artık istemin tamamını veya eklenti kurulum dizinindeki göreli yolları kopyalamaz.
 - **Tema ve hareket**: sayfa DSH `--dsw-alias-*` tema belirteçlerini kullanır ve DSH'nin açık/koyu temalarını izler. Sekmelerde net bir seçili durum ve sistemin hareketi azaltma tercihine uyan kayan/kesişen bir geçiş vardır.
@@ -47,22 +47,22 @@ Geliştirme sırasında yerel bir kaynak kopyası için **Eklentiler → Eklenti
 
 ## Kullanım
 
-1. **Sunucu yapılandırması** bölümünde CRM sunucunuzun verdiği tam bootstrap URL'sini yapıştırın, **Doğrula ve yapılandırmayı yükle** düğmesine tıklayın, önizlemeyi inceleyin ve ardından **Yapılandırmayı uygula** düğmesine tıklayın.
+1. **Sunucu yapılandırması** bölümünde özel sistem sunucunuzun verdiği tam bootstrap URL'sini yapıştırın, **Doğrula ve yapılandırmayı yükle** düğmesine tıklayın, önizlemeyi inceleyin ve ardından **Yapılandırmayı uygula** düğmesine tıklayın.
 2. Sunucu yoksa **Manuel kurulum** sekmesine geçin, bir marka adı girin ve kaydedin. Gerektiğinde logo, favicon, hesap girişi, senkronizasyon aralığı ve eksiksiz giriş/senkronizasyon uç noktalarını doldurun.
 3. **Sunucu entegrasyon belgeleri** bölümünde herkese açık belge URL'sini kopyalayıp sunucu ajanınıza gönderin. Belge, tam sözleşmeye ve OpenAPI'ye bağlantı verir.
 4. Yapılandırmayı kaldırmak için etkin yapılandırma bölümündeki **Yapılandırmayı kaldır** seçeneğini kullanın ve onaylayın. Kaldırma, DSH'nin yerel hesaplarını etkilemeden eklenti önbelleğini, yönetilen görselleri ve sonraki eklenti durumunu temizler.
 
 ## Sunucu entegrasyonu
 
-Herkese açık entegrasyon kılavuzu (`@laraveladmin/dsh-customizer@0.1.2` yayınlandıktan sonra kullanılabilir):
+Herkese açık entegrasyon kılavuzu (`@laraveladmin/dsh-customizer@0.2.0` yayınlandıktan sonra kullanılabilir):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 Kılavuz, tam sözleşmeye ve OpenAPI'ye sürümü sabitlenmiş herkese açık bağlantılar içerir. Sunucu uygulamaları eklenti kurulum dizinindeki yerel yollara güvenmemelidir; herkese açık sözleşme ve OpenAPI tek doğruluk kaynağıdır.
 
-## Mevcut kapsam (0.1.x)
+## Mevcut kapsam
 
-Bu sürüm yapılandırma merkezini, sunucu bootstrap doğrulama/önizlemesini, manuel kurulumu, yönetilen yerel görselleri, yapılandırma kaldırmayı, herkese açık belge URL'sini, destek girişini ve tam çok dilli arayüzü uygular. **Henüz uygulanmadı**: OAuth girişi ve belirteç depolama, entitlements senkronizasyonu, model yönlendirme ve varsayılan modeller, dinamik MCP bağlama, beceri dağıtımı, hesap arayüzü görünürlüğünün uygulanması. Bu planlanan yetenekleri bu sürümde zaten mevcutmuş gibi değerlendirmeyin. DSH ana arayüz markalaması artık uygulanıyor: kenar çubuğu logosu ve adı ile yeni oturum ekranı simgesi etkin yapılandırmayı izler; yapılandırma kaldırıldığında resmî DSH markası geri gelir.
+En son uygulanan özellikler, uyumluluk notları ve doğrulama durumu için depo kökündeki `CHANGELOG.md` dosyasına bakın. Hesap yüzeyleri artık ayrı bir hesap ayarı anahtarı yerine tek bir hesap moduyla seçilir.
 
 ## Geliştirme
 

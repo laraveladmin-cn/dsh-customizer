@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Customizer",
-    "description": "Trung tâm cấu hình triển khai CRM cho DeepSeek Harness: cấu hình bootstrap từ máy chủ hoặc thiết lập thủ công thương hiệu, logo, mục tài khoản và đồng bộ, với 19 ngôn ngữ giao diện và URL tài liệu tích hợp công khai.",
+    "description": "Trung tâm cấu hình triển khai hệ thống tùy chỉnh cho DeepSeek Harness: cấu hình bootstrap từ máy chủ hoặc thiết lập thủ công thương hiệu, logo, mục tài khoản và đồng bộ, với 19 ngôn ngữ giao diện và URL tài liệu tích hợp công khai.",
     "detail": "docs/DETAIL.vi.md"
   }
 }

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 
 import { applyServer, previewBootstrap } from '../api.js'
 import { apiErrorText } from '../text.js'
 import { Button, Field, Notice, TextArea, TextInput } from '../components/ui.jsx'
-import { ConfigSummary } from '../components/ConfigSummary.jsx'
+import { ApplyPreviewDialog } from '../components/ApplyPreviewDialog.jsx'
 import { ServerDocsPanel } from '../components/ServerDocsPanel.jsx'
 
 export function ServerPanel({
@@ -12,35 +12,32 @@ export function ServerPanel({
   snapshot,
   serviceUrl,
   trustedOrigins,
+  preview,
+  onPreviewChange,
+  error,
+  onErrorChange,
   onServiceUrlChange,
   onTrustedOriginsChange,
   onRefresh,
   docs,
-  active = true,
 }) {
-  const [preview, setPreview] = useState(null)
-  const [error, setError] = useState(null)
   const [verifying, setVerifying] = useState(false)
   const [applying, setApplying] = useState(false)
 
   const effective = snapshot?.effective
   const savedUrl = snapshot?.config?.serviceUrl || ''
 
-  useEffect(() => {
-    setPreview(null)
-    setError(null)
-  }, [serviceUrl, trustedOrigins])
-
-  useEffect(() => {
-    if (!active) {
-      setPreview(null)
-      setError(null)
-    }
-  }, [active])
-
   function resetFeedback() {
-    setPreview(null)
-    setError(null)
+    onPreviewChange(null)
+    onErrorChange(null)
+  }
+
+  function closePreview() {
+    if (applying) return
+    resetFeedback()
+    if (typeof window !== 'undefined') {
+      window.requestAnimationFrame(() => document.getElementById('dc-verify-button')?.focus())
+    }
   }
 
   async function verify() {
@@ -48,9 +45,9 @@ export function ServerPanel({
     setVerifying(true)
     try {
       const result = await previewBootstrap({ serviceUrl, trustedOrigins })
-      setPreview(result.preview)
+      onPreviewChange(result.preview)
     } catch (error) {
-      setError(error)
+      onErrorChange(error)
     } finally {
       setVerifying(false)
     }
@@ -58,13 +55,13 @@ export function ServerPanel({
 
   async function apply() {
     setApplying(true)
-    setError(null)
+    onErrorChange(null)
     try {
       await applyServer({ serviceUrl, trustedOrigins })
-      setPreview(null)
+      onPreviewChange(null)
       await onRefresh({ notice: { tone: 'success', key: 'page.savedServer' } })
     } catch (error) {
-      setError(error)
+      onErrorChange(error)
     } finally {
       setApplying(false)
     }
@@ -119,7 +116,7 @@ export function ServerPanel({
           inputMode="url"
           spellCheck="false"
           autoComplete="off"
-          placeholder="https://crm.example.com/custom/bootstrap"
+          placeholder="https://custom.example.com/custom/bootstrap"
           value={serviceUrl}
           onChange={(event) => { resetFeedback(); onServiceUrlChange(event.target.value) }}
         />
@@ -139,34 +136,25 @@ export function ServerPanel({
       </details>
       <p className="dc-hint">{t('server.verifyHint')}</p>
       <div className="dc-actions">
-        <Button variant={preview ? 'secondary' : 'primary'} busy={verifying} disabled={applying} onClick={verify}>
+        <Button id="dc-verify-button" variant={preview ? 'secondary' : 'primary'} busy={verifying} disabled={applying} onClick={verify}>
           {verifying ? t('button.verifying') : t('button.verify')}
         </Button>
       </div>
-      {error && (
+      {error && !preview && (
         <Notice tone="error" title={t('server.errorTitle')}>{apiErrorText(t, error)}</Notice>
       )}
       {preview && (
-        <section className="dc-preview" aria-live="polite">
-          <h4>{t('server.previewTitle')}</h4>
-          <p className="dc-muted">{t('server.previewNote')}</p>
-          {previewNotice}
-          <ConfigSummary
-            t={t}
-            config={preview.config}
-            login={{ complete: true, missingKeys: [] }}
-            activeLocale={activeLocale}
-            source="server"
-          />
-          <div className="dc-actions">
-            <Button variant="primary" busy={applying} disabled={verifying} onClick={apply}>
-              {applying ? t('button.applying') : t('button.apply')}
-            </Button>
-            <Button variant="secondary" disabled={applying} onClick={() => setPreview(null)}>
-              {t('button.editAddress')}
-            </Button>
-          </div>
-        </section>
+        <ApplyPreviewDialog
+          t={t}
+          activeLocale={activeLocale}
+          preview={preview}
+          previewNotice={previewNotice}
+          error={error}
+          applying={applying}
+          verifying={verifying}
+          onApply={apply}
+          onClose={closePreview}
+        />
       )}
       <ServerDocsPanel t={t} docs={docs} />
     </div>

@@ -1,6 +1,6 @@
 # DSH Customizer
 
-Personalizza DeepSeek Harness con branding CRM e configurazione della distribuzione: gestisci la configurazione del server o quella manuale locale dalla pagina delle impostazioni del plugin e consegna direttamente a un agente server l'URL del documento di integrazione pubblico.
+Personalizza DeepSeek Harness con branding sistema personalizzato e configurazione della distribuzione: gestisci la configurazione del server o quella manuale locale dalla pagina delle impostazioni del plugin e consegna direttamente a un agente server l'URL del documento di integrazione pubblico.
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · **Italiano** · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
@@ -18,7 +18,7 @@ Personalizza DeepSeek Harness con branding CRM e configurazione della distribuzi
 
 - **Centro di configurazione**: un'unica pagina alterna **Configurazione del server** e **Configurazione manuale**, con uno stato selezionato chiaro, un indicatore scorrevole e una transizione in dissolvenza dei contenuti.
 - **Configurazione del server**: inserisci l'URL bootstrap completo, convalidalo e visualizza l'anteprima, quindi applicalo. Gli errori usano codici di errore localizzati e stabili.
-- **Configurazione manuale**: nome del marchio, titolo della pagina, logo/favicon, punto di accesso all'account, visibilità delle impostazioni ufficiali dell'account, intervallo di sincronizzazione, testo per il login ed endpoint OAuth/sincronizzazione. Qui non si inseriscono mai nomi utente, password o token di modello/MCP.
+- **Configurazione manuale**: nome del marchio, titolo della pagina, titolo della nuova sessione, logo/favicon, modalità dell’interfaccia account (account nativo DSH o account del sistema personalizzato; per scegliere quest’ultimo sono necessarie impostazioni di accesso e sincronizzazione complete e valide), intervallo di sincronizzazione ed endpoint OAuth/entitlements opzionali. Le impostazioni di accesso possono restare vuote se si applicano solo marchio e interfaccia.
 - **Immagini locali**: l'Host convalida logo PNG/JPEG/WebP e favicon PNG/ICO/SVG statici, li archivia per indirizzo del contenuto nella directory dati del plugin e la configurazione conserva solo riferimenti gestiti o URL HTTPS.
 - **Documentazione di integrazione pubblica**: un URL pubblico “Documentazione di integrazione del server” con azioni di copia e apertura. Quel documento rimanda al contratto completo e a OpenAPI; la pagina non copia il corpo del prompt né percorsi relativi locali.
 - **Tema, lingua e animazioni**: segue tema e lingua di DSH, supporta 19 lingue (incluso l'arabo RTL) e la preferenza di riduzione del movimento.
@@ -38,9 +38,9 @@ La sezione “Documentazione di integrazione del server” mostra un URL pubblic
 
 Localizzazioni supportate: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Alcune localizzazioni sono integrate in DSH e le altre sono fornite dai language pack di DSH; il plugin registra ogni dizionario. Non dispone di un proprio selettore di tema o lingua.
 
-## Ambito attuale (0.1.x)
+## Ambito attuale
 
-Questa versione implementa il centro di configurazione, convalida/anteprima del bootstrap server, configurazione manuale, immagini locali gestite, URL del documento pubblico, voce di supporto e interfaccia in 19 lingue. **Non ancora implementati**: login OAuth + PKCE e credenziali, sincronizzazione degli entitlements, routing dei modelli, collegamento di MCP, distribuzione delle skill, applicazione della visibilità dell'interfaccia dell'account. Le versioni successive useranno la stessa configurazione per queste capacità. Il branding dell'interfaccia principale di DSH è ora applicato: logo e nome della barra laterale e il simbolo della nuova sessione seguono la configurazione attiva; rimuovendo la configurazione viene ripristinato il brand ufficiale di DSH.
+Consulta `CHANGELOG.md` nella radice del repository per le ultime funzionalità implementate, le note di compatibilità e lo stato di verifica. Le superfici account ora si scelgono con un’unica modalità account invece di un interruttore separato delle impostazioni account.
 
 ## Dati e autorizzazioni
 

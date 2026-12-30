@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Customizer",
-    "description": "Pusat konfigurasi deployment CRM untuk DeepSeek Harness: bootstrap terkelola server atau branding manual, logo, entri akun, dan pengaturan sinkronisasi, dengan 19 bahasa UI dan URL dokumen integrasi publik.",
+    "description": "Pusat konfigurasi deployment sistem kustom untuk DeepSeek Harness: bootstrap terkelola server atau branding manual, logo, entri akun, dan pengaturan sinkronisasi, dengan 19 bahasa UI dan URL dokumen integrasi publik.",
     "detail": "docs/DETAIL.id.md"
   }
 }

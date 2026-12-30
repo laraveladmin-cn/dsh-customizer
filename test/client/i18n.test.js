@@ -104,7 +104,7 @@ test('every literal Client translation key exists in all dictionaries', async ()
 test('every stable error and API code emitted by Host/shared code has a translation', async () => {
   const keys = new Set(Object.keys(localeDicts.zh))
   const nonCodes = new Set([
-    'ENOENT', 'GET', 'POST', 'RIFF', 'VP8L', 'VP8X', 'WEBP',
+    'ENOENT', 'GET', 'POST', 'RIFF', 'VP8L', 'VP8X', 'WEBP', 'S256',
     'IMAGE_URL', 'SERVICE_URL', 'TRUSTED_ORIGIN', 'URL',
     'DOCS_URL_INVALID', 'DSH_CUSTOMIZER_DOCS_BASE_URL',
   ])
@@ -128,4 +128,23 @@ test('every stable error and API code emitted by Host/shared code has a translat
   assert.deepEqual(missing, [])
   assert.ok(found.has('CONFIG_SAVE_FAILED'))
   assert.ok(found.has('MANUAL_CONFIG_INVALID'))
+})
+
+test('non-English dictionaries translate the Settings account label', () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    if (locale === 'en') continue
+    const dict = localeDicts[locale]
+    assert.ok(!dict['summary.accountSettings'].includes('Settings'), `${locale}:summary.accountSettings`)
+  }
+})
+
+test('Chinese dictionaries localize common UI terms instead of leaving English copy', () => {
+  const untranslated = /\b(?:Logo|Favicon|Settings|Host|profile|revision|query|fragment|Client ID|Scopes|token)\b/i
+  for (const locale of ['zh', 'zh-Hant']) {
+    for (const [key, value] of Object.entries(localeDicts[locale])) {
+      if (key.endsWith('Placeholder')) continue
+      const text = value.replace(/\{[^}]+\}/g, '')
+      assert.doesNotMatch(text, untranslated, `${locale}:${key}`)
+    }
+  }
 })

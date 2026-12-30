@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Customizer",
-    "description": "Ein CRM-Bereitstellungskonfigurationszentrum für DeepSeek Harness: serverseitig verwalteter Bootstrap oder manuelles Branding, Logos, Konto-Einstieg und Synchronisierungseinstellungen – mit 19 UI-Sprachen und einer öffentlichen URL für das Integrationsdokument.",
+    "description": "Ein System-Bereitstellungskonfigurationszentrum für DeepSeek Harness: serverseitig verwalteter Bootstrap oder manuelles Branding, Logos, Konto-Einstieg und Synchronisierungseinstellungen – mit 19 UI-Sprachen und einer öffentlichen URL für das Integrationsdokument.",
     "detail": "docs/DETAIL.de.md"
   }
 }

@@ -1,34 +1,37 @@
 openapi: 3.1.0
 info:
-  title: DSH Customizer — CRM Server Contract
+  title: DSH Customizer — 定制系统 Server Contract
   version: 1.0.0
-  summary: CRM 服务端实现 DSH Customizer 的标准 HTTP 契约（v1，服务端配置模式）
+  summary: 定制系统服务端实现 DSH Customizer 的标准 HTTP 契约（v1，服务端配置模式）
   description: |
-    这份 OpenAPI 3.1 定义是《CRM 服务端标准接口契约》的机器可读版本。
+    这份 OpenAPI 3.1 定义是《定制系统服务端标准接口契约》的机器可读版本。
     字段名、数据结构和示例以本文件为准；语义和实现说明见 server-api-contract.md。
     重要：本文件的 path 只是表达请求方法和数据结构的参考示例，不是固定地址、默认路径或必须实现的路由。
     本契约仅适用于服务端配置模式（插件配置的 serviceUrl 非空）。该模式下插件唯一直接请求的接口地址是
     完整的 serviceUrl（部署配置引导接口地址，原样请求，不拼接路径）；其余 OAuth、会话和同步端点都从
-    bootstrap 响应中的绝对 URL 读取，服务端可以把它们放在任意路径或域名。
+    bootstrap 响应中的 URL 读取，支持绝对 URL 或按 serviceUrl 原点解析的根相对 URL（以 `/` 开头），
+    服务端可以把它们放在任意路径或域名。
     插件还支持不填 serviceUrl 的本地手动配置模式：该模式不调用 bootstrap，服务端无需提供部署配置引导接口；
-    若不使用 CRM 登录则不需要任何服务端实现，若管理员手动填写 OAuth/同步端点，对应服务仍须遵循本契约
+    若不使用定制系统登录则不需要任何服务端实现，若管理员手动填写 OAuth/同步端点，对应服务仍须遵循本契约
     第 6～9 节的协议语义。
 
-    该契约覆盖 DSH Host 与 CRM 服务端之间的 4 组能力：
+    该契约覆盖 DSH Host 与定制系统服务端之间的 4 组能力：
     1. 登录前的部署配置引导（bootstrap）；
     2. OAuth 2.0 授权码 + PKCE（S256）公共客户端登录；
-    3. 按员工的模型、MCP 与技能下发同步；
+    3. 按员工的官方模型配置/API Key、MCP 与技能下发同步；
     4. 退出登录（auth.sessionRevokeUrl，会话撤销）。
 
-    MCP 与授权账号绑定：OAuth 授权完成后，entitlements.mcpServers 中该员工的只读 MCP 服务
-    即自动可用，不需要员工填写 MCP URL/token 或再次登录 MCP。MCP token 必须是账号级凭据。
+    MCP 与授权账号绑定：OAuth 授权完成后，entitlements.mcpServers 中该员工拥有的 MCP 服务
+    即自动可用，不需要员工填写 MCP URL/token 或再次登录 MCP。不限定是否只读：工具、资源、
+    数据范围和写权限由 MCP 服务按该员工权限决定，DSH 不额外扩权也不按只读过滤工具。
+    MCP token 必须是账号级凭据。
 
-    模型请求不在本契约内：DSH 直连模型服务提供方，不经过 CRM 网关。
+    模型请求不在本契约内：DSH 直连模型服务提供方，不经过定制系统网关。
     DSH Host 发起所有业务请求；浏览器只打开授权页，因此不要求服务端提供 CORS。
   license:
     name: Proprietary project document
 servers:
-  - url: https://crm.example.com
+  - url: https://custom.example.com
     description: |
       仅供下方参考 path 展示的示例 origin，不是默认服务地址。
       服务端配置模式下，实际 bootstrap 地址是插件配置里的完整 serviceUrl；其他接口地址由 bootstrap 响应给出，不能按本文件的 path 拼接。
@@ -41,8 +44,8 @@ paths:
       summary: 获取部署配置引导（登录前）
       description: |
         仅服务端配置模式调用本接口；手动配置模式不调用 bootstrap。
-        返回品牌、Logo、标题、favicon、语言、账号界面显示开关（ui.accountEntry、ui.showDshAccountSettings）和 OAuth / 同步端点。
-        该接口不需要用户凭据，不得返回模型 token、MCP token、密码或其他密钥。
+        返回品牌、Logo、标题、favicon、语言、账号界面模式（ui.accountEntry）和 OAuth / 同步端点。
+        该接口不需要用户凭据，不得返回模型 API Key、MCP token、密码或其他密钥。
         插件直接请求配置的 `serviceUrl` 完整地址；本 path 只是 OpenAPI 参考示例，不是固定路径。
       parameters:
         - $ref: '#/components/parameters/AcceptLanguage'
@@ -69,20 +72,20 @@ paths:
                       supported: [zh-CN, zh-TW, en]
                     branding:
                       name:
-                        default: 客户通 CRM 智能助手
+                        default: 客户通智能助手
                         translations:
-                          en: Customer CRM Assistant
-                          zh-TW: 客戶通 CRM 智慧助手
+                          en: Customer Assistant
+                          zh-TW: 客戶通智慧助手
                       pageTitle:
-                        default: 客户通 CRM
+                        default: 客户通
                         translations:
-                          en: Customer CRM
-                          zh-TW: 客戶通 CRM
+                          en: Customer
+                          zh-TW: 客戶通
                       heroHeadline:
-                        default: 欢迎使用客户通 CRM 智能体
+                        default: 欢迎使用客户通智能体
                         translations:
-                          en: Welcome to Customer CRM Assistant
-                          zh-TW: 歡迎使用客戶通 CRM 智慧助手
+                          en: Welcome to Customer Assistant
+                          zh-TW: 歡迎使用客戶通智慧助手
                       logo:
                         light: /assets/customizer/logo-light.png
                         dark: /assets/customizer/logo-dark.png
@@ -91,29 +94,28 @@ paths:
                         dark: /assets/customizer/favicon-dark.png
                       loginCopy:
                         description:
-                          default: 使用您的 CRM 账号继续
+                          default: 使用您的定制系统账号继续
                           translations:
-                            en: Continue with your CRM account
-                            zh-TW: 使用您的 CRM 帳號繼續
+                            en: Continue with your 定制系统 account
+                            zh-TW: 使用您的定制系统帳號繼續
                         buttonLabel:
-                          default: 使用 CRM 账号登录
+                          default: 使用定制系统账号登录
                           translations:
-                            en: Sign in with CRM account
-                            zh-TW: 使用 CRM 帳號登入
+                            en: Sign in with 定制系统 account
+                            zh-TW: 使用定制系统帳號登入
                     ui:
                       accountEntry: custom
-                      showDshAccountSettings: false
                     sync:
                       intervalSeconds: 300
                     auth:
                       clientId: dsh-customizer-public
                       scopes: [customizer:sync]
-                      authorizationUrl: https://crm.example.com/custom/oauth/authorize
-                      tokenUrl: https://crm.example.com/custom/oauth/token
-                      revocationUrl: https://crm.example.com/custom/oauth/revoke
-                      sessionRevokeUrl: https://crm.example.com/custom/session/revoke
+                      authorizationUrl: https://custom.example.com/custom/oauth/authorize
+                      tokenUrl: https://custom.example.com/custom/oauth/token
+                      revocationUrl: https://custom.example.com/custom/oauth/revoke
+                      sessionRevokeUrl: https://custom.example.com/custom/session/revoke
                     api:
-                      entitlementsUrl: https://crm.example.com/custom/entitlements
+                      entitlementsUrl: https://custom.example.com/custom/entitlements
         '400':
           $ref: '#/components/responses/ApiError'
         '429':
@@ -126,11 +128,11 @@ paths:
     get:
       operationId: authorize
       tags: [OAuth]
-      summary: CRM 登录与授权页
+      summary: 定制系统登录与授权页
       description: |
         浏览器打开的 OAuth 2.0 授权端点。插件只允许使用 authorization_code + PKCE（S256），
         不使用 implicit flow，也不使用 client secret。授权页文案应支持 `ui_locales`，
-        账号和密码只在 CRM 页面内输入。成功或失败后重定向到请求中的精确 redirect_uri。
+        账号和密码只在定制系统页面内输入。成功或失败后重定向到请求中的精确 redirect_uri。
       parameters:
         - name: response_type
           in: query
@@ -270,10 +272,15 @@ paths:
     post:
       operationId: revokeToken
       tags: [OAuth]
-      summary: 撤销单个 access token 或 refresh token
+      summary: 撤销 access token 或 refresh token（refresh 撤销整个授权家族）
       description: |
         遵循 RFC 7009。公共客户端不提交 client secret。对未知或已撤销 token 也返回 200。
-        服务端应在撤销 refresh token 时使同一授权家族失效。
+        token_type_hint 仅为提示，服务端按 token 实际类型处理：
+        - 撤销 refresh token：立即撤销该 token 所属整个授权家族，包括全部 refresh/access token、
+          MCP token 及其他 CRM 派生凭据，家族置为不可恢复的撤销状态；
+        - 撤销 access token：仅撤销该 access token，不撤销同家族的 refresh 或 MCP 凭据。
+        部署级官方模型 API Key 不随 CRM 会话撤销。
+        该接口不代表退出登录；完整退出调用 auth.sessionRevokeUrl。
       requestBody:
         required: true
         content:
@@ -299,13 +306,14 @@ paths:
       description: |
         这是退出登录接口。DSH Host 在用户点击退出登录时调用 auth.sessionRevokeUrl
         （单 token 撤销端点 auth.revocationUrl 不能替代）。服务端必须撤销该授权的 access token、
-        refresh token、模型 API token、MCP token 及其他由本次授权派生给 DSH Customizer 的凭据。
+        refresh token、MCP token 及其他由本次授权派生给 DSH Customizer 的 CRM 凭据。
+        部署级官方模型 API Key 不随会话吊销。
         调用必须幂等；token 已过期或已撤销时返回 401，客户端仍会完成本地清理。
       security:
         - bearerAuth: []
       responses:
         '204':
-          description: 会话及其派生凭据已撤销。
+          description: 会话及 CRM 派生凭据已撤销（不包含部署级官方模型 API Key）。
         '401':
           $ref: '#/components/responses/ApiError'
         '429':
@@ -320,7 +328,7 @@ paths:
       tags: [Entitlements]
       summary: 获取当前员工的模型、MCP、技能与资料快照
       description: |
-        使用 CRM 会话 access token。返回完整快照；模型或 MCP 不适用时使用 null 或空数组。
+        使用定制系统会话 access token。返回完整快照；模型或 MCP 不适用时使用 null 或空数组。
         只有员工权限、模型配置、token 或技能发生变化时才必须递增 revision。
         成功响应必须包含 Cache-Control: no-store。
       security:
@@ -349,34 +357,33 @@ paths:
                       displayName: 王小明
                       contact: wang@example.com
                     model:
-                      provider: customer-crm
+                      provider: customer-system
                       displayName:
                         default: 客户通模型
                         translations:
-                          en: Customer CRM model
+                          en: Customer model
                       protocol: openai-completions
                       baseUrl: https://model.example.com/v1
                       token: '{model-api-token}'
                       expiresAt: '2027-01-25T00:00:00Z'
-                      defaultModel: crm-chat
+                      defaultModel: system-chat
                       models:
-                        - id: crm-chat
+                        - id: system-chat
                           displayName:
                             default: 客户通对话
                             translations:
-                              en: Customer CRM chat
+                              en: Customer chat
                           contextWindow: 128000
                           maxTokens: 8192
                     mcpServers:
-                      - id: crm-readonly
+                      - id: system-tools
                         displayName:
-                          default: CRM 只读工具
+                          default: 定制系统工具
                           translations:
-                            en: CRM read-only tools
+                            en: 定制系统 tools
                         url: https://mcp.example.com/customizer
                         token: '{mcp-token}'
                         expiresAt: '2027-01-25T00:00:00Z'
-                        readOnly: true
                     skills:
                       - name: customer-follow-up
                         version: 1.2.0
@@ -391,7 +398,7 @@ paths:
                         content: |
                           # 客户跟进
 
-                          根据当前账号可见的 CRM 数据输出续约风险、下一步动作和待确认事项。
+                          根据当前账号可见的定制系统数据输出续约风险、下一步动作和待确认事项。
                         resources:
                           - path: references/checklist.md
                             mediaType: text/markdown
@@ -413,7 +420,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: opaque
-      description: CRM 会话 access token；只通过 Authorization 请求头发送。
+      description: 定制系统会话 access token；只通过 Authorization 请求头发送。
 
   parameters:
     AcceptLanguage:
@@ -504,6 +511,22 @@ components:
       maxLength: 2048
       description: 绝对 HTTPS URL；本地回环开发地址允许 HTTP。必须满足契约 2.3 的同源或可信白名单约束。
 
+    BootstrapEndpointUrl:
+      type: string
+      format: uri-reference
+      minLength: 1
+      maxLength: 2048
+      description: |
+        绝对 HTTPS URL，或以 `/` 开头并解析到 serviceUrl 原点的根相对 URL；本地回环开发地址允许 HTTP。
+        解析后必须满足契约 2.3 的同源或可信白名单约束；`//host/...` 协议相对地址不接受。
+
+    ModelBaseUrl:
+      type: string
+      format: uri
+      minLength: 1
+      maxLength: 2048
+      description: 官方模型 API 的绝对 HTTPS URL；本地回环开发地址允许 HTTP。允许跨源，不要求同源或 trustedOrigins；不得包含用户信息、查询参数或锚点。
+
     ImageSet:
       type: object
       description: |
@@ -549,24 +572,27 @@ components:
     UiConfig:
       type: object
       description: |
-        部署级账号界面显示配置。字段缺省时按默认值处理，缺省组合保持 DSH 原生账号入口与官方
-        「账号与余额」设置；只做界面显隐，不改变 DSH 登录、凭证、余额或模型路由逻辑。
+        部署级账号界面模式。ui.accountEntry 同时决定左下角账号入口与 Settings 中显示哪套账号项：
+        custom 使用定制系统账号界面并隐藏 DSH 官方账号设置；dsh（缺省）保留 DSH 原生账号入口与
+        设置页。只做界面显隐，不改变 DSH 登录、凭证、余额或模型路由逻辑。
       properties:
         accountEntry:
           type: string
           enum: [custom, dsh]
           default: dsh
           description: |
-            DSH 左下角账号入口来源。custom：插件占用该位置，显示 CRM 账号入口（未登录 CRM 时
-            为 CRM 登录入口，登录后为当前 CRM 显示名和插件 CRM 账号页入口），不显示 DSH 官方账号；
-            dsh：保留 DSH 原生账号入口（缺省）。两种模式下插件 CRM 账号页均可从 Settings 进入。
+            账号界面模式。custom：插件接管 DSH 左下角账号位置，显示定制系统账号入口（未登录定制系统时
+            为定制系统登录入口，登录后为当前定制系统显示名和插件定制系统账号页入口），不显示 DSH 官方账号；
+            Settings 隐藏官方「账号与余额」，插件「账号」项仅在定制系统账号已登录时显示，未登录时隐藏。
+            dsh（缺省）：保留 DSH 原生左下角账号入口与官方「账号与余额」（按 DSH 自身登录状态显示），
+            不显示插件定制系统账号项。两个位置始终按同一模式二选一显示。
+            手动配置模式下 custom 仅在登录与同步配置全部填写且合法时可选；否则配置页禁用该选项并拒绝保存。
         showDshAccountSettings:
           type: boolean
-          default: true
+          deprecated: true
           description: |
-            是否显示 DSH Settings 中的官方「账号与余额」页面（settings.section 的 account 分区）。
-            true 保持显示（缺省），false 仅隐藏该设置页入口和页面。隐藏不会注销 DSH 账号、删除
-            凭证、停用 API Key 或改变 DSH 其他登录流程。与 accountEntry 相互独立。
+            已废弃，仅为 v1 兼容保留：客户端仍接受该字段但忽略其取值，不影响任何界面。
+            请停止发送并使用 ui.accountEntry 统一决定账号界面模式。
 
     SyncConfig:
       type: object
@@ -595,20 +621,20 @@ components:
             minLength: 1
           description: 插件发起授权时附带的 scope 列表；可为空数组。
         authorizationUrl:
-          $ref: '#/components/schemas/EndpointUrl'
+          $ref: '#/components/schemas/BootstrapEndpointUrl'
         tokenUrl:
-          $ref: '#/components/schemas/EndpointUrl'
+          $ref: '#/components/schemas/BootstrapEndpointUrl'
         revocationUrl:
-          $ref: '#/components/schemas/EndpointUrl'
+          $ref: '#/components/schemas/BootstrapEndpointUrl'
         sessionRevokeUrl:
-          $ref: '#/components/schemas/EndpointUrl'
+          $ref: '#/components/schemas/BootstrapEndpointUrl'
 
     ApiConfig:
       type: object
       required: [entitlementsUrl]
       properties:
         entitlementsUrl:
-          $ref: '#/components/schemas/EndpointUrl'
+          $ref: '#/components/schemas/BootstrapEndpointUrl'
 
     LocaleConfig:
       type: object
@@ -791,7 +817,7 @@ components:
           type: string
           minLength: 1
           maxLength: 200
-          description: 员工姓名或 CRM 显示名称，不是本地化字段。
+          description: 员工姓名或定制系统显示名称，不是本地化字段。
         avatarUrl:
           $ref: '#/components/schemas/UrlReference'
         contact:
@@ -820,7 +846,9 @@ components:
       type: object
       description: |
         该员工的模型接入配置。没有模型权限时顶层 model 必须为 null。
-        token 只出现在这里，不得写入 URL、日志或浏览器 store。defaultModel 必须在 models 中。
+        模型 API Key 只出现在这里，不得写入 URL、日志或浏览器 store。defaultModel 必须在 models 中。
+        baseUrl/token 为定制系统后台配置的官方模型 API 地址与 API Key；DSH 直连官方接口，
+        不经过定制系统模型网关。Key 可为部署级共享或按员工配置（不要求按员工唯一）；退出登录不能吊销官方 API Key。
       required: [provider, protocol, baseUrl, token, defaultModel, models]
       properties:
         provider:
@@ -834,16 +862,16 @@ components:
           enum: [openai-completions]
           description: v1 固定为 openai-completions（OpenAI Chat Completions 兼容协议）。其他协议不在 v1 范围；未知 protocol 只禁用模型并显示不支持，不阻断登录、不切换 provider。
         baseUrl:
-          $ref: '#/components/schemas/EndpointUrl'
+          $ref: '#/components/schemas/ModelBaseUrl'
         token:
           type: string
           minLength: 1
           maxLength: 4096
-          description: 模型 API token；只在 Host 凭证存储中使用，Host 不写入日志。
+          description: 官方模型 API Key（可为部署级共享或按员工配置的凭据）；只在 Host 凭证存储中使用，Host 不写入日志。
         expiresAt:
           type: string
           format: date-time
-          description: 可选的 token 到期时间（RFC 3339 UTC）；缺失视为服务端未声明。
+          description: 可选的官方模型 API Key 到期时间（RFC 3339 UTC）；缺失视为服务端未声明，不表示永不过期。
         defaultModel:
           type: string
           minLength: 1
@@ -859,12 +887,13 @@ components:
     McpServerConfig:
       type: object
       description: |
-        当前授权员工账号绑定的一个只读 MCP 服务。OAuth 授权完成后自动使用，不需要员工再填写
+        当前授权员工账号拥有的一个 MCP 服务。OAuth 授权完成后自动使用，不需要员工再填写
         MCP URL/token 或二次登录。url 必须是 HTTPS 的 MCP Streamable HTTP 端点，token 是
-        该员工与本次授权家族专用的账号级只读凭据（不得是部署共享/管理员 token），仅由 Host 使用。
-        服务端必须按账号权限裁剪 tools/resources，并拒绝任何写操作，不能只靠插件隐藏工具。
-        当前 DSH 支持只读 tools 与 resources；MCP prompt 模板不在 v1 范围。
-      required: [id, url, token, expiresAt, readOnly]
+        该员工与本次授权家族专用的账号级凭据（不得是部署共享/管理员 token），仅由 Host 使用。
+        不限定是否只读：服务端按该员工权限裁剪 tools/resources 并强制执行数据与写操作权限，
+        既可以提供只读工具，也可以提供写入工具；不能只靠插件过滤或隐藏工具。
+        当前 DSH 支持 MCP tools 与 resources；MCP prompt 模板不在 v1 范围。
+      required: [id, url, token, expiresAt]
       properties:
         id:
           type: string
@@ -878,12 +907,10 @@ components:
           type: string
           minLength: 1
           maxLength: 4096
-          description: 账号级只读 MCP token，绑定当前员工与授权家族，不得跨账号共享。
+          description: 账号级 MCP token，绑定当前员工与授权家族，不得跨账号共享。
         expiresAt:
           type: string
           format: date-time
-        readOnly:
-          const: true
 
     SkillResource:
       type: object
@@ -958,7 +985,7 @@ components:
         revision:
           type: integer
           minimum: 1
-          description: 按员工单调递增；token、模型、MCP、技能或资料任何变化都必须递增。
+          description: 按员工单调递增；模型配置/API Key 轮换、MCP token、技能或资料任何变化都必须递增。
         user:
           $ref: '#/components/schemas/UserProfile'
         model:
@@ -969,7 +996,7 @@ components:
         mcpServers:
           type: array
           maxItems: 8
-          description: 当前授权账号可用的只读 MCP 服务；OAuth 完成后自动启用，不要求二次登录。没有时为 []。
+          description: 当前授权用户拥有的 MCP 服务（不限定只读）；OAuth 完成后自动启用，不要求二次登录。没有时为 []。
           items:
             $ref: '#/components/schemas/McpServerConfig'
         skills:

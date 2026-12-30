@@ -1,6 +1,6 @@
 # 发布与插件市场上架说明
 
-本文件是发布操作手册。0.1.0 与 0.1.1 已发布到 npm 与 GitHub；从 0.1.2 起使用 GitHub Actions Trusted Publishing 自动发布。`dshmarket` 目录条目已提交 awesome-dsh-plugin（PR #27656），等待上游审核合并。
+本文件是发布操作手册。0.1.0、0.1.1 与 0.1.2 已发布到 npm 与 GitHub；从 0.1.2 起使用 GitHub Actions Trusted Publishing 自动发布。`dshmarket` 目录条目已提交 awesome-dsh-plugin（PR #27656），等待上游审核合并。
 
 ## 1. 发布前确认
 
@@ -66,13 +66,13 @@ npm publish --access public --registry=https://registry.npmjs.org/
 pnpm run docs:check
 ```
 
-该命令检查三个 JSON/Markdown 资源的 HTTP 可达性，并确认指南正文包含当前版本的契约和 OpenAPI 链接。若 jsDelivr 缓存未刷新，可访问 `https://purge.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/` 后重试。
+该命令检查三个 JSON/Markdown 资源的 HTTP 可达性，并确认指南正文包含当前版本的契约和 OpenAPI 链接。若 jsDelivr 缓存未刷新，可访问 `https://purge.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/` 后重试。
 
 4. 检查公开地址可直接读取：
 
-- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
-- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/docs/server-api-contract.md`
-- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/docs/server-api-openapi.yaml`
+- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
+- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/docs/server-api-contract.md`
+- `https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/docs/server-api-openapi.yaml`
 
 ## 5. 插件市场索引
 
@@ -85,10 +85,10 @@ https://raw.githubusercontent.com/laraveladmin-cn/dsh-customizer/main/market/ind
 或 jsDelivr：
 
 ```text
-https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/market/index.json
+https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/market/index.json
 ```
 
-索引中的标题、描述和标签用于搜索 `DSH Customizer`、`dsh-customizer`、CRM、branding、i18n 等关键词。提交索引后确认 19 种语言标题/描述可见，图标可加载；页面中的 `meta.detail` 指向对应语言详情文档。
+索引中的标题、描述和标签用于搜索 `DSH Customizer`、`dsh-customizer`、定制系统、branding、i18n 等关键词。提交索引后确认 19 种语言标题/描述可见，图标可加载；页面中的 `meta.detail` 指向对应语言详情文档。
 
 DSH 自带的“发现”支持通过“添加索引源”直接填上面的 URL。已安装的 `dshmarket` 只读取 awesome-dsh-plugin 合并后的目录，不能添加自定义索引源；提交时向 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 添加 `data/plugins/laraveladmin-cn__dsh-customizer.yml`（内容见 `market/awesome-dsh-plugin-entry.yml`）。上游要求仓库创建满 1 天，并由上游自动检查与维护者合并；`dshmarket` 会随后自动同步。
 

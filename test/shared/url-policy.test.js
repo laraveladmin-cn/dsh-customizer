@@ -23,10 +23,10 @@ test('serviceUrl requires HTTPS or loopback HTTP and forbids credentials/query/f
 
 test('manual URLs may be empty and accept absolute HTTPS', () => {
   assert.equal(validateManualUrl('').ok, true)
-  assert.equal(validateManualUrl('https://crm.example.com/a').ok, true)
+  assert.equal(validateManualUrl('https://custom.example.com/a').ok, true)
   assert.equal(validateManualUrl('http://localhost:8080/a').ok, true)
-  assert.equal(validateManualUrl('http://crm.example.com/a').code, 'URL_HTTPS_REQUIRED')
-  assert.equal(validateManualUrl('https://u:p@crm.example.com/a').code, 'URL_CREDENTIALS')
+  assert.equal(validateManualUrl('http://custom.example.com/a').code, 'URL_HTTPS_REQUIRED')
+  assert.equal(validateManualUrl('https://u:p@custom.example.com/a').code, 'URL_CREDENTIALS')
 })
 
 test('trusted origins are normalized and endpoints must be same-origin or trusted', () => {
@@ -43,10 +43,30 @@ test('trusted origins are normalized and endpoints must be same-origin or truste
   }).code, 'UNTRUSTED_ORIGIN')
 })
 
+test('server endpoints accept root-relative URLs resolved to the service origin', () => {
+  const resolved = validateTrustedEndpoint('/custom/oauth/token', {
+    serviceUrl: SERVICE_URL,
+    allowRootRelative: true,
+  })
+  assert.equal(resolved.ok, true)
+  assert.equal(resolved.url.href, 'https://custom.example.com/custom/oauth/token')
+  assert.equal(validateTrustedEndpoint('/custom/oauth/token', {
+    serviceUrl: SERVICE_URL,
+  }).code, 'URL_INVALID')
+  assert.equal(validateTrustedEndpoint('//evil.example/custom/oauth/token', {
+    serviceUrl: SERVICE_URL,
+    allowRootRelative: true,
+  }).code, 'URL_INVALID')
+  assert.equal(validateTrustedEndpoint('/custom/oauth/token', {
+    serviceUrl: '',
+    allowRootRelative: true,
+  }).code, 'UNTRUSTED_ORIGIN')
+})
+
 test('server image URLs resolve root-relative paths and reject untrusted origins', () => {
   const relative = validateServerImageUrl('/assets/logo.png', { serviceUrl: SERVICE_URL, field: 'branding.logo.light' })
   assert.equal(relative.ok, true)
-  assert.equal(relative.value, 'https://crm.example.com/assets/logo.png')
+  assert.equal(relative.value, 'https://custom.example.com/assets/logo.png')
   const trusted = validateServerImageUrl(`${TRUSTED_ORIGIN}/logo.png`, {
     serviceUrl: SERVICE_URL,
     trustedOrigins: [TRUSTED_ORIGIN],

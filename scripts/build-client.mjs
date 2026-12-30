@@ -19,7 +19,7 @@ const result = await build({
   jsx: 'automatic',
   minify: true,
   legalComments: 'none',
-  external: ['react', 'react/jsx-runtime'],
+  external: ['react', 'react/jsx-runtime', 'react-dom'],
   loader: { '.css': 'text' },
   logLevel: 'info',
 })

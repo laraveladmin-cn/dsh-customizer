@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Customizer",
-    "description": "DeepSeek Harness için CRM dağıtım yapılandırma merkezi: sunucu yönetimli bootstrap veya manuel marka, logo, hesap girişi ve senkronizasyon ayarları; 19 arayüz dili ve herkese açık bir entegrasyon belgesi URL'si.",
+    "description": "DeepSeek Harness için özel sistem dağıtım yapılandırma merkezi: sunucu yönetimli bootstrap veya manuel marka, logo, hesap girişi ve senkronizasyon ayarları; 19 arayüz dili ve herkese açık bir entegrasyon belgesi URL'si.",
     "detail": "docs/DETAIL.tr.md"
   }
 }

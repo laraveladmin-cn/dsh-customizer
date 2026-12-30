@@ -1,6 +1,6 @@
 # DSH Customizer
 
-Sesuaikan DeepSeek Harness dengan branding CRM dan konfigurasi deployment: kelola konfigurasi yang dikelola server atau setelan manual lokal melalui halaman setelan plugin, lalu berikan URL dokumen integrasi publik langsung kepada agen server.
+Sesuaikan DeepSeek Harness dengan branding sistem kustom dan konfigurasi deployment: kelola konfigurasi yang dikelola server atau setelan manual lokal melalui halaman setelan plugin, lalu berikan URL dokumen integrasi publik langsung kepada agen server.
 
 [简体中文](DETAIL.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · **Bahasa Indonesia** · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
@@ -18,7 +18,7 @@ Sesuaikan DeepSeek Harness dengan branding CRM dan konfigurasi deployment: kelol
 
 - **Pusat konfigurasi**: satu halaman beralih antara **Konfigurasi server** dan **Setelan manual**, dengan status terpilih yang jelas, penanda geser, dan transisi pudar konten.
 - **Konfigurasi server**: masukkan URL bootstrap lengkap, validasi dan lihat pratinjaunya, lalu terapkan. Kegagalan menggunakan kode kesalahan terlokalisasi yang stabil.
-- **Setelan manual**: nama merek, judul halaman, logo/favicon, entri akun, visibilitas pengaturan akun resmi, interval sinkronisasi, teks login, dan endpoint OAuth/sinkronisasi. Nama pengguna, kata sandi, dan token model/MCP tidak pernah dimasukkan di sini.
+- **Setelan manual**: nama merek, judul halaman, judul sesi baru, logo/favicon, mode antarmuka akun (akun asli DSH atau akun sistem kustom; memilih akun sistem kustom memerlukan setelan login/sinkronisasi yang lengkap dan valid), interval sinkronisasi, dan endpoint OAuth/entitlements opsional. Setelan login boleh kosong jika hanya menerapkan merek dan antarmuka.
 - **Gambar lokal**: Host memvalidasi logo PNG/JPEG/WebP dan favicon PNG/ICO/SVG statis, menyimpannya berdasarkan alamat konten di direktori data plugin, dan konfigurasi hanya menyimpan referensi terkelola atau URL HTTPS.
 - **Dokumentasi integrasi publik**: satu URL “Dokumentasi integrasi server” publik dengan tindakan salin dan buka. Dokumen itu menautkan ke kontrak lengkap dan OpenAPI; halaman tidak menyalin isi prompt atau jalur relatif lokal.
 - **Tema, bahasa, dan animasi**: mengikuti tema dan locale DSH, mendukung 19 bahasa (termasuk RTL Arab) dan preferensi reduced-motion.
@@ -38,9 +38,9 @@ Bagian “Dokumentasi integrasi server” menampilkan URL panduan publik yang be
 
 Locale yang didukung: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Sebagian locale sudah terpasang di DSH dan sisanya disediakan oleh paket bahasa DSH; plugin mendaftarkan setiap kamus. Plugin tidak memiliki pemilih tema atau bahasa sendiri.
 
-## Cakupan saat ini (0.1.x)
+## Cakupan saat ini
 
-Rilis ini mengimplementasikan pusat konfigurasi, validasi/pratinjau bootstrap server, pengaturan manual, gambar lokal, URL dokumen publik, entri dukungan, dan antarmuka 19 bahasa. **Belum diimplementasikan**: login OAuth + PKCE dan kredensial, sinkronisasi entitlements, perutean model, pemasangan MCP, pengiriman skill, dan penerapan visibilitas UI akun. Rilis berikutnya akan menggunakan konfigurasi yang sama untuk kemampuan tersebut. Branding antarmuka utama DSH kini diterapkan: logo dan nama sidebar serta ikon layar sesi baru mengikuti konfigurasi aktif; menghapus konfigurasi memulihkan merek resmi DSH.
+Lihat `CHANGELOG.md` di akar repositori untuk fitur terbaru yang diimplementasikan, catatan kompatibilitas, dan status verifikasi. Permukaan akun kini dipilih oleh satu mode akun, bukan sakelar pengaturan akun terpisah.
 
 ## Data dan izin
 

@@ -275,7 +275,7 @@ const I18N = {
     "scenario.group.warning": "警告",
     "scenario.group.error": "配置错误",
     "scenario.group.network": "网络 / 响应错误",
-    "scenario.success.title": "正常配置 · 定制 CRM 账号",
+    "scenario.success.title": "正常配置 · 定制系统账号",
     "scenario.dsh.title": "正常配置 · DSH 原生账号",
     "scenario.update.title": "服务端配置有更新",
     "scenario.logo-warning.title": "Logo 加载失败（可继续）",
@@ -323,9 +323,9 @@ const I18N = {
     "guide.item2": "手动设置可以先只保存品牌和界面；登录与同步接口全部填写后才启用登录。",
     "guide.item3": "Logo 支持 HTTPS 地址或本机图片（PNG/JPEG/WebP，≤512 KiB，长边 ≤2048 px，宽高比 1:4–4:1）；Favicon 支持 PNG/ICO/静态 SVG。",
     "guide.item4": "本机图片由 Host 校验并保存为受管素材，不自动扫描本机目录，也不发送到第三方；替换或移除时会清理。Demo 只做当前页面预览，实际插件会持久化。",
-    "guide.item5": "左下角账号入口和官方「账号与余额」设置只控制界面显示，不改变 DSH 账号逻辑。",
+    "guide.item5": "左下角账号入口决定账号界面使用 DSH 原生还是定制系统，两者二选一；设置里的账号项未登录时不显示，且不改变 DSH 账号逻辑。",
     "guide.item6": "实际插件页面跟随 DSH 的明暗主题与界面语言；Demo 顶部的主题/语言只用于模拟 DSH 环境。",
-    "server.title": "连接 CRM 定制服务",
+    "server.title": "连接定制系统服务",
     "server.lede": "填写服务端提供的配置引导接口地址。",
     "server.urlLabel": "配置接口地址",
     "server.advanced": "高级设置 · 跨源可信来源（trustedOrigins）",
@@ -342,7 +342,7 @@ const I18N = {
     "manual.title": "手动设置品牌与界面",
     "manual.lede": "没有接口地址时，直接设置品牌、Logo 和界面。",
     "manual.brandLabel": "品牌名称",
-    "manual.brandPlaceholder": "例如：星桥 CRM 智能助手",
+    "manual.brandPlaceholder": "例如：星桥 智能助手",
     "manual.pageTitleLabel": "页面标题",
     "manual.pageTitlePlaceholder": "留空则使用品牌名称",
     "manual.imageSource": "图片地址，或选择本机图片",
@@ -352,22 +352,21 @@ const I18N = {
     "manual.imagePreviewLogoAlt": "已选择的 Logo 预览",
     "manual.imagePreviewFaviconAlt": "已选择的 Favicon 预览",
     "manual.accountEntry": "左下角账号入口",
+    "manual.accountEntryHint": "这一项同时决定左下角入口和设置里的账号项：DSH 原生账号使用 DSH 原界面；定制系统账号使用对接系统，未登录时设置里的账号项不显示。",
     "manual.accountDsh": "DSH 原生账号",
     "manual.accountCustom": "定制系统账号",
-    "manual.settingsLabel": "Settings · 账号与余额",
-    "manual.showDsh": "显示 DSH 官方「账号与余额」页",
     "manual.moreSummary": "更多设置 · 同步周期、登录文案与登录/同步接口（可选）",
     "manual.syncLabel": "同步周期（秒）",
     "manual.syncOptional": "可选，默认 300",
     "manual.loginCopyLabel": "登录页说明文案",
-    "manual.loginCopyPlaceholder": "使用您的 CRM 账号继续",
+    "manual.loginCopyPlaceholder": "使用您的定制系统账号继续",
     "manual.authHead": "登录与同步接口",
     "manual.authAllRequired": "全部填写后才启用登录",
-    "manual.authHint": "不填时只应用品牌和界面；只填一部分仍可保存，但登录会禁用。模型/MCP token 不在这里填写，由 CRM 登录后下发。",
+    "manual.authHint": "不填时只应用品牌和界面；只填一部分仍可保存，但登录会禁用。模型/MCP token 不在这里填写，由定制系统登录后下发。",
     "manual.moreNote": "完整登录需要 Client ID 和 5 个地址；Scopes 可为空。Demo 未展示明暗两套素材与多语言翻译，实际实现按需求支持。",
     "manual.notice.existing": "当前已有手动配置。重新保存后会立即替换；修改登录配置会清理旧会话并需要重新授权。",
     "manual.notice.serverActive": "当前生效的是服务端配置。保存手动配置会切换来源、清除旧会话、模型/MCP/技能和缓存，需要重新授权；两种来源不合并。",
-    "manual.loginMissingTitle": "CRM 登录入口已禁用",
+    "manual.loginMissingTitle": "定制系统登录入口已禁用",
     "manual.loginMissing": "登录/同步接口缺少：{fields}。补齐并保存后才会启用；当前只应用了品牌与界面。",
     "manual.loginNotConfigured": "尚未填写登录接口，当前只应用品牌和界面；点击「补齐登录接口」可补填。",
     "manual.switchedTitle": "已从服务端配置切换为手动配置",
@@ -388,14 +387,12 @@ const I18N = {
     "summary.pageTitlePrefix": "页面标题：",
     "summary.manualLanguage": "默认文案（Demo 未设多语言）",
     "summary.accountEntry": "左下角账号入口",
-    "summary.accountCustom": "定制 CRM 账号",
+    "summary.accountCustom": "定制系统账号",
     "summary.accountDsh": "DSH 原生账号",
     "summary.accountSettings": "Settings · 账号与余额",
-    "summary.show": "显示",
-    "summary.hide": "隐藏",
     "summary.syncInterval": "同步周期",
     "summary.seconds": "{n} 秒",
-    "summary.crmLogin": "CRM 登录",
+    "summary.accountLogin": "定制系统登录",
     "summary.source": "配置来源",
     "summary.sourceServer": "契约 {contract} · revision {revision}",
     "summary.sourceManual": "手动配置",
@@ -407,7 +404,7 @@ const I18N = {
     "applied.serverLede": "契约 {contract} · revision {revision} · {time} 应用。",
     "applied.manualTitle": "手动配置已生效",
     "applied.manualLede": "{time} 保存 · {status}。",
-    "applied.manualLoginEnabled": "CRM 登录与同步已启用",
+    "applied.manualLoginEnabled": "定制系统登录与同步已启用",
     "applied.manualBrandOnly": "仅品牌与界面生效",
     "confirm.remove": "移除会清除当前插件部署配置、插件凭证、模型/MCP/技能和缓存；DSH 原生账号与设置不受影响。确认移除？",
     "refresh.failedTitle": "刷新失败，继续使用上次成功配置",
@@ -460,7 +457,7 @@ const I18N = {
     "warning.logo.title": "Logo 无法加载",
     "warning.logo.detail": "已回退显示品牌名，不影响配置应用。",
     "error.urlRequired": "请填写部署配置引导地址。",
-    "error.urlFormat": "请输入完整的 URL，例如 https://crm.example.com/custom/bootstrap。",
+    "error.urlFormat": "请输入完整的 URL，例如 https://custom.example.com/custom/bootstrap。",
     "error.urlHttps": "生产地址必须使用 HTTPS；只有本机回环开发地址可用 HTTP。",
     "error.urlCredentials": "地址中不能包含用户名或密码。",
     "error.urlQuery": "地址不能带 query 或 fragment。",
@@ -470,6 +467,7 @@ const I18N = {
     "error.syncInteger": "同步周期需为 60–86400 的整数秒。",
     "error.syncRange": "同步周期需在 60–86400 秒之间。",
     "error.accountEntry": "请选择左下角账号入口。",
+    "ACCOUNT_ENTRY_LOGIN_REQUIRED": "请先完整填写登录与同步配置，再选择「定制系统账号」。" ,
     "error.manualUrlFormat": "请输入完整的 URL（以 https:// 开头）。",
     "error.manualUrlHttps": "必须使用 HTTPS；只有本机回环开发地址可以使用 HTTP。",
     "error.manualUrlCredentials": "地址中不能包含用户名或密码。",
@@ -498,7 +496,7 @@ const I18N = {
     "scenario.group.warning": "警告",
     "scenario.group.error": "配置錯誤",
     "scenario.group.network": "網路 / 響應錯誤",
-    "scenario.success.title": "正常配置 · 定製 CRM 帳號",
+    "scenario.success.title": "正常配置 · 自訂系統帳號",
     "scenario.dsh.title": "正常配置 · DSH 原生帳號",
     "scenario.update.title": "服務端配置有更新",
     "scenario.logo-warning.title": "Logo 載入失敗（可繼續）",
@@ -546,9 +544,9 @@ const I18N = {
     "guide.item2": "手動設定可以先只儲存品牌和介面；登入與同步介面全部填寫後才啟用登入。",
     "guide.item3": "Logo 支援 HTTPS 地址或本機圖片（PNG/JPEG/WebP，≤512 KiB，長邊 ≤2048 px，寬高比 1:4–4:1）；Favicon 支援 PNG/ICO/靜態 SVG。",
     "guide.item4": "本機圖片由 Host 校驗並儲存為受管素材，不自動掃描本機目錄，也不傳送到第三方；替換或移除時會清理。Demo 只做當前頁面預覽，實際外掛會持久化。",
-    "guide.item5": "左下角帳號入口和官方「帳號與餘額」設定只控制介面顯示，不改變 DSH 帳號邏輯。",
+    "guide.item5": "左下角帳號入口決定帳號介面使用 DSH 原生還是自訂系統，兩者二選一；設定中的帳號項目未登入時不顯示，且不改變 DSH 帳號邏輯。",
     "guide.item6": "實際外掛頁面跟隨 DSH 的明暗主題與介面語言；Demo 頂部的主題/語言只用於模擬 DSH 環境。",
-    "server.title": "連線 CRM 定製服務",
+    "server.title": "連線自訂系統服務",
     "server.lede": "填寫服務端提供的配置引導介面地址。",
     "server.urlLabel": "配置介面地址",
     "server.advanced": "高階設定 · 跨源可信來源（trustedOrigins）",
@@ -565,7 +563,7 @@ const I18N = {
     "manual.title": "手動設定品牌與介面",
     "manual.lede": "沒有介面地址時，直接設定品牌、Logo 和介面。",
     "manual.brandLabel": "品牌名稱",
-    "manual.brandPlaceholder": "例如：星橋 CRM 智慧助手",
+    "manual.brandPlaceholder": "例如：星橋 智慧助手",
     "manual.pageTitleLabel": "頁面標題",
     "manual.pageTitlePlaceholder": "留空則使用品牌名稱",
     "manual.imageSource": "圖片地址，或選擇本機圖片",
@@ -575,22 +573,21 @@ const I18N = {
     "manual.imagePreviewLogoAlt": "已選擇的 Logo 預覽",
     "manual.imagePreviewFaviconAlt": "已選擇的 Favicon 預覽",
     "manual.accountEntry": "左下角帳號入口",
+    "manual.accountEntryHint": "此項目同時決定左下角入口與設定中的帳號項目：DSH 原生帳號使用 DSH 原介面；自訂系統帳號使用對接系統，未登入時設定中的帳號項目不顯示。",
     "manual.accountDsh": "DSH 原生帳號",
     "manual.accountCustom": "定製系統帳號",
-    "manual.settingsLabel": "Settings · 帳號與餘額",
-    "manual.showDsh": "顯示 DSH 官方「帳號與餘額」頁",
     "manual.moreSummary": "更多設定 · 同步週期、登入文案與登入/同步介面（可選）",
     "manual.syncLabel": "同步週期（秒）",
     "manual.syncOptional": "可選，預設 300",
     "manual.loginCopyLabel": "登入頁說明文案",
-    "manual.loginCopyPlaceholder": "使用您的 CRM 帳號繼續",
+    "manual.loginCopyPlaceholder": "使用您的自訂系統帳號繼續",
     "manual.authHead": "登入與同步介面",
     "manual.authAllRequired": "全部填寫後才啟用登入",
-    "manual.authHint": "不填時只應用品牌和介面；只填一部分仍可儲存，但登入會禁用。模型/MCP token 不在這裡填寫，由 CRM 登入後下發。",
+    "manual.authHint": "不填時只應用品牌和介面；只填一部分仍可儲存，但登入會禁用。模型/MCP token 不在這裡填寫，由自訂系統登入後下發。",
     "manual.moreNote": "完整登入需要 Client ID 和 5 個地址；Scopes 可為空。Demo 未展示明暗兩套素材與多語言翻譯，實際實現按需求支援。",
     "manual.notice.existing": "當前已有手動配置。重新儲存後會立即替換；修改登入配置會清理舊會話並需要重新授權。",
     "manual.notice.serverActive": "當前生效的是服務端配置。儲存手動配置會切換來源、清除舊會話、模型/MCP/技能和快取，需要重新授權；兩種來源不合並。",
-    "manual.loginMissingTitle": "CRM 登入入口已禁用",
+    "manual.loginMissingTitle": "自訂系統登入入口已禁用",
     "manual.loginMissing": "登入/同步介面缺少：{fields}。補齊並儲存後才會啟用；當前只應用了品牌與介面。",
     "manual.loginNotConfigured": "尚未填寫登入介面，當前只應用品牌和介面；點選「補齊登入介面」可補填。",
     "manual.switchedTitle": "已從服務端配置切換為手動配置",
@@ -611,14 +608,12 @@ const I18N = {
     "summary.pageTitlePrefix": "頁面標題：",
     "summary.manualLanguage": "預設文案（Demo 未設多語言）",
     "summary.accountEntry": "左下角帳號入口",
-    "summary.accountCustom": "定製 CRM 帳號",
+    "summary.accountCustom": "自訂系統帳號",
     "summary.accountDsh": "DSH 原生帳號",
     "summary.accountSettings": "Settings · 帳號與餘額",
-    "summary.show": "顯示",
-    "summary.hide": "隱藏",
     "summary.syncInterval": "同步週期",
     "summary.seconds": "{n} 秒",
-    "summary.crmLogin": "CRM 登入",
+    "summary.accountLogin": "自訂系統登入",
     "summary.source": "配置來源",
     "summary.sourceServer": "契約 {contract} · revision {revision}",
     "summary.sourceManual": "手動配置",
@@ -630,7 +625,7 @@ const I18N = {
     "applied.serverLede": "契約 {contract} · revision {revision} · {time} 應用。",
     "applied.manualTitle": "手動配置已生效",
     "applied.manualLede": "{time} 儲存 · {status}。",
-    "applied.manualLoginEnabled": "CRM 登入與同步已啟用",
+    "applied.manualLoginEnabled": "自訂系統登入與同步已啟用",
     "applied.manualBrandOnly": "僅品牌與介面生效",
     "confirm.remove": "移除會清除當前外掛部署配置、外掛憑證、模型/MCP/技能和快取；DSH 原生帳號與設定不受影響。確認移除？",
     "refresh.failedTitle": "重新整理失敗，繼續使用上次成功配置",
@@ -683,7 +678,7 @@ const I18N = {
     "warning.logo.title": "Logo 無法載入",
     "warning.logo.detail": "已回退顯示品牌名，不影響配置應用。",
     "error.urlRequired": "請填寫部署配置引導地址。",
-    "error.urlFormat": "請輸入完整的 URL，例如 https://crm.example.com/custom/bootstrap。",
+    "error.urlFormat": "請輸入完整的 URL，例如 https://custom.example.com/custom/bootstrap。",
     "error.urlHttps": "生產地址必須使用 HTTPS；只有本機迴環開發地址可用 HTTP。",
     "error.urlCredentials": "地址中不能包含使用者名稱或密碼。",
     "error.urlQuery": "地址不能帶 query 或 fragment。",
@@ -693,6 +688,7 @@ const I18N = {
     "error.syncInteger": "同步週期需為 60–86400 的整數秒。",
     "error.syncRange": "同步週期需在 60–86400 秒之間。",
     "error.accountEntry": "請選擇左下角帳號入口。",
+    "ACCOUNT_ENTRY_LOGIN_REQUIRED": "請先完整填寫登入與同步設定，再選擇「自訂系統帳號」。" ,
     "error.manualUrlFormat": "請輸入完整的 URL（以 https:// 開頭）。",
     "error.manualUrlHttps": "必須使用 HTTPS；只有本機迴環開發地址可以使用 HTTP。",
     "error.manualUrlCredentials": "地址中不能包含使用者名稱或密碼。",
@@ -721,7 +717,7 @@ const I18N = {
     "scenario.group.warning": "Warning",
     "scenario.group.error": "Configuration errors",
     "scenario.group.network": "Network / response errors",
-    "scenario.success.title": "Custom CRM account",
+    "scenario.success.title": "Custom system account",
     "scenario.dsh.title": "Native DSH account",
     "scenario.update.title": "Server config updated",
     "scenario.logo-warning.title": "Logo failed (can continue)",
@@ -769,9 +765,9 @@ const I18N = {
     "guide.item2": "Manual setup can save the brand and UI alone; login is enabled only after all login/sync endpoints are filled.",
     "guide.item3": "Logo supports an HTTPS URL or local image (PNG/JPEG/WebP, ≤512 KiB, max side ≤2048 px, aspect ratio 1:4–4:1); Favicon supports PNG/ICO/static SVG.",
     "guide.item4": "Host validates and stores local images as managed assets; it never scans local folders or sends them to third parties, and cleans them on replacement or removal. The demo previews only on this page; the real plugin persists them.",
-    "guide.item5": "The bottom-left account entry and official 'Account & balance' page control UI visibility only and never change DSH account logic.",
+    "guide.item5": "The bottom-left account entry chooses DSH native or the custom system for both account surfaces; Settings account items stay hidden while signed out and DSH account logic never changes.",
     "guide.item6": "The real plugin follows DSH's light/dark theme and UI language; the theme/language controls above only simulate the DSH environment in this demo.",
-    "server.title": "Connect to CRM service",
+    "server.title": "Connect to custom system service",
     "server.lede": "Enter the configuration bootstrap URL provided by your server.",
     "server.urlLabel": "Configuration URL",
     "server.advanced": "Advanced · Trusted origins (trustedOrigins)",
@@ -788,7 +784,7 @@ const I18N = {
     "manual.title": "Brand and UI setup",
     "manual.lede": "No server URL? Set the brand, logo, and interface directly.",
     "manual.brandLabel": "Brand name",
-    "manual.brandPlaceholder": "e.g. Xingqiao CRM Assistant",
+    "manual.brandPlaceholder": "e.g. Xingqiao Assistant",
     "manual.pageTitleLabel": "Page title",
     "manual.pageTitlePlaceholder": "Defaults to the brand name",
     "manual.imageSource": "Image URL or local image",
@@ -798,22 +794,21 @@ const I18N = {
     "manual.imagePreviewLogoAlt": "Selected logo preview",
     "manual.imagePreviewFaviconAlt": "Selected favicon preview",
     "manual.accountEntry": "Bottom-left account entry",
+    "manual.accountEntryHint": "This choice controls both the bottom-left entry and the account item in Settings: DSH native account uses DSH’s own interface; custom system account uses the connected system, and its Settings item is hidden while signed out.",
     "manual.accountDsh": "Native DSH account",
-    "manual.accountCustom": "Custom CRM account",
-    "manual.settingsLabel": "Settings · Account & balance",
-    "manual.showDsh": "Show DSH's official 'Account & balance' page",
+    "manual.accountCustom": "Custom system account",
     "manual.moreSummary": "More · Sync interval, login copy, and login/sync endpoints (optional)",
     "manual.syncLabel": "Sync interval (seconds)",
     "manual.syncOptional": "Optional, default 300",
     "manual.loginCopyLabel": "Login page description",
-    "manual.loginCopyPlaceholder": "Continue with your CRM account",
+    "manual.loginCopyPlaceholder": "Continue with your custom system account",
     "manual.authHead": "Login and sync endpoints",
     "manual.authAllRequired": "All required to enable login",
-    "manual.authHint": "If empty, only brand and UI apply. Partial values can be saved, but login stays disabled. Model/MCP tokens are not entered here; CRM delivers them after sign-in.",
+    "manual.authHint": "If empty, only brand and UI apply. Partial values can be saved, but login stays disabled. Model/MCP tokens are not entered here; custom system delivers them after sign-in.",
     "manual.moreNote": "Login requires Client ID and all five URLs; Scopes may be empty. The demo omits light/dark variants and translations; the actual plugin supports them.",
     "manual.notice.existing": "Manual configuration is active. Saving replaces it immediately; changing login settings clears old sessions and requires sign-in again.",
     "manual.notice.serverActive": "Server configuration is active. Saving manual configuration switches sources and clears old sessions, models/MCP/skills, and cache; sign in again. Sources are not merged.",
-    "manual.loginMissingTitle": "CRM login disabled",
+    "manual.loginMissingTitle": "custom system login disabled",
     "manual.loginMissing": "Missing login/sync fields: {fields}. Fill and save them to enable login; currently only brand and UI apply.",
     "manual.loginNotConfigured": "No login endpoints set. Only brand and UI apply; click 'Complete login setup' to fill them.",
     "manual.switchedTitle": "Switched from server to manual setup",
@@ -834,14 +829,12 @@ const I18N = {
     "summary.pageTitlePrefix": "Page title: ",
     "summary.manualLanguage": "Default text (no translations in demo)",
     "summary.accountEntry": "Bottom-left account",
-    "summary.accountCustom": "Custom CRM account",
+    "summary.accountCustom": "Custom system account",
     "summary.accountDsh": "Native DSH account",
     "summary.accountSettings": "Settings · Account & balance",
-    "summary.show": "Shown",
-    "summary.hide": "Hidden",
     "summary.syncInterval": "Sync interval",
     "summary.seconds": "{n} s",
-    "summary.crmLogin": "CRM login",
+    "summary.accountLogin": "custom system login",
     "summary.source": "Configuration source",
     "summary.sourceServer": "Contract {contract} · revision {revision}",
     "summary.sourceManual": "Manual setup",
@@ -853,7 +846,7 @@ const I18N = {
     "applied.serverLede": "Contract {contract} · revision {revision} · applied at {time}.",
     "applied.manualTitle": "Manual configuration active",
     "applied.manualLede": "Saved at {time} · {status}.",
-    "applied.manualLoginEnabled": "CRM login and sync enabled",
+    "applied.manualLoginEnabled": "custom system login and sync enabled",
     "applied.manualBrandOnly": "Brand and UI only",
     "confirm.remove": "Removing clears the current deployment configuration, plugin credentials, models/MCP/skills, and cache; native DSH accounts and settings are unaffected. Remove?",
     "refresh.failedTitle": "Refresh failed; continuing with the last working configuration",
@@ -906,7 +899,7 @@ const I18N = {
     "warning.logo.title": "Logo failed to load",
     "warning.logo.detail": "The brand name is shown instead; applying the configuration is unaffected.",
     "error.urlRequired": "Enter the deployment bootstrap URL.",
-    "error.urlFormat": "Enter a full URL, e.g. https://crm.example.com/custom/bootstrap.",
+    "error.urlFormat": "Enter a full URL, e.g. https://custom.example.com/custom/bootstrap.",
     "error.urlHttps": "Use HTTPS for production; HTTP is allowed only for loopback development addresses.",
     "error.urlCredentials": "The URL must not include a username or password.",
     "error.urlQuery": "The URL must not include a query or fragment.",
@@ -916,6 +909,7 @@ const I18N = {
     "error.syncInteger": "Sync interval must be a whole number from 60 to 86,400 seconds.",
     "error.syncRange": "Sync interval must be between 60 and 86,400 seconds.",
     "error.accountEntry": "Choose a bottom-left account entry.",
+    "ACCOUNT_ENTRY_LOGIN_REQUIRED": "Complete the login and sync settings before choosing “Custom system account”." ,
     "error.manualUrlFormat": "Enter a full URL starting with https://.",
     "error.manualUrlHttps": "Use HTTPS; HTTP is allowed only for loopback development addresses.",
     "error.manualUrlCredentials": "URLs must not include a username or password.",
@@ -933,7 +927,7 @@ const I18N = {
 (() => {
       'use strict';
 
-      const SAMPLE_URL = 'https://crm.example.com/custom/bootstrap';
+      const SAMPLE_URL = 'https://custom.example.com/custom/bootstrap';
       const TRUSTED_ORIGIN = 'https://auth.partner.example';
 
       const SCENARIOS = [
@@ -951,11 +945,11 @@ const I18N = {
       const SAMPLE_LOGIN = {
         clientId: 'dsh-customizer-public',
         scopes: 'customizer:sync',
-        authorizationUrl: 'https://crm.example.com/custom/oauth/authorize',
-        tokenUrl: 'https://crm.example.com/custom/oauth/token',
-        revocationUrl: 'https://crm.example.com/custom/oauth/revoke',
-        sessionRevokeUrl: 'https://crm.example.com/custom/session/revoke',
-        entitlementsUrl: 'https://crm.example.com/custom/entitlements'
+        authorizationUrl: 'https://custom.example.com/custom/oauth/authorize',
+        tokenUrl: 'https://custom.example.com/custom/oauth/token',
+        revocationUrl: 'https://custom.example.com/custom/oauth/revoke',
+        sessionRevokeUrl: 'https://custom.example.com/custom/session/revoke',
+        entitlementsUrl: 'https://custom.example.com/custom/entitlements'
       };
 
       const LOGIN_FIELDS = [
@@ -975,7 +969,6 @@ const I18N = {
         'manual-logo-url': 'logoUrl',
         'manual-favicon-url': 'faviconUrl',
         'manual-account-entry': 'accountEntry',
-        'manual-show-dsh': 'showDshSettings',
         'manual-sync-interval': 'syncInterval',
         'manual-login-description': 'loginDescription',
         'manual-client-id': 'clientId',
@@ -995,7 +988,7 @@ const I18N = {
         return {
           brandName: '', pageTitle: '', logoUrl: '', faviconUrl: '',
           logoFile: null, faviconFile: null,
-          accountEntry: 'dsh', showDshSettings: true,
+          accountEntry: 'dsh',
           syncInterval: '', loginDescription: '',
           clientId: '', scopes: '',
           authorizationUrl: '', tokenUrl: '', revocationUrl: '',
@@ -1006,14 +999,14 @@ const I18N = {
       function sampleManual() {
         return {
           ...blankManual(),
-          brandName: '星桥 CRM 智能助手',
-          pageTitle: '星桥 CRM',
+          brandName: '星桥 智能助手',
+          pageTitle: '星桥',
           logoUrl: 'https://cdn.example.com/xingqiao/logo.png',
           faviconUrl: 'https://cdn.example.com/xingqiao/favicon.png',
+          ...SAMPLE_LOGIN,
           accountEntry: 'custom',
-          showDshSettings: false,
           syncInterval: '300',
-          loginDescription: '使用您的 CRM 账号继续'
+          loginDescription: '使用您的定制系统账号继续'
         };
       }
 
@@ -1113,23 +1106,23 @@ const I18N = {
           revision: 12,
           locales: { default: 'zh-CN', supported: ['zh-CN', 'zh-TW', 'en'] },
           branding: {
-            name: { default: '星桥 CRM 智能助手', translations: { en: 'Xingqiao CRM Assistant', 'zh-TW': '星橋 CRM 智慧助手' } },
-            pageTitle: { default: '星桥 CRM', translations: { en: 'Xingqiao CRM', 'zh-TW': '星橋 CRM' } },
+            name: { default: '星桥 智能助手', translations: { en: 'Xingqiao Assistant', 'zh-TW': '星橋 智慧助手' } },
+            pageTitle: { default: '星桥', translations: { en: 'Xingqiao', 'zh-TW': '星橋' } },
             logo: { light: '/assets/xingqiao/logo-light.svg', dark: '/assets/xingqiao/logo-dark.svg' },
             favicon: { light: '/assets/xingqiao/favicon-light.png', dark: '/assets/xingqiao/favicon-dark.png' },
-            loginCopy: { description: { default: '使用您的 CRM 账号继续', translations: { en: 'Continue with your CRM account' } } }
+            loginCopy: { description: { default: '使用您的定制系统账号继续', translations: { en: 'Continue with your custom system account' } } }
           },
-          ui: { accountEntry: 'custom', showDshAccountSettings: false },
+          ui: { accountEntry: 'custom' },
           sync: { intervalSeconds: 300 },
           auth: {
             clientId: 'dsh-customizer-public',
             scopes: ['customizer:sync'],
-            authorizationUrl: 'https://crm.example.com/custom/oauth/authorize',
-            tokenUrl: 'https://crm.example.com/custom/oauth/token',
-            revocationUrl: 'https://crm.example.com/custom/oauth/revoke',
-            sessionRevokeUrl: 'https://crm.example.com/custom/session/revoke'
+            authorizationUrl: 'https://custom.example.com/custom/oauth/authorize',
+            tokenUrl: 'https://custom.example.com/custom/oauth/token',
+            revocationUrl: 'https://custom.example.com/custom/oauth/revoke',
+            sessionRevokeUrl: 'https://custom.example.com/custom/session/revoke'
           },
-          api: { entitlementsUrl: 'https://crm.example.com/custom/entitlements' }
+          api: { entitlementsUrl: 'https://custom.example.com/custom/entitlements' }
         };
       }
 
@@ -1151,17 +1144,15 @@ const I18N = {
           const config = clone(base);
           config.revision = 13;
           config.ui.accountEntry = 'dsh';
-          config.ui.showDshAccountSettings = true;
           return { ok: true, scenarioId, config, warnings: [], logoFailed: false };
         }
 
         if (scenarioId === 'update') {
           const config = clone(base);
           config.revision = 14;
-          config.branding.name = { default: '星桥客户成功 CRM', translations: { en: 'Xingqiao Customer Success CRM', 'zh-TW': '星橋客戶成功 CRM' } };
+          config.branding.name = { default: '星桥客户成功定制系统', translations: { en: 'Xingqiao Customer Success custom system', 'zh-TW': '星橋客戶成功自訂系統' } };
           config.branding.pageTitle = { default: '星桥客户成功', translations: { en: 'Xingqiao Customer Success', 'zh-TW': '星橋客戶成功' } };
           config.ui.accountEntry = 'dsh';
-          config.ui.showDshAccountSettings = true;
           return { ok: true, scenarioId, config, warnings: [], logoFailed: false };
         }
 
@@ -1398,6 +1389,8 @@ const I18N = {
         }
         if (manual.accountEntry !== 'custom' && manual.accountEntry !== 'dsh') {
           errors.accountEntry = 'error.accountEntry';
+        } else if (manual.accountEntry === 'custom' && !manualLoginState(manual).complete) {
+          errors.accountEntry = 'ACCOUNT_ENTRY_LOGIN_REQUIRED';
         }
         return errors;
       }
@@ -1405,7 +1398,7 @@ const I18N = {
       function buildManualConfig(manual, login) {
         const config = {
           branding: { name: { default: manual.brandName } },
-          ui: { accountEntry: manual.accountEntry, showDshAccountSettings: Boolean(manual.showDshSettings) },
+          ui: { accountEntry: manual.accountEntry },
           sync: { intervalSeconds: manual.syncInterval ? Number(manual.syncInterval) : 300 }
         };
         if (manual.pageTitle) config.branding.pageTitle = { default: manual.pageTitle };
@@ -1462,7 +1455,6 @@ const I18N = {
         const brandName = localizedValue(config.branding?.name) || t('summary.unnamedBrand');
         const pageTitle = localizedValue(config.branding?.pageTitle) || brandName;
         const custom = config.ui?.accountEntry === 'custom';
-        const showSettings = config.ui?.showDshAccountSettings !== false;
         const isServer = Boolean(config.contractVersion) && config.revision != null;
         const locales = config.locales?.supported || [];
         const language = isServer ? locales.map(esc).join(' / ') : esc(t('summary.manualLanguage'));
@@ -1484,9 +1476,9 @@ const I18N = {
           </div>
           <dl class="facts">
             <div><dt>${esc(t('summary.accountEntry'))}</dt><dd><span class="tag ${custom ? 'custom' : ''}">${esc(custom ? t('summary.accountCustom') : t('summary.accountDsh'))}</span></dd></div>
-            <div><dt>${esc(t('summary.accountSettings'))}</dt><dd><span class="tag ${showSettings ? 'visible' : 'hidden'}">${esc(showSettings ? t('summary.show') : t('summary.hide'))}</span></dd></div>
+            <div><dt>${esc(t('summary.accountSettings'))}</dt><dd><span class="tag ${custom ? 'custom' : ''}">${esc(custom ? t('summary.accountCustom') : t('summary.accountDsh'))}</span></dd></div>
             <div><dt>${esc(t('summary.syncInterval'))}</dt><dd>${esc(t('summary.seconds', { n: config.sync?.intervalSeconds ?? 300 }))}</dd></div>
-            <div><dt>${esc(t('summary.crmLogin'))}</dt><dd>${loginTag}</dd></div>
+            <div><dt>${esc(t('summary.accountLogin'))}</dt><dd>${loginTag}</dd></div>
             <div><dt>${esc(t('summary.source'))}</dt><dd>${sourceTag}</dd></div>
           </dl>
         `;
@@ -1560,7 +1552,7 @@ const I18N = {
             ${guide()}
             <form id="config-form" novalidate>
               <label class="field-label" for="service-url">${esc(t('server.urlLabel'))} <span class="required">${esc(t('common.required'))}</span></label>
-              <input id="service-url" name="serviceUrl" type="url" value="${esc(state.url)}" placeholder="https://crm.example.com/custom/bootstrap" spellcheck="false" autocomplete="url" aria-invalid="${state.fieldError ? 'true' : 'false'}"${state.fieldError ? ' aria-describedby="url-error"' : ''}>
+              <input id="service-url" name="serviceUrl" type="url" value="${esc(state.url)}" placeholder="https://custom.example.com/custom/bootstrap" spellcheck="false" autocomplete="url" aria-invalid="${state.fieldError ? 'true' : 'false'}"${state.fieldError ? ' aria-describedby="url-error"' : ''}>
               ${state.fieldError ? `<div id="url-error" class="field-error" role="alert">${esc(t(state.fieldError))}</div>` : ''}
               <details class="advanced">
                 <summary>${esc(t('server.advanced'))}</summary>
@@ -1592,12 +1584,14 @@ const I18N = {
           ? (applied.source === 'server' ? t('status.currentServer') : t('status.currentManual'))
           : t('status.notConfigured');
         const manual = state.manual;
+        const login = manualLoginState(manual);
+        const accountEntryHint = login.complete ? t('manual.accountEntryHint') : t('ACCOUNT_ENTRY_LOGIN_REQUIRED');
         const authFields = [
-          loginUrlField('authorizationUrl', 'manual-auth-url', 'login.field.authorizationUrl', 'https://crm.example.com/custom/oauth/authorize'),
-          loginUrlField('tokenUrl', 'manual-token-url', 'login.field.tokenUrl', 'https://crm.example.com/custom/oauth/token'),
-          loginUrlField('revocationUrl', 'manual-revocation-url', 'login.field.revocationUrl', 'https://crm.example.com/custom/oauth/revoke'),
-          loginUrlField('sessionRevokeUrl', 'manual-session-revoke-url', 'login.field.sessionRevokeUrl', 'https://crm.example.com/custom/session/revoke'),
-          loginUrlField('entitlementsUrl', 'manual-entitlements-url', 'login.field.entitlementsUrl', 'https://crm.example.com/custom/entitlements')
+          loginUrlField('authorizationUrl', 'manual-auth-url', 'login.field.authorizationUrl', 'https://custom.example.com/custom/oauth/authorize'),
+          loginUrlField('tokenUrl', 'manual-token-url', 'login.field.tokenUrl', 'https://custom.example.com/custom/oauth/token'),
+          loginUrlField('revocationUrl', 'manual-revocation-url', 'login.field.revocationUrl', 'https://custom.example.com/custom/oauth/revoke'),
+          loginUrlField('sessionRevokeUrl', 'manual-session-revoke-url', 'login.field.sessionRevokeUrl', 'https://custom.example.com/custom/session/revoke'),
+          loginUrlField('entitlementsUrl', 'manual-entitlements-url', 'login.field.entitlementsUrl', 'https://custom.example.com/custom/entitlements')
         ].join('');
         $('#app').innerHTML = `
           <section class="card">
@@ -1651,15 +1645,10 @@ const I18N = {
                   <label class="field-label" for="manual-account-entry">${esc(t('manual.accountEntry'))}</label>
                   <select id="manual-account-entry" class="field-select" name="accountEntry">
                     <option value="dsh" ${manual.accountEntry === 'dsh' ? 'selected' : ''}>${esc(t('manual.accountDsh'))}</option>
-                    <option value="custom" ${manual.accountEntry === 'custom' ? 'selected' : ''}>${esc(t('manual.accountCustom'))}</option>
+                    <option value="custom" ${manual.accountEntry === 'custom' ? 'selected' : ''} ${login.complete ? '' : 'disabled'}>${esc(t('manual.accountCustom'))}</option>
                   </select>
-                </div>
-                <div class="field">
-                  <span class="field-label">${esc(t('manual.settingsLabel'))}</span>
-                  <label class="check" for="manual-show-dsh">
-                    <input id="manual-show-dsh" type="checkbox" ${manual.showDshSettings ? 'checked' : ''}>
-                    <span>${esc(t('manual.showDsh'))}</span>
-                  </label>
+                  <div class="hint">${esc(accountEntryHint)}</div>
+                  ${manualError('accountEntry')}
                 </div>
               </div>
               <details class="advanced" id="manual-more" ${state.openMore ? 'open' : ''}>
@@ -2122,7 +2111,6 @@ ${esc(details)}</pre>
           const el = document.getElementById(id);
           return el ? el.value : '';
         };
-        const checkbox = document.getElementById('manual-show-dsh');
         state.manual = {
           brandName: value('manual-brand-name'),
           pageTitle: value('manual-page-title'),
@@ -2131,7 +2119,6 @@ ${esc(details)}</pre>
           logoFile: state.manual.logoFile || null,
           faviconFile: state.manual.faviconFile || null,
           accountEntry: value('manual-account-entry'),
-          showDshSettings: checkbox ? checkbox.checked : true,
           syncInterval: value('manual-sync-interval'),
           loginDescription: value('manual-login-description'),
           clientId: value('manual-client-id'),
@@ -2253,6 +2240,10 @@ ${esc(details)}</pre>
         const key = MANUAL_INPUTS[target.id];
         if (!key) return false;
         state.manual[key] = target.type === 'checkbox' ? target.checked : target.value;
+        if (state.manual.accountEntry === 'custom' && !manualLoginState(state.manual).complete) {
+          state.manual.accountEntry = 'dsh';
+          delete state.manualErrors.accountEntry;
+        }
         if (state.manualErrors[key]) {
           delete state.manualErrors[key];
           target.setAttribute('aria-invalid', 'false');

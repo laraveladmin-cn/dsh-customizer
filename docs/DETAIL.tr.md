@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-DeepSeek Harness'i CRM markası ve dağıtım yapılandırmasıyla özelleştirin: eklenti ayarlar sayfasından sunucu yönetimli veya yerel manuel yapılandırmayı yönetin ve herkese açık entegrasyon belgesi URL'sini doğrudan bir sunucu ajanına verin.
+DeepSeek Harness'i özel sistem markası ve dağıtım yapılandırmasıyla özelleştirin: eklenti ayarlar sayfasından sunucu yönetimli veya yerel manuel yapılandırmayı yönetin ve herkese açık entegrasyon belgesi URL'sini doğrudan bir sunucu ajanına verin.
 
 ## Özellikler
 
 - **Yapılandırma merkezi**: tek bir sayfa **Sunucu yapılandırması** ve **Manuel kurulum** arasında geçiş yapar; net bir seçili durum, kayan gösterge ve içerikte kesişen geçiş bulunur.
 - **Sunucu yapılandırması**: tam bootstrap URL'sini girin, doğrulayıp önizleyin, ardından uygulayın. Hatalar kararlı ve yerelleştirilmiş hata kodları kullanır.
-- **Manuel kurulum**: marka adı, sayfa başlığı, logo/favicon, hesap girişi, resmî hesap ayarlarının görünürlüğü, senkronizasyon aralığı, giriş metni ve OAuth/senkronizasyon uç noktaları. Kullanıcı adları, parolalar ve model/MCP belirteçleri burada asla girilmez.
+- **Manuel kurulum**: marka adı, sayfa başlığı, yeni oturum başlığı, logo/favicon, hesap arayüzü modu (yerel DSH hesabı veya özel sistem hesabı; özel sistem hesabını seçmek için giriş/senkronizasyon ayarlarının eksiksiz ve geçerli olması gerekir), senkronizasyon aralığı ve isteğe bağlı OAuth/entitlements uç noktaları. Yalnızca marka ve arayüz uygulanacaksa giriş ayarları boş bırakılabilir.
 - **Yerel görseller**: Host PNG/JPEG/WebP logoları ve PNG/ICO/statik SVG favicon'ları doğrular, bunları içerik adreslemeli olarak eklenti veri dizininde saklar; yapılandırma yalnızca yönetilen referansları veya HTTPS URL'lerini tutar.
 - **Herkese açık entegrasyon belgeleri**: kopyalama ve açma eylemleriyle tek bir herkese açık “Sunucu entegrasyon belgeleri” URL'si. Bu belge tam sözleşmeye ve OpenAPI'ye bağlantı verir; sayfa istem gövdesini veya yerel göreli yolları kopyalamaz.
 - **Tema, dil ve hareket**: DSH temasını ve dilini izler, 19 dili (Arapça RTL dahil) ve hareketi azaltma tercihini destekler.
@@ -38,9 +38,9 @@ DeepSeek Harness'i CRM markası ve dağıtım yapılandırmasıyla özelleştiri
 
 Desteklenen diller: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Bazı diller DSH'de yerleşiktir, diğerleri DSH dil paketleriyle sağlanır; eklenti tüm sözlükleri kaydeder. Kendi tema veya dil seçicisi yoktur.
 
-## Mevcut kapsam (0.1.x)
+## Mevcut kapsam
 
-Bu sürüm yapılandırma merkezini, sunucu bootstrap doğrulama/önizlemesini, manuel kurulumu, yerel görselleri, herkese açık belge URL'sini, destek girişini ve 19 dilli arayüzü uygular. **Henüz uygulanmadı**: OAuth + PKCE girişi ve kimlik bilgileri, entitlements senkronizasyonu, model yönlendirme, MCP bağlama, beceri dağıtımı, hesap arayüzü görünürlüğünün uygulanması. Sonraki sürümler bu yetenekler için aynı yapılandırmayı kullanacaktır. DSH ana arayüz markalaması artık uygulanıyor: kenar çubuğu logosu ve adı ile yeni oturum ekranı simgesi etkin yapılandırmayı izler; yapılandırma kaldırıldığında resmî DSH markası geri gelir.
+En son uygulanan özellikler, uyumluluk notları ve doğrulama durumu için depo kökündeki `CHANGELOG.md` dosyasına bakın. Hesap yüzeyleri artık ayrı bir hesap ayarı anahtarı yerine tek bir hesap moduyla seçilir.
 
 ## Veriler ve izinler
 

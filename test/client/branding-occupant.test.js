@@ -25,7 +25,7 @@ function runtime(initial) {
 }
 
 const inactive = { ready: true, configured: false, name: '' }
-const active = { ready: true, configured: true, name: '星桥 CRM', heroHeadline: '欢迎使用星桥 CRM' }
+const active = { ready: true, configured: true, name: '星桥', heroHeadline: '欢迎使用星桥' }
 
 test('brand occupants register only while a ready, configured brand exists', () => {
   const store = runtime(inactive)
@@ -122,7 +122,7 @@ test('plugin registration targets the four public brand surfaces with the expect
 })
 
 test('hero headline occupant is registered only while a custom headline exists', () => {
-  const store = runtime({ ready: true, configured: true, name: '星桥 CRM', heroHeadline: '' })
+  const store = runtime({ ready: true, configured: true, name: '星桥', heroHeadline: '' })
   let registrations = 0
   let disposals = 0
   const cleanup = bindBrandOccupant(
@@ -134,7 +134,7 @@ test('hero headline occupant is registered only while a custom headline exists',
     (snapshot) => Boolean(snapshot.ready && snapshot.configured && snapshot.heroHeadline),
   )
   assert.equal(registrations, 0)
-  store.set({ heroHeadline: '欢迎使用星桥 CRM' })
+  store.set({ heroHeadline: '欢迎使用星桥' })
   assert.equal(registrations, 1)
   store.set({ heroHeadline: '' })
   assert.equal(disposals, 1)

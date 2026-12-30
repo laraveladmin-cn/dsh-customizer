@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**Een visueel configuratiecentrum voor DeepSeek Harness: voorzie DSH van een CRM-merk met naam, logo, accountingang en optionele login-/synchronisatie-endpoints. Het ondersteunt door de server beheerde configuratie, lokale handmatige instellingen, beheerde lokale afbeeldingen en een openbaar integratiedocument dat serveragenten rechtstreeks kunnen lezen.**
+**Een visueel configuratiecentrum voor DeepSeek Harness: voorzie DSH van een aangepast systeem-merk met naam, logo, accountingang en optionele login-/synchronisatie-endpoints. Het ondersteunt door de server beheerde configuratie, lokale handmatige instellingen, beheerde lokale afbeeldingen en een openbaar integratiedocument dat serveragenten rechtstreeks kunnen lezen.**
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## Voorbeeld
 
@@ -20,12 +20,12 @@
 
 ## Wat het oplost
 
-Wanneer een organisatie DSH implementeert, worden branding, de login-ingang en synchronisatie-endpoints meestal beheerd door de CRM-server in plaats van op elke machine door elke medewerker te worden ingevuld. DSH Customizer voegt een configuratiecentrum toe onder **Plug-ins → DSH Customizer → Instellingen**. Een implementatiebeheerder kan een server-bootstrap-URL invoeren en de configuratie ervan bekijken, of het merk en de interface handmatig instellen als er geen server is. De twee bronnen sluiten elkaar uit en worden nooit samengevoegd.
+Wanneer een organisatie DSH implementeert, worden branding, de login-ingang en synchronisatie-endpoints meestal beheerd door de aangepast systeem-server in plaats van op elke machine door elke medewerker te worden ingevuld. DSH Customizer voegt een configuratiecentrum toe onder **Plug-ins → DSH Customizer → Instellingen**. Een implementatiebeheerder kan een server-bootstrap-URL invoeren en de configuratie ervan bekijken, of het merk en de interface handmatig instellen als er geen server is. De twee bronnen sluiten elkaar uit en worden nooit samengevoegd.
 
 ## Functies
 
 - **Door de server beheerde configuratie**: voer de volledige bootstrap-URL in; de plug-in haalt een contract-1.x-respons op, valideert deze, toont een voorbeeld en slaat pas op na bevestiging. Bij fouten wordt de reden getoond en wordt er nooit stil teruggevallen op handmatige instellingen.
-- **Handmatige instelling**: merknaam, paginatitel, logo/favicon, accountingang linksonder, zichtbaarheid van officiële accountinstellingen, synchronisatie-interval en optionele OAuth-/entitlements-endpoints. Merk- en interface-instellingen kunnen nog steeds worden opgeslagen wanneer de login- en synchronisatie-endpoints onvolledig zijn.
+- **Handmatige instelling**: merknaam, paginatitel, kop voor nieuwe sessie, logo/favicon, accountoppervlaktemodus (native DSH-account of aangepast systeemaccount; voor het aangepaste systeemaccount moeten de inlog- en synchronisatie-instellingen volledig en geldig zijn), synchronisatie-interval en optionele OAuth-/entitlements-endpoints. Inlogininstellingen mogen leeg blijven als alleen merk en interface worden toegepast.
 - **Beheerde lokale afbeeldingen**: PNG/JPEG/WebP-logo's en PNG/ICO/statische SVG-favicons. De Host controleert formaat, afmetingen en grootte, slaat de inhoud op in de gegevensmap van de plug-in op basis van een inhoudshash en slaat in de configuratie alleen een `asset:<id>`-verwijzing op — nooit het oorspronkelijke lokale pad.
 - **Openbare URL van het integratiedocument**: de sectie “Documentatie voor serverintegratie” toont één openbaar gepubliceerde document-URL met **Documentatie-URL kopiëren** en **Documentatie openen**. Een serveragent kan die URL lezen om de integratiegids, het volledige contract en OpenAPI te bereiken; de pagina kopieert niet langer de volledige prompt of relatieve paden in de plug-ininstallatiemap.
 - **Thema en beweging**: de pagina gebruikt DSH-thematokens `--dsw-alias-*` en volgt de lichte/donkere thema's van DSH. Tabbladen hebben een duidelijke geselecteerde status met een schuif-/fade-overgang die de systeemvoorkeur voor minder beweging respecteert.
@@ -47,22 +47,22 @@ Voor een lokale checkout tijdens ontwikkeling kiest u deze map in **Plug-ins →
 
 ## Gebruik
 
-1. Plak in **Serverconfiguratie** de volledige bootstrap-URL van uw CRM-server, klik op **Verifiëren en laden**, bekijk het voorbeeld en klik op **Configuratie toepassen**.
+1. Plak in **Serverconfiguratie** de volledige bootstrap-URL van uw aangepast systeem-server, klik op **Verifiëren en laden**, bekijk het voorbeeld en klik op **Configuratie toepassen**.
 2. Zonder server schakelt u over naar **Handmatige instelling**, voert u een merknaam in en slaat u op. Vul indien nodig het logo, de favicon, de accountingang, het synchronisatie-interval en volledige login-/synchronisatie-endpoints in.
 3. Kopieer in **Documentatie voor serverintegratie** de openbare document-URL en stuur deze naar uw serveragent. Het document verwijst naar het volledige contract en OpenAPI.
 4. Gebruik **Configuratie verwijderen** in de sectie voor de actieve configuratie en bevestig om de configuratie te verwijderen. Verwijderen ruimt plug-incache, beheerde afbeeldingen en latere plug-instatus op en laat native DSH-accounts ongemoeid.
 
 ## Serverintegratie
 
-Openbare integratiegids (beschikbaar na publicatie van `@laraveladmin/dsh-customizer@0.1.2`):
+Openbare integratiegids (beschikbaar na publicatie van `@laraveladmin/dsh-customizer@0.2.0`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 De gids bevat openbare links met vastgezette versie naar het volledige contract en OpenAPI. Serverimplementaties mogen niet vertrouwen op lokale paden in de plug-ininstallatiemap; het openbare contract en OpenAPI zijn de enige bron van waarheid.
 
-## Huidige omvang (0.1.x)
+## Huidige omvang
 
-Deze release implementeert het configuratiecentrum, validatie/voorbeeld van server-bootstrap, handmatige instellingen, beheerde lokale afbeeldingen, verwijderen van configuratie, openbare documentatie-URL, ondersteuningsitem en de volledig meertalige interface. **Nog niet geïmplementeerd**: OAuth-login en tokenopslag, entitlements-synchronisatie, modelroutering en standaardmodellen, dynamisch koppelen van MCP, levering van skills, toepassing van de zichtbaarheid van de account-UI. Beschouw deze geplande mogelijkheden niet als al beschikbaar in deze release. De branding van de DSH-hoofdinterface wordt nu toegepast: het logo en de naam in de zijbalk en het merkteken van het nieuwe sessiescherm volgen de actieve configuratie; na verwijdering van de configuratie keert de officiële DSH-branding terug.
+Zie `CHANGELOG.md` in de repositoryhoofdmap voor de laatst geïmplementeerde functies, compatibiliteitsnotities en verificatiestatus. Accountoppervlakken worden nu gekozen via één accountmodus in plaats van een afzonderlijke schakelaar voor accountinstellingen.
 
 ## Ontwikkeling
 

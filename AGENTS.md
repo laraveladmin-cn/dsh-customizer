@@ -31,11 +31,13 @@
 ## 4. DSH 平台约束
 
 - 只使用 DSH 公开的 Host Service、Client slot、Theme token 和 locale 服务，不修改 DSH 核心，不读取/改写其他插件 DOM，不 `require` 其他 Harness Client 包（`react`/`react/jsx-runtime` 除外）。
+- **用户批准的兼容绕行例外（2026-12-29，2026-12-30 扩展）**：DSH 0.4.0-rc.1 未提供运行时页面标题/favicon 扩展点，且 `settings.section` 为只追加的 list 槽位、无法过滤官方账号设置导航项或未登录时隐藏插件自己的账号项。仅针对 `branding.pageTitle` / `branding.favicon` 与 `ui.accountEntry`（含旧字段 `ui.showDshAccountSettings` 的兼容忽略），允许 Client 修改文档自身的 `<title>` / 插件自有 favicon `<link>`，并按公开槽位账本定位、延迟隐藏已渲染的官方 Settings `account` 导航按钮（`accountEntry="custom"` 时，同时把激活的官方页跳转到本插件账号页）以及未登录时的插件自有 `dsh-customizer-account` 导航按钮（左下角定制入口仍可打开插件登录页）。不得读取/修改 DSH 账号逻辑、凭据、余额或其它插件的非目标 DOM；必须在模式变化、配置恢复/移除、插件卸载时还原所有改动并注销插件账号槽位；该绕行须在文档中标注为 DSH 0.4.0-rc.1 的兼容实现，DSH 提供公开扩展点后应迁移。
 - 配置只通过 `ctx.configEditor.edit()` 保存到当前 profile；禁止插件直接读取、过滤、重写 profile 的 `cordis.patch.yml`，禁止自行写 profile 的 `package.json`。
 - 敏感性 employee/模型/MCP 凭据必须走 DSH 凭据服务或 Host 私有存储，不能放进部署配置 JSON、日志、浏览器状态或 URL。手动配置模式不得出现模型/MCP token 输入框。
 - 图片写入插件受管数据目录；配置只保存受管引用或 URL，不保存原始绝对本机路径，不用 `file://` 加载。
 - 配置页和所有插件界面必须使用 `--dsw-alias-*` 主题 token（如 `--dsw-alias-bg-base`、`--dsw-alias-bg-layer-1/2`、`--dsw-alias-label-primary/secondary`、`--dsw-alias-border-l1/l2`、`--dsw-alias-brand-primary`、`--dsw-alias-state-*`），不写死单一主题颜色。
 - 所有可见 UI 文案必须通过 DSH Client `locale` 命名空间字典提供，不写死中文/英文；字典至少覆盖参考插件的 19 种界面语言（`zh`、`zh-Hant`、`en`、`ar`、`de`、`es`、`fr`、`hi`、`id`、`it`、`ja`、`ko`、`nl`、`pl`、`pt`、`ru`、`th`、`tr`、`vi`），阿拉伯语等 RTL 语言需要正确的布局方向。插件不自行提供主题/语言选择控件。
+- 界面、文档、插件元数据和示例统一使用「定制系统」「对接系统」等通用称呼，不限定具体接入系统类型（不得使用某个系统类别的专有名词作为产品范围）；任何遵循插件接口契约的系统均可接入。
 - 配置页文案保持简洁：长说明默认收进可展开的“配置说明”；来源切换、登录禁用、校验失败等影响操作后果的提示必须常驻且清楚。
 
 ## 5. 配置与接口契约

@@ -16,48 +16,48 @@ import { ConfigSummary } from '../components/ConfigSummary.jsx'
 import { GuidePanel } from '../components/GuidePanel.jsx'
 import { SupportPanel } from '../components/SupportPanel.jsx'
 import { isRtlLocale } from '../../shared/localize.js'
+import {
+  clearConfigPageState,
+  readConfigPageState,
+  writeConfigPageState,
+} from '../config-page-state.js'
+import { draftsFromSnapshot, initialMode } from '../config-draft.js'
 import { ServerPanel } from './ServerPanel.jsx'
 import { ManualPanel } from './ManualPanel.jsx'
 
-function draftsFromSnapshot(snapshot) {
-  const config = snapshot?.config || {}
-  return {
-    server: {
-      serviceUrl: config.serviceUrl || '',
-      trustedOrigins: (config.trustedOrigins || []).join('\n'),
-    },
-    manual: normalizeManualConfig(config.manual),
-  }
-}
-
-function initialMode(snapshot) {
-  const config = snapshot?.config
-  if (config?.serviceUrl) return 'server'
-  return config?.manual?.branding?.name?.default ? 'manual' : 'server'
-}
-
 export function ConfigPage({ t, locale }) {
+  const [restored] = useState(readConfigPageState)
   const [phase, setPhase] = useState('loading')
   const [snapshot, setSnapshot] = useState(null)
   const [loadError, setLoadError] = useState(null)
-  const [mode, setMode] = useState('server')
-  const [serverDraft, setServerDraft] = useState({ serviceUrl: '', trustedOrigins: '' })
-  const [manualDraft, setManualDraft] = useState(createDefaultManualConfig)
+  const [mode, setMode] = useState(restored?.mode || 'server')
+  const [serverDraft, setServerDraft] = useState(
+    () => restored?.server || { serviceUrl: '', trustedOrigins: '' },
+  )
+  const [manualDraft, setManualDraft] = useState(
+    () => restored?.manual || createDefaultManualConfig(),
+  )
+  const [serverPreview, setServerPreview] = useState(restored?.preview || null)
+  const [serverError, setServerError] = useState(null)
   const [notice, setNotice] = useState(null)
   const [confirmRemove, setConfirmRemove] = useState(false)
   const [removeError, setRemoveError] = useState(null)
   const [removing, setRemoving] = useState(false)
   const [docs, setDocs] = useState({ url: null, version: null, error: null, loading: true })
-  const initialized = useRef(false)
+  const initialized = useRef(Boolean(restored))
+  const draftRestored = useRef(Boolean(restored))
   const noticeRef = useRef(null)
   const serverTabRef = useRef(null)
   const manualTabRef = useRef(null)
 
-  const applySnapshot = useCallback((data) => {
+  const applySnapshot = useCallback((data, { resetDrafts = false } = {}) => {
     const drafts = draftsFromSnapshot(data)
     setSnapshot(data)
-    setServerDraft(drafts.server)
-    setManualDraft(drafts.manual)
+    if (resetDrafts || !draftRestored.current) {
+      setServerDraft(drafts.server)
+      setManualDraft(drafts.manual)
+    }
+    draftRestored.current = true
     setPhase('ready')
   }, [])
 
@@ -104,9 +104,30 @@ export function ConfigPage({ t, locale }) {
     window.requestAnimationFrame(() => document.getElementById('dc-confirm-remove')?.focus())
   }, [confirmRemove])
 
+  useEffect(() => {
+    if (phase !== 'ready' || !snapshot) return
+    const saved = draftsFromSnapshot(snapshot)
+    const dirty = mode !== initialMode(snapshot)
+      || serverDraft.serviceUrl !== saved.server.serviceUrl
+      || serverDraft.trustedOrigins !== saved.server.trustedOrigins
+      || JSON.stringify(normalizeManualConfig(manualDraft)) !== JSON.stringify(saved.manual)
+    if (!dirty && !serverPreview) {
+      clearConfigPageState()
+      return
+    }
+    writeConfigPageState({
+      mode,
+      server: serverDraft,
+      manual: manualDraft,
+      preview: serverPreview,
+    })
+  }, [phase, snapshot, mode, serverDraft, manualDraft, serverPreview])
+
   const refresh = useCallback(async (options = {}) => {
     const data = await getState()
-    applySnapshot(data)
+    applySnapshot(data, { resetDrafts: true })
+    setServerPreview(null)
+    setServerError(null)
     setConfirmRemove(false)
     setRemoveError(null)
     setNotice(options.notice || null)
@@ -302,11 +323,24 @@ export function ConfigPage({ t, locale }) {
           snapshot={snapshot}
           serviceUrl={serverDraft.serviceUrl}
           trustedOrigins={serverDraft.trustedOrigins}
-          onServiceUrlChange={(value) => { setNotice(null); setServerDraft((draft) => ({ ...draft, serviceUrl: value })) }}
-          onTrustedOriginsChange={(value) => { setNotice(null); setServerDraft((draft) => ({ ...draft, trustedOrigins: value })) }}
+          preview={serverPreview}
+          onPreviewChange={setServerPreview}
+          error={serverError}
+          onErrorChange={setServerError}
+          onServiceUrlChange={(value) => {
+            setNotice(null)
+            setServerError(null)
+            setServerPreview(null)
+            setServerDraft((draft) => ({ ...draft, serviceUrl: value }))
+          }}
+          onTrustedOriginsChange={(value) => {
+            setNotice(null)
+            setServerError(null)
+            setServerPreview(null)
+            setServerDraft((draft) => ({ ...draft, trustedOrigins: value }))
+          }}
           onRefresh={refresh}
           docs={docs}
-          active={mode === 'server'}
         />
       </div>
       <div className={mode === 'manual' ? 'dc-mode-panel dc-mode-panel-active' : 'dc-mode-panel'} hidden={mode !== 'manual'}>

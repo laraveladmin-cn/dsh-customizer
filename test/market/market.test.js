@@ -28,5 +28,5 @@ test('market index is a complete localized format-1 descriptor for this package 
     assert.ok(plugin.description[language].trim())
   }
   assert.ok(pkg.keywords.includes('dsh-plugin'))
-  assert.ok(plugin.metadata.keywords.includes('crm'))
+  assert.ok(plugin.metadata.keywords.includes('customization'))
 })

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "DSH Customizer",
-    "description": "DeepSeek Harness 向けの CRM デプロイ設定センターです。サーバー管理の bootstrap または手動設定でブランド、Logo、アカウント入口、同期設定を構成でき、19 言語の UI と公開連携ドキュメント URL を備えます。",
+    "description": "DeepSeek Harness 向けの カスタムシステム デプロイ設定センターです。サーバー管理の bootstrap または手動設定でブランド、Logo、アカウント入口、同期設定を構成でき、19 言語の UI と公開連携ドキュメント URL を備えます。",
     "detail": "docs/DETAIL.ja.md"
   }
 }

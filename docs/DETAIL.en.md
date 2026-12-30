@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-Customize DeepSeek Harness with CRM branding and deployment configuration: manage server-managed or local manual setup from the plugin settings page and hand a public integration-document URL directly to a server agent.
+Customize DeepSeek Harness with custom system branding and deployment configuration: manage server-managed or local manual setup from the plugin settings page and hand a public integration-document URL directly to a server agent.
 
 ## Features
 
 - **Configuration center**: two option cards with short descriptions switch the same page between **Server configuration** and **Manual setup**, with a clear selected state and a content fade transition.
 - **Server configuration**: enter the full bootstrap URL, validate and preview it, then apply it. Failures use stable localized error codes.
-- **Manual setup**: brand name, page title, new-session headline, logo/favicon, account entry, official account-settings visibility, sync interval, login copy, and OAuth/sync endpoints. Usernames, passwords, and model/MCP tokens are never entered here.
+- **Manual setup**: brand name, page title, new-session headline, logo/favicon, account interface mode (DSH native account or custom system account; choosing the custom system account requires complete, valid login/sync settings), sync interval, and optional OAuth/entitlements endpoints. Login settings may stay empty when applying only branding and interface changes.
 - **DSH main-interface branding**: with an active configuration, DSH's public slots replace the sidebar mark and name and the new-session hero mark with the configured logo (or brand initial) and localized brand name. The logo follows light/dark themes, the name follows the active UI locale, and removing the configuration or unloading the plugin restores DSH's official brand.
 - **New-session headline**: manual setup or the server's `branding.heroHeadline` can replace the default “Into the Unknown” headline on a blank new session; leave it empty to keep DSH's default for the active language. Only the new-session hero changes, not existing session titles.
 - **Local images**: the Host validates PNG/JPEG/WebP logos and PNG/ICO/static SVG favicons, stores them by content address in the plugin data directory, and configuration keeps only managed references or HTTPS URLs.
@@ -40,9 +40,9 @@ The “Server integration docs” section shows a versioned public guide URL. Co
 
 Supported locales: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Some locales are built into DSH and the rest are supplied by DSH language packs; the plugin registers every dictionary. It has no theme or language selector of its own.
 
-## Current scope (0.1.x)
+## Current scope
 
-This release implements the configuration center, server bootstrap validation/preview, manual setup, local images, public docs URL, support entry, and 19-language interface. DSH main-interface branding is applied: the sidebar brand mark/name and the new-session hero mark follow the active configuration, and removing the configuration restores DSH's official brand. **Not yet implemented**: OAuth + PKCE login and credentials, entitlements sync, model routing, MCP mounting, skill delivery, page-title/favicon application, the lower-left custom account entry, and official account-settings visibility. Later releases will consume the same configuration for those capabilities.
+See `CHANGELOG.md` in the repository root for the latest implemented features, compatibility notes, and verification status. Account surfaces are chosen by one account mode rather than an independent account-settings toggle.
 
 ## Data and permissions
 

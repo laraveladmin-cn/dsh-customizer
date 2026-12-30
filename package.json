@@ -1,13 +1,13 @@
 {
   "name": "@laraveladmin/dsh-customizer",
-  "version": "0.1.2",
-  "description": "CRM branding and deployment configuration for DeepSeek Harness",
+  "version": "0.2.0",
+  "description": "Branding and deployment configuration for DeepSeek Harness",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "customizer",
-    "crm",
+    "customization",
     "branding",
     "deployment-configuration",
     "i18n"

@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-Passen Sie DeepSeek Harness mit CRM-Branding und Bereitstellungskonfiguration an: Verwalten Sie die serverseitig verwaltete oder die lokale manuelle Einrichtung auf der Einstellungsseite des Plugins und übergeben Sie die URL eines öffentlichen Integrationsdokuments direkt an einen Server-Agenten.
+Passen Sie DeepSeek Harness mit System-Branding und Bereitstellungskonfiguration an: Verwalten Sie die serverseitig verwaltete oder die lokale manuelle Einrichtung auf der Einstellungsseite des Plugins und übergeben Sie die URL eines öffentlichen Integrationsdokuments direkt an einen Server-Agenten.
 
 ## Funktionen
 
 - **Konfigurationszentrum**: Eine Seite wechselt zwischen **Serverkonfiguration** und **Manueller Einrichtung**, mit klarem Auswahlzustand, Schiebemarkierung und Überblendung des Inhalts.
 - **Serverkonfiguration**: Geben Sie die vollständige Bootstrap-URL ein, validieren und überprüfen Sie sie in der Vorschau und wenden Sie sie dann an. Fehler werden über stabile lokalisierte Fehlercodes gemeldet.
-- **Manuelle Einrichtung**: Markenname, Seitentitel, Logo/Favicon, Konto-Einstieg, Sichtbarkeit der offiziellen Konto-Einstellungen, Synchronisierungsintervall, Anmeldetext und OAuth-/Synchronisierungs-Endpunkte. Benutzernamen, Passwörter und Modell-/MCP-Tokens werden hier niemals eingegeben.
+- **Manuelle Einrichtung**: Markenname, Seitentitel, neue Sitzungsüberschrift, Logo/Favicon, Kontoschnittstellenmodus (natives DSH-Konto oder benutzerdefiniertes Systemkonto; die Auswahl des benutzerdefinierten Systemkontos erfordert vollständige, gültige Anmelde- und Synchronisierungseinstellungen), Synchronisierungsintervall und optionale OAuth-/Entitlements-Endpunkte. Anmeldeeinstellungen dürfen leer bleiben, wenn nur Marke und Oberfläche angewendet werden.
 - **Lokale Bilder**: Der Host validiert PNG/JPEG/WebP-Logos und PNG/ICO/statische SVG-Favicons, speichert sie inhaltsadressiert im Datenverzeichnis des Plugins, und die Konfiguration enthält nur verwaltete Referenzen oder HTTPS-URLs.
 - **Öffentliche Integrationsdokumentation**: eine öffentliche URL für „Server-Integrationsdokumentation“ mit Kopier- und Öffnen-Aktionen. Dieses Dokument verlinkt auf den vollständigen Vertrag und OpenAPI; die Seite kopiert weder den Prompt-Text noch lokale relative Pfade.
 - **Design, Sprache und Bewegung**: Folgt dem Design und der Locale von DSH, unterstützt 19 Sprachen (einschließlich Arabisch mit RTL) und die Einstellung für reduzierte Bewegung.
@@ -38,9 +38,9 @@ Der Abschnitt „Server-Integrationsdokumentation“ zeigt eine versionierte öf
 
 Unterstützte Locales: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Einige Locales sind in DSH integriert, die übrigen werden von DSH-Sprachpaketen bereitgestellt; das Plugin registriert jedes Wörterbuch. Es hat keinen eigenen Design- oder Sprachwähler.
 
-## Aktueller Umfang (0.1.x)
+## Aktueller Umfang
 
-Diese Version implementiert das Konfigurationszentrum, die Validierung und Vorschau des Server-Bootstraps, die manuelle Einrichtung, lokale Bilder, die öffentliche Dokument-URL, den Support-Eintrag und die 19-sprachige Oberfläche. **Noch nicht implementiert**: OAuth- + PKCE-Login und Anmeldedaten, Entitlements-Synchronisierung, Modell-Routing, MCP-Mounting, Skill-Auslieferung, die Anwendung der Sichtbarkeit der Konto-Oberfläche. Spätere Versionen werden dieselbe Konfiguration für diese Funktionen verwenden. Die Markenanzeige der DSH-Hauptoberfläche ist jetzt aktiv: Seitenleisten-Symbol und -Name sowie das Markenbild des neuen Sitzungsbildschirms folgen der aktiven Konfiguration; nach dem Entfernen wird das offizielle DSH-Branding wiederhergestellt.
+Siehe `CHANGELOG.md` im Repository-Stamm für die neuesten implementierten Funktionen, Kompatibilitätshinweise und den Verifikationsstatus. Kontooberflächen werden über einen einzigen Kontomodus statt über einen unabhängigen Kontoeinstellungs-Schalter gewählt.
 
 ## Daten und Berechtigungen
 

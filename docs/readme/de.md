@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**Ein visuelles Konfigurationszentrum für DeepSeek Harness: Versehen Sie DSH mit einem CRM-Namen, Logo, Konto-Einstieg und optionalen Login-/Synchronisierungs-Endpunkten. Unterstützt werden serverseitig verwaltete Konfiguration, lokale manuelle Einrichtung, verwaltete lokale Bilder und ein öffentliches Integrationsdokument, das Server-Agenten direkt lesen können.**
+**Ein visuelles Konfigurationszentrum für DeepSeek Harness: Versehen Sie DSH mit einem System-Namen, Logo, Konto-Einstieg und optionalen Login-/Synchronisierungs-Endpunkten. Unterstützt werden serverseitig verwaltete Konfiguration, lokale manuelle Einrichtung, verwaltete lokale Bilder und ein öffentliches Integrationsdokument, das Server-Agenten direkt lesen können.**
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## Vorschau
 
@@ -20,12 +20,12 @@
 
 ## Welches Problem es löst
 
-Wenn ein Unternehmen DSH bereitstellt, werden Branding, Login-Einstieg und Synchronisierungs-Endpunkte in der Regel vom CRM-Server verwaltet, statt von jedem Mitarbeiter auf jedem Gerät eingetragen zu werden. DSH Customizer ergänzt ein Konfigurationszentrum unter **Plugins → DSH Customizer → Einstellungen**. Ein Bereitstellungsadministrator kann eine Server-Bootstrap-URL eingeben und die Konfiguration in der Vorschau prüfen oder – wenn kein Server vorhanden ist – Marke und Oberfläche manuell konfigurieren. Die beiden Quellen schließen sich gegenseitig aus und werden niemals zusammengeführt.
+Wenn ein Unternehmen DSH bereitstellt, werden Branding, Login-Einstieg und Synchronisierungs-Endpunkte in der Regel vom System-Server verwaltet, statt von jedem Mitarbeiter auf jedem Gerät eingetragen zu werden. DSH Customizer ergänzt ein Konfigurationszentrum unter **Plugins → DSH Customizer → Einstellungen**. Ein Bereitstellungsadministrator kann eine Server-Bootstrap-URL eingeben und die Konfiguration in der Vorschau prüfen oder – wenn kein Server vorhanden ist – Marke und Oberfläche manuell konfigurieren. Die beiden Quellen schließen sich gegenseitig aus und werden niemals zusammengeführt.
 
 ## Funktionen
 
 - **Serverseitig verwaltete Konfiguration**: Geben Sie die vollständige Bootstrap-URL ein; das Plugin ruft eine Antwort des Vertrags 1.x ab, validiert sie, zeigt eine Vorschau an und speichert erst nach Bestätigung. Bei Fehlern wird der Grund angezeigt; ein stillschweigender Rückfall auf die manuelle Einrichtung findet nie statt.
-- **Manuelle Einrichtung**: Markenname, Seitentitel, Logo/Favicon, Konto-Einstieg in der unteren linken Ecke, Sichtbarkeit der offiziellen Konto-Einstellungen, Synchronisierungsintervall und optionale OAuth-/Entitlements-Endpunkte. Marken- und Oberflächeneinstellungen können auch gespeichert werden, wenn die Login- und Synchronisierungs-Endpunkte unvollständig sind.
+- **Manuelle Einrichtung**: Markenname, Seitentitel, neue Sitzungsüberschrift, Logo/Favicon, Kontoschnittstellenmodus (natives DSH-Konto oder benutzerdefiniertes Systemkonto; die Auswahl des benutzerdefinierten Systemkontos erfordert vollständige, gültige Anmelde- und Synchronisierungseinstellungen), Synchronisierungsintervall und optionale OAuth-/Entitlements-Endpunkte. Anmeldeeinstellungen dürfen leer bleiben, wenn nur Marke und Oberfläche angewendet werden.
 - **Verwaltete lokale Bilder**: PNG/JPEG/WebP-Logos und PNG/ICO/statische SVG-Favicons. Der Host prüft Format, Abmessungen und Größe, speichert den Inhalt inhaltsadressiert im Datenverzeichnis des Plugins und speichert in der Konfiguration nur eine `asset:<id>`-Referenz – niemals den ursprünglichen lokalen Pfad.
 - **Öffentliche URL des Integrationsdokuments**: Der Abschnitt „Server-Integrationsdokumentation“ zeigt eine öffentlich veröffentlichte Dokument-URL mit **Doku-URL kopieren** und **Doku öffnen**. Ein Server-Agent kann diese URL lesen, um zur Integrationsanleitung, zum vollständigen Vertrag und zu OpenAPI zu gelangen; die Seite kopiert nicht mehr den vollständigen Prompt oder relative Plugin-Installationspfade.
 - **Design und Bewegung**: Die Seite verwendet die DSH-Theme-Tokens `--dsw-alias-*` und folgt den hellen und dunklen Designs von DSH. Reiter haben einen klaren Auswahlzustand mit einer Schiebe-/Überblendtransition, die die Systemeinstellung für reduzierte Bewegung respektiert.
@@ -47,22 +47,22 @@ Für einen lokalen Checkout während der Entwicklung wählen Sie dieses Verzeich
 
 ## Verwendung
 
-1. Fügen Sie unter **Serverkonfiguration** die vollständige Bootstrap-URL Ihres CRM-Servers ein, klicken Sie auf **Konfiguration prüfen und laden**, sehen Sie sich die Vorschau an und klicken Sie dann auf **Konfiguration übernehmen**.
+1. Fügen Sie unter **Serverkonfiguration** die vollständige Bootstrap-URL Ihres System-Servers ein, klicken Sie auf **Konfiguration prüfen und laden**, sehen Sie sich die Vorschau an und klicken Sie dann auf **Konfiguration übernehmen**.
 2. Ohne Server wechseln Sie zu **Manuelle Einrichtung**, geben einen Markennamen ein und speichern. Ergänzen Sie Logo, Favicon, Konto-Einstieg, Synchronisierungsintervall und vollständige Login-/Synchronisierungs-Endpunkte nach Bedarf.
 3. Kopieren Sie unter **Server-Integrationsdokumentation** die öffentliche Dokument-URL und senden Sie sie an Ihren Server-Agenten. Das Dokument verlinkt auf den vollständigen Vertrag und OpenAPI.
 4. Um die Konfiguration zu entfernen, verwenden Sie **Konfiguration entfernen** im Bereich der aktiven Konfiguration und bestätigen Sie. Das Entfernen löscht Plugin-Cache, verwaltete Bilder und späteren Plugin-Zustand, ohne native DSH-Konten zu beeinflussen.
 
 ## Serverintegration
 
-Öffentliche Integrationsanleitung (verfügbar nach Veröffentlichung von `@laraveladmin/dsh-customizer@0.1.2`):
+Öffentliche Integrationsanleitung (verfügbar nach Veröffentlichung von `@laraveladmin/dsh-customizer@0.2.0`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 Die Anleitung enthält versionsgebundene öffentliche Links zum vollständigen Vertrag und zu OpenAPI. Serverimplementierungen dürfen sich nicht auf lokale Pfade im Plugin-Installationsverzeichnis verlassen; der öffentliche Vertrag und OpenAPI sind die einzige maßgebliche Quelle.
 
-## Aktueller Umfang (0.1.x)
+## Aktueller Umfang
 
-Dieses Release implementiert das Konfigurationszentrum, die Validierung und Vorschau des Server-Bootstraps, die manuelle Einrichtung, verwaltete lokale Bilder, das Entfernen der Konfiguration, die öffentliche Dokument-URL, den Support-Eintrag und die vollständig mehrsprachige Oberfläche. **Noch nicht implementiert**: OAuth-Login und Token-Speicherung, Entitlements-Synchronisierung, Modell-Routing und Standardmodelle, dynamisches MCP-Mounting, Skill-Auslieferung, die Anwendung der Sichtbarkeit der Konto-Oberfläche. Betrachten Sie diese geplanten Funktionen nicht als in diesem Release bereits verfügbar. Die Markenanzeige der DSH-Hauptoberfläche ist jetzt aktiv: Seitenleisten-Symbol und -Name sowie das Markenbild des neuen Sitzungsbildschirms folgen der aktiven Konfiguration; nach dem Entfernen wird das offizielle DSH-Branding wiederhergestellt.
+Siehe `CHANGELOG.md` im Repository-Stamm für die neuesten implementierten Funktionen, Kompatibilitätshinweise und den Verifikationsstatus. Kontooberflächen werden über einen einzigen Kontomodus statt über einen unabhängigen Kontoeinstellungs-Schalter gewählt.
 
 ## Entwicklung
 

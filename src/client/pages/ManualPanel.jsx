@@ -26,7 +26,6 @@ const ERROR_FIELD_IDS = {
   'branding.logo.light': 'dc-image-logo',
   'branding.favicon.light': 'dc-image-favicon',
   'ui.accountEntry': 'dc-account-entry',
-  'ui.showDshAccountSettings': 'dc-show-settings',
   'sync.intervalSeconds': 'dc-sync-interval',
   'branding.loginCopy.description': 'dc-login-copy',
   'auth.clientId': 'dc-client-id',
@@ -93,7 +92,12 @@ export function ManualPanel({ t, snapshot, draft, onDraftChange, onRefresh }) {
     clearError(path)
     if (path.endsWith('.default')) clearError(path.slice(0, -'.default'.length))
     setSaveError(null)
-    onDraftChange(updateAt(manual, path.split('.'), value))
+    let next = updateAt(manual, path.split('.'), value)
+    if (next.ui?.accountEntry === 'custom' && !loginState(next).complete) {
+      next = updateAt(next, ['ui', 'accountEntry'], 'dsh')
+      clearError('ui.accountEntry')
+    }
+    onDraftChange(next)
   }
 
   function focusErrors(errors) {
@@ -222,28 +226,22 @@ export function ManualPanel({ t, snapshot, draft, onDraftChange, onRefresh }) {
           errorCode={fieldErrors['branding.favicon.light']}
           onChange={(value) => setValue('branding.favicon.light', value)}
         />
-        <Field id="dc-account-entry" label={t('manual.accountEntry')} t={t}>
+        <Field
+          id="dc-account-entry"
+          label={t('manual.accountEntry')}
+          hint={login.complete ? t('manual.accountEntryHint') : t('ACCOUNT_ENTRY_LOGIN_REQUIRED')}
+          t={t}
+          error={inputError('ui.accountEntry')}
+        >
           <SelectInput
             id="dc-account-entry"
             value={manual.ui.accountEntry}
             onChange={(event) => setValue('ui.accountEntry', event.target.value)}
           >
             <option value="dsh">{t('manual.accountDsh')}</option>
-            <option value="custom">{t('manual.accountCustom')}</option>
+            <option value="custom" disabled={!login.complete}>{t('manual.accountCustom')}</option>
           </SelectInput>
         </Field>
-        <div className="dc-field">
-          <span className="dc-label">{t('manual.settingsLabel')}</span>
-          <label className="dc-check" htmlFor="dc-show-settings">
-            <input
-              id="dc-show-settings"
-              type="checkbox"
-              checked={manual.ui.showDshAccountSettings !== false}
-              onChange={(event) => setValue('ui.showDshAccountSettings', event.target.checked)}
-            />
-            <span>{t('manual.showDsh')}</span>
-          </label>
-        </div>
       </div>
       <details className="dc-advanced" ref={advancedRef}>
         <summary>{t('manual.moreSummary')}</summary>

@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react'
 
 import { MAX_IMAGE_BYTES } from '../../shared/constants.js'
+import { usableImageRef } from '../../shared/branding.js'
 import { uploadAsset } from '../api.js'
 import { isAssetRef } from '../api.js'
 import { translateCode } from '../text.js'
-import { AssetImage } from './AssetImage.jsx'
+import { useImageSource } from './use-image-source.js'
 import { Button, Field, TextInput } from './ui.jsx'
 
 const ACCEPT = {
@@ -16,9 +17,12 @@ export function ImageField({ t, kind, label, value = '', onChange, errorCode, di
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState('')
   const [assetName, setAssetName] = useState('')
+  const [failedSrc, setFailedSrc] = useState('')
   const inputRef = useRef(null)
   const id = `dc-image-${kind}`
   const hasAsset = isAssetRef(value)
+  const previewRef = usableImageRef(value)
+  const previewSrc = useImageSource(value)
   const urlValue = hasAsset ? '' : value
   const error = errorCode
     ? translateCode(t, errorCode)
@@ -27,6 +31,7 @@ export function ImageField({ t, kind, label, value = '', onChange, errorCode, di
   function handleUrl(event) {
     setUploadError('')
     setAssetName('')
+    setFailedSrc('')
     onChange(event.target.value)
   }
 
@@ -35,6 +40,7 @@ export function ImageField({ t, kind, label, value = '', onChange, errorCode, di
     event.target.value = ''
     if (!file) return
     setUploadError('')
+    setFailedSrc('')
     if (file.size > MAX_IMAGE_BYTES) {
       setUploadError('IMAGE_TOO_LARGE')
       return
@@ -85,18 +91,27 @@ export function ImageField({ t, kind, label, value = '', onChange, errorCode, di
           tabIndex={-1}
         />
       </div>
-      {hasAsset && (
+      {previewRef && (
         <div className="dc-asset-row">
-          <AssetImage
-            value={value}
-            alt={t(kind === 'logo' ? 'manual.imagePreviewLogoAlt' : 'manual.imagePreviewFaviconAlt')}
-            className="dc-asset-thumb"
-          />
-          <span className="dc-asset-name">{assetName || t('manual.localAsset')}</span>
+          {previewSrc && failedSrc !== previewSrc ? (
+            <img
+              src={previewSrc}
+              alt={t(kind === 'logo' ? 'manual.imagePreviewLogoAlt' : 'manual.imagePreviewFaviconAlt')}
+              className="dc-asset-thumb"
+              onError={() => setFailedSrc(previewSrc)}
+            />
+          ) : (
+            <span className="dc-asset-thumb dc-asset-thumb-fallback" aria-hidden="true">
+              {failedSrc && failedSrc === previewSrc ? '!' : ''}
+            </span>
+          )}
+          <span className="dc-asset-name" dir="auto">
+            {hasAsset ? (assetName || t('manual.localAsset')) : value.trim()}
+          </span>
           <Button
             size="sm"
             variant="ghost"
-            onClick={() => { setAssetName(''); setUploadError(''); onChange('') }}
+            onClick={() => { setAssetName(''); setUploadError(''); setFailedSrc(''); onChange('') }}
             disabled={disabled || uploading}
           >
             {t('button.remove')}

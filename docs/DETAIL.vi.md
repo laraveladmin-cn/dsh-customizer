@@ -1,6 +1,6 @@
 # DSH Customizer
 
-Tùy chỉnh DeepSeek Harness bằng thương hiệu CRM và cấu hình triển khai: quản lý cấu hình máy chủ hoặc thiết lập thủ công cục bộ ngay từ trang cài đặt của plugin, và gửi trực tiếp URL tài liệu tích hợp công khai cho tác nhân máy chủ.
+Tùy chỉnh DeepSeek Harness bằng thương hiệu hệ thống tùy chỉnh và cấu hình triển khai: quản lý cấu hình máy chủ hoặc thiết lập thủ công cục bộ ngay từ trang cài đặt của plugin, và gửi trực tiếp URL tài liệu tích hợp công khai cho tác nhân máy chủ.
 
 [简体中文](DETAIL.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · **Tiếng Việt** · [繁體中文](DETAIL.zh-Hant.md)
 
@@ -18,7 +18,7 @@ Tùy chỉnh DeepSeek Harness bằng thương hiệu CRM và cấu hình triển
 
 - **Trung tâm cấu hình**: một trang để chuyển đổi giữa **Cấu hình máy chủ** và **Thiết lập thủ công**, với trạng thái được chọn rõ ràng, thanh trượt và hiệu ứng chuyển nội dung mờ dần.
 - **Cấu hình máy chủ**: nhập URL bootstrap đầy đủ, xác minh và xem trước, rồi áp dụng. Khi thất bại sẽ dùng mã lỗi ổn định đã bản địa hoá.
-- **Thiết lập thủ công**: tên thương hiệu, tiêu đề trang, logo/favicon, mục tài khoản, khả năng hiển thị cài đặt tài khoản chính thức, chu kỳ đồng bộ, nội dung đăng nhập và các điểm cuối OAuth/đồng bộ. Tên đăng nhập, mật khẩu và mã thông báo mô hình/MCP không bao giờ được nhập ở đây.
+- **Thiết lập thủ công**: tên thương hiệu, tiêu đề trang, tiêu đề phiên mới, logo/favicon, chế độ giao diện tài khoản (tài khoản DSH gốc hoặc tài khoản hệ thống tùy chỉnh; chọn tài khoản hệ thống tùy chỉnh cần cài đặt đăng nhập/đồng bộ đầy đủ và hợp lệ), chu kỳ đồng bộ và các điểm cuối OAuth/entitlements tuỳ chọn. Có thể để trống cài đặt đăng nhập khi chỉ áp dụng thương hiệu và giao diện.
 - **Ảnh cục bộ**: Host xác minh logo PNG/JPEG/WebP và favicon PNG/ICO/SVG tĩnh, lưu trữ theo địa chỉ nội dung trong thư mục dữ liệu của plugin, còn cấu hình chỉ giữ tham chiếu được quản lý hoặc URL HTTPS.
 - **Tài liệu tích hợp công khai**: một URL “Tài liệu tích hợp máy chủ” công khai duy nhất với thao tác sao chép và mở. Tài liệu đó liên kết tới hợp đồng đầy đủ và OpenAPI; trang không sao chép toàn bộ nội dung prompt hay đường dẫn tương đối cục bộ.
 - **Giao diện, ngôn ngữ và chuyển động**: theo giao diện và ngôn ngữ của DSH, hỗ trợ 19 ngôn ngữ (bao gồm tiếng Ả Rập RTL) và tuỳ chọn giảm chuyển động.
@@ -38,9 +38,9 @@ Mục “Tài liệu tích hợp máy chủ” hiển thị URL hướng dẫn c
 
 Các locale được hỗ trợ: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Một số locale có sẵn trong DSH và phần còn lại do gói ngôn ngữ DSH cung cấp; plugin đăng ký mọi từ điển. Plugin không có bộ chọn giao diện hay ngôn ngữ riêng.
 
-## Phạm vi hiện tại (0.1.x)
+## Phạm vi hiện tại
 
-Bản phát hành này triển khai trung tâm cấu hình, xác minh/xem trước bootstrap máy chủ, thiết lập thủ công, ảnh cục bộ, URL tài liệu công khai, mục ủng hộ và giao diện 19 ngôn ngữ. **Chưa được triển khai**: đăng nhập OAuth + PKCE và thông tin xác thực, đồng bộ entitlements, định tuyến mô hình, gắn MCP, phân phối kỹ năng, áp dụng khả năng hiển thị tài khoản trên giao diện. Các bản phát hành sau sẽ sử dụng cùng cấu hình cho những khả năng này. Thương hiệu giao diện chính của DSH đã được áp dụng: logo và tên ở thanh bên cùng biểu tượng màn hình phiên mới tuân theo cấu hình đang hoạt động; khi xóa cấu hình, thương hiệu chính thức của DSH sẽ được khôi phục.
+Xem `CHANGELOG.md` ở thư mục gốc của kho để biết các tính năng mới nhất đã triển khai, ghi chú tương thích và trạng thái xác minh. Các bề mặt tài khoản nay được chọn bằng một chế độ tài khoản duy nhất thay vì công tắc cài đặt tài khoản riêng.
 
 ## Dữ liệu và quyền
 

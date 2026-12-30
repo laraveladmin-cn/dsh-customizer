@@ -26,6 +26,10 @@ function guarded(handler, logger) {
         sendJson(res, error.status, { ok: false, error: { code: error.code, ...error.extra } })
         return
       }
+      if (error?.name === 'AccountError' && typeof error.code === 'string' && Number.isInteger(error.status)) {
+        sendJson(res, error.status, { ok: false, error: { code: error.code } })
+        return
+      }
       logger?.warn?.(`[dsh-customizer] route failed (${error?.code || 'error'})`)
       if (!res.headersSent) sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR' } })
     }
@@ -40,7 +44,7 @@ function urlOf(req) {
  * Build all routes. `guideFile` is the packaged markdown prompt, so the UI
  * always copies the same source the docs use.
  */
-export function createRoutes({ service, dataDir, getDocs, getAttachments, logger = console }) {
+export function createRoutes({ service, account, dataDir, getDocs, getAttachments, logger = console }) {
   const routes = []
 
   routes.push({
@@ -143,6 +147,73 @@ export function createRoutes({ service, dataDir, getDocs, getAttachments, logger
         url: typeof docs?.url === 'string' ? docs.url : null,
         version: typeof docs?.version === 'string' ? docs.version : null,
       })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-account-state',
+    kind: 'exact',
+    path: `${API_BASE}/api/account/state`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['GET'])) return
+      if (!account) throw new HttpError(503, 'ACCOUNT_UNAVAILABLE')
+      const state = await account.getState()
+      sendJson(res, 200, { ok: true, state })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-account-start',
+    kind: 'exact',
+    path: `${API_BASE}/api/account/start`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      if (!account) throw new HttpError(503, 'ACCOUNT_UNAVAILABLE')
+      const acceptLanguage = String(req.headers?.['accept-language'] || '')
+      const authorizationUrl = await account.start({ acceptLanguage })
+      sendJson(res, 200, { ok: true, authorizationUrl })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-account-cancel',
+    kind: 'exact',
+    path: `${API_BASE}/api/account/cancel`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      if (!account) throw new HttpError(503, 'ACCOUNT_UNAVAILABLE')
+      const state = await account.cancel()
+      sendJson(res, 200, { ok: true, state })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-account-logout',
+    kind: 'exact',
+    path: `${API_BASE}/api/account/logout`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      if (!account) throw new HttpError(503, 'ACCOUNT_UNAVAILABLE')
+      const state = await account.logout()
+      sendJson(res, 200, { ok: true, state })
+    }, logger),
+  })
+
+  routes.push({
+    name: 'dsh-customizer-api-account-sync',
+    kind: 'exact',
+    path: `${API_BASE}/api/account/sync`,
+    auth: 'required',
+    handler: guarded(async (req, res) => {
+      if (!allowMethods(req, res, ['POST'])) return
+      if (!account) throw new HttpError(503, 'ACCOUNT_UNAVAILABLE')
+      const acceptLanguage = String(req.headers?.['accept-language'] || '')
+      const state = await account.sync({ acceptLanguage })
+      sendJson(res, 200, { ok: true, state })
     }, logger),
   })
 

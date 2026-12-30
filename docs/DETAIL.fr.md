@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-Personnalisez DeepSeek Harness avec l'image de marque CRM et la configuration de déploiement : gérez la configuration gérée par le serveur ou la configuration manuelle locale depuis la page de paramètres du plugin et remettez directement l'URL d'un document d'intégration public à un agent serveur.
+Personnalisez DeepSeek Harness avec l'image de marque système personnalisé et la configuration de déploiement : gérez la configuration gérée par le serveur ou la configuration manuelle locale depuis la page de paramètres du plugin et remettez directement l'URL d'un document d'intégration public à un agent serveur.
 
 ## Fonctionnalités
 
 - **Centre de configuration** : une page bascule entre **Configuration du serveur** et **Configuration manuelle**, avec un état sélectionné clair, un marqueur glissant et une transition de fondu du contenu.
 - **Configuration du serveur** : saisissez l'URL de bootstrap complète, validez-la et prévisualisez-la, puis appliquez-la. Les échecs utilisent des codes d'erreur localisés stables.
-- **Configuration manuelle** : nom de marque, titre de page, logo/favicon, accès au compte, visibilité des paramètres de compte officiels, intervalle de synchronisation, texte de connexion et endpoints OAuth/synchronisation. Les noms d'utilisateur, les mots de passe et les jetons de modèle/MCP ne sont jamais saisis ici.
+- **Configuration manuelle** : nom de marque, titre de page, titre de la nouvelle session, logo/favicon, mode d’interface de compte (compte natif DSH ou compte du système personnalisé ; choisir ce dernier exige des paramètres de connexion et de synchronisation complets et valides), intervalle de synchronisation et endpoints OAuth/entitlements facultatifs. Les paramètres de connexion peuvent rester vides si seuls la marque et l’interface sont appliqués.
 - **Images locales** : l'hôte valide les logos PNG/JPEG/WebP et les favicons PNG/ICO/SVG statique, les stocke par adressage de contenu dans le répertoire de données du plugin, et la configuration ne conserve que des références gérées ou des URL HTTPS.
 - **Documentation publique d'intégration** : une URL publique « Documentation d'intégration serveur » avec des actions de copie et d'ouverture. Ce document renvoie au contrat complet et à OpenAPI ; la page ne copie pas le corps du prompt ni les chemins relatifs locaux.
 - **Thème, langue et animations** : suit le thème et la locale DSH, prend en charge 19 langues (dont l'arabe RTL) et la préférence de réduction des animations.
@@ -38,9 +38,9 @@ La section « Documentation d'intégration serveur » affiche une URL de guide p
 
 Locales prises en charge : `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Certaines locales sont intégrées à DSH et les autres sont fournies par les packs de langue DSH ; le plugin enregistre chaque dictionnaire. Il ne dispose pas de son propre sélecteur de thème ou de langue.
 
-## Périmètre actuel (0.1.x)
+## Périmètre actuel
 
-Cette version implémente le centre de configuration, la validation et l'aperçu du bootstrap serveur, la configuration manuelle, les images locales, l'URL publique de la documentation, l'entrée de soutien et l'interface en 19 langues. **Pas encore implémenté** : connexion OAuth + PKCE et identifiants, synchronisation des entitlements, routage des modèles, montage MCP, livraison des skills, application de la visibilité de l'interface de compte. Les versions ultérieures consommeront la même configuration pour ces capacités. La marque de l'interface principale de DSH est désormais appliquée : le logo et le nom de la barre latérale ainsi que le symbole du nouvel écran de session suivent la configuration active ; supprimer la configuration restaure la marque officielle de DSH.
+Consultez `CHANGELOG.md` à la racine du dépôt pour connaître les dernières fonctionnalités implémentées, les notes de compatibilité et l’état de vérification. Les surfaces de compte sont désormais choisies par un mode de compte unique plutôt que par un commutateur indépendant des paramètres de compte.
 
 ## Données et autorisations
 

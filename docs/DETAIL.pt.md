@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-Personalize o DeepSeek Harness com marca CRM e configuração de implantação: gerencie a configuração do servidor ou a configuração manual local na página de configurações do plugin e entregue uma URL pública do documento de integração diretamente a um agente de servidor.
+Personalize o DeepSeek Harness com marca sistema personalizado e configuração de implantação: gerencie a configuração do servidor ou a configuração manual local na página de configurações do plugin e entregue uma URL pública do documento de integração diretamente a um agente de servidor.
 
 ## Recursos
 
 - **Centro de configuração**: uma página alterna entre **Configuração do servidor** e **Configuração manual**, com estado selecionado claro, marcador deslizante e transição de fade do conteúdo.
 - **Configuração do servidor**: informe a URL de bootstrap completa, valide e visualize-a e depois aplique-a. Falhas usam códigos de erro localizados e estáveis.
-- **Configuração manual**: nome da marca, título da página, logotipo/favicon, entrada de conta, visibilidade das configurações oficiais da conta, intervalo de sincronização, texto de login e endpoints OAuth/sincronização. Nomes de usuário, senhas e tokens de modelo/MCP nunca são inseridos aqui.
+- **Configuração manual**: nome da marca, título da página, título da nova sessão, logotipo/favicon, modo da interface de conta (conta nativa do DSH ou conta do sistema personalizado; escolher esta última exige configurações de login e sincronização completas e válidas), intervalo de sincronização e endpoints opcionais de OAuth/entitlements. As configurações de login podem ficar vazias quando apenas marca e interface forem aplicadas.
 - **Imagens locais**: o Host valida logotipos PNG/JPEG/WebP e favicons PNG/ICO/SVG estático, armazena-os por endereço de conteúdo no diretório de dados do plugin, e a configuração mantém apenas referências gerenciadas ou URLs HTTPS.
 - **Documentação pública de integração**: uma URL pública de “Documentação de integração do servidor” com ações de copiar e abrir. Esse documento contém links para o contrato completo e o OpenAPI; a página não copia o corpo do prompt nem caminhos relativos locais.
 - **Tema, idioma e movimento**: acompanha o tema e o idioma do DSH, suporta 19 idiomas (incluindo árabe RTL) e a preferência de reduzir movimento.
@@ -38,9 +38,9 @@ A seção “Documentação de integração do servidor” mostra uma URL versio
 
 Idiomas suportados: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Alguns idiomas são integrados ao DSH e os demais são fornecidos pelos pacotes de idioma do DSH; o plugin registra todos os dicionários. Ele não tem seletor próprio de tema ou idioma.
 
-## Escopo atual (0.1.x)
+## Escopo atual
 
-Esta versão implementa o centro de configuração, validação/prévia de bootstrap do servidor, configuração manual, imagens locais, URL pública da documentação, entrada de apoio e interface em 19 idiomas. **Ainda não implementado**: login OAuth + PKCE e credenciais, sincronização de entitlements, roteamento de modelos, montagem de MCP, entrega de habilidades, aplicação da visibilidade da interface da conta. Versões futuras consumirão a mesma configuração para esses recursos. A marca da interface principal do DSH agora é aplicada: o logotipo e o nome da barra lateral e o símbolo da tela de nova sessão seguem a configuração ativa; remover a configuração restaura a marca oficial do DSH.
+Veja `CHANGELOG.md` na raiz do repositório para as funcionalidades implementadas mais recentes, notas de compatibilidade e status de verificação. As superfícies de conta agora são escolhidas por um único modo de conta em vez de uma chave independente de configurações de conta.
 
 ## Dados e permissões
 

@@ -9,16 +9,23 @@ test('valid bootstrap is normalized with defaults and relative image URLs resolv
   assert.equal(result.ok, true)
   assert.equal(result.config.revision, 12)
   assert.equal(result.config.ui.accountEntry, 'custom')
-  assert.equal(result.config.branding.logo.light, 'https://crm.example.com/assets/logo-light.png')
-  assert.equal(result.config.branding.heroHeadline.default, '欢迎使用星桥 CRM')
-  assert.equal(result.config.branding.heroHeadline.translations.en, 'Welcome to Xingqiao CRM')
+  assert.equal(result.config.branding.logo.light, 'https://custom.example.com/assets/logo-light.png')
+  assert.equal(result.config.branding.heroHeadline.default, '欢迎使用星桥')
+  assert.equal(result.config.branding.heroHeadline.translations.en, 'Welcome to Xingqiao')
   const withDefaults = structuredClone(baseBootstrap())
   delete withDefaults.ui
   delete withDefaults.sync
   const defaults = validateBootstrap(withDefaults, { serviceUrl: SERVICE_URL, trustedOrigins: [] })
   assert.equal(defaults.ok, true)
-  assert.deepEqual(defaults.config.ui, { accountEntry: 'dsh', showDshAccountSettings: true })
+  assert.deepEqual(defaults.config.ui, { accountEntry: 'dsh' })
   assert.equal(defaults.config.sync.intervalSeconds, 300)
+})
+
+test('legacy ui.showDshAccountSettings is accepted and ignored', () => {
+  const legacy = baseBootstrap({ ui: { accountEntry: 'dsh', showDshAccountSettings: false } })
+  const result = validateBootstrap(legacy, { serviceUrl: SERVICE_URL, trustedOrigins: [] })
+  assert.equal(result.ok, true)
+  assert.deepEqual(result.config.ui, { accountEntry: 'dsh' })
 })
 
 test('bootstrap rejects incompatible versions, missing fields, invalid limits and bad URLs', () => {
@@ -47,4 +54,26 @@ test('bootstrap endpoint and image origins must be same-origin or trusted', () =
   const image = baseBootstrap()
   image.branding.logo.light = 'https://evil.example/logo.png'
   assert.equal(validateBootstrap(image, { serviceUrl: SERVICE_URL }).code, 'UNTRUSTED_ORIGIN')
+})
+
+test('bootstrap endpoint URLs may be root-relative and resolve against the service origin', () => {
+  const config = baseBootstrap()
+  config.auth.authorizationUrl = '/custom/oauth/authorize'
+  config.auth.tokenUrl = '/custom/oauth/token'
+  config.auth.revocationUrl = '/custom/oauth/revoke'
+  config.auth.sessionRevokeUrl = '/custom/session/revoke'
+  config.api.entitlementsUrl = '/custom/entitlements'
+  const result = validateBootstrap(config, {
+    serviceUrl: 'https://custom.example.com/custom/bootstrap',
+  })
+  assert.equal(result.ok, true)
+  assert.equal(result.config.auth.authorizationUrl, 'https://custom.example.com/custom/oauth/authorize')
+  assert.equal(result.config.auth.tokenUrl, 'https://custom.example.com/custom/oauth/token')
+  assert.equal(result.config.auth.revocationUrl, 'https://custom.example.com/custom/oauth/revoke')
+  assert.equal(result.config.auth.sessionRevokeUrl, 'https://custom.example.com/custom/session/revoke')
+  assert.equal(result.config.api.entitlementsUrl, 'https://custom.example.com/custom/entitlements')
+
+  const crossOrigin = baseBootstrap()
+  crossOrigin.auth.tokenUrl = '//evil.example/token'
+  assert.equal(validateBootstrap(crossOrigin, { serviceUrl: SERVICE_URL }).code, 'URL_INVALID')
 })

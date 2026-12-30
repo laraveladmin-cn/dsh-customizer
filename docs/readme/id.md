@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**Pusat konfigurasi visual untuk DeepSeek Harness: sesuaikan DSH dengan nama CRM, logo, entri akun, dan endpoint login/sinkronisasi opsional. Mendukung konfigurasi terkelola server, pengaturan manual lokal, gambar lokal terkelola, dan dokumen integrasi publik yang dapat dibaca langsung oleh agen server.**
+**Pusat konfigurasi visual untuk DeepSeek Harness: sesuaikan DSH dengan nama sistem kustom, logo, entri akun, dan endpoint login/sinkronisasi opsional. Mendukung konfigurasi terkelola server, pengaturan manual lokal, gambar lokal terkelola, dan dokumen integrasi publik yang dapat dibaca langsung oleh agen server.**
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## Pratinjau
 
@@ -20,12 +20,12 @@
 
 ## Masalah yang diselesaikan
 
-Saat sebuah organisasi men-deploy DSH, branding, entri login, dan endpoint sinkronisasi biasanya dikelola oleh server CRM, bukan diisi oleh setiap karyawan di setiap mesin. DSH Customizer menambahkan pusat konfigurasi di bawah **Plugin → DSH Customizer → Pengaturan**. Administrator deployment dapat memasukkan URL bootstrap server dan melihat pratinjau konfigurasinya, atau mengatur merek dan antarmuka secara manual bila server tidak tersedia. Kedua sumber bersifat saling eksklusif dan tidak pernah digabungkan.
+Saat sebuah organisasi men-deploy DSH, branding, entri login, dan endpoint sinkronisasi biasanya dikelola oleh server sistem kustom, bukan diisi oleh setiap karyawan di setiap mesin. DSH Customizer menambahkan pusat konfigurasi di bawah **Plugin → DSH Customizer → Pengaturan**. Administrator deployment dapat memasukkan URL bootstrap server dan melihat pratinjau konfigurasinya, atau mengatur merek dan antarmuka secara manual bila server tidak tersedia. Kedua sumber bersifat saling eksklusif dan tidak pernah digabungkan.
 
 ## Fitur
 
 - **Konfigurasi terkelola server**: masukkan URL bootstrap lengkap; plugin mengambil dan memvalidasi respons kontrak 1.x, menampilkan pratinjau, lalu menyimpan hanya setelah konfirmasi. Kegagalan menampilkan alasannya dan tidak pernah beralih diam-diam ke pengaturan manual.
-- **Setelan manual**: nama merek, judul halaman, logo/favicon, entri akun di sudut kiri bawah, visibilitas pengaturan akun resmi, interval sinkronisasi, dan endpoint OAuth/entitlements opsional. Pengaturan merek dan antarmuka tetap dapat disimpan meskipun endpoint login dan sinkronisasi belum lengkap.
+- **Setelan manual**: nama merek, judul halaman, judul sesi baru, logo/favicon, mode antarmuka akun (akun asli DSH atau akun sistem kustom; memilih akun sistem kustom memerlukan setelan login/sinkronisasi yang lengkap dan valid), interval sinkronisasi, dan endpoint OAuth/entitlements opsional. Setelan login boleh kosong jika hanya menerapkan merek dan antarmuka.
 - **Gambar lokal terkelola**: logo PNG/JPEG/WebP dan favicon PNG/ICO/SVG statis. Host memvalidasi format, dimensi, dan ukuran, menyimpan konten di direktori data plugin berdasarkan hash konten, dan dalam konfigurasi hanya menyimpan referensi `asset:<id>` — tidak pernah jalur lokal asli.
 - **URL dokumen integrasi publik**: bagian “Dokumentasi integrasi server” menampilkan satu URL dokumen yang diterbitkan secara publik, dengan **Salin URL dokumentasi** dan **Buka dokumentasi**. Agen server dapat membaca URL tersebut untuk mencapai panduan integrasi, kontrak lengkap, dan OpenAPI; halaman ini tidak lagi menyalin seluruh isi prompt atau jalur relatif pemasangan plugin.
 - **Tema dan animasi**: halaman menggunakan token tema `--dsw-alias-*` milik DSH dan mengikuti tema terang/gelap DSH. Tab memiliki status terpilih yang jelas dengan transisi geser/pudar yang menghormati preferensi reduced-motion sistem.
@@ -47,22 +47,22 @@ Untuk checkout lokal selama pengembangan, pilih direktori ini di **Plugin → Ta
 
 ## Penggunaan
 
-1. Di **Konfigurasi server**, tempel URL bootstrap lengkap dari server CRM Anda, klik **Verifikasi dan baca konfigurasi**, tinjau pratinjau, lalu klik **Terapkan konfigurasi**.
+1. Di **Konfigurasi server**, tempel URL bootstrap lengkap dari server sistem kustom Anda, klik **Verifikasi dan baca konfigurasi**, tinjau pratinjau, lalu klik **Terapkan konfigurasi**.
 2. Jika tidak ada server, beralih ke **Setelan manual**, masukkan nama merek, lalu simpan. Isi logo, favicon, entri akun, interval sinkronisasi, dan endpoint login/sinkronisasi lengkap sesuai kebutuhan.
 3. Di **Dokumentasi integrasi server**, salin URL dokumen publik dan kirimkan ke agen server Anda. Dokumen tersebut menautkan ke kontrak lengkap dan OpenAPI.
 4. Untuk menghapus konfigurasi, gunakan **Hapus konfigurasi** di bagian konfigurasi aktif lalu konfirmasi. Penghapusan membersihkan cache plugin, gambar terkelola, dan status plugin berikutnya tanpa memengaruhi akun asli DSH.
 
 ## Integrasi server
 
-Panduan integrasi publik (tersedia setelah menerbitkan `@laraveladmin/dsh-customizer@0.1.2`):
+Panduan integrasi publik (tersedia setelah menerbitkan `@laraveladmin/dsh-customizer@0.2.0`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 Panduan ini berisi tautan publik yang disematkan versinya ke kontrak lengkap dan OpenAPI. Implementasi server tidak boleh bergantung pada jalur lokal di dalam direktori pemasangan plugin; kontrak publik dan OpenAPI adalah satu-satunya sumber kebenaran.
 
-## Cakupan saat ini (0.1.x)
+## Cakupan saat ini
 
-Rilis ini mengimplementasikan pusat konfigurasi, validasi/pratinjau bootstrap server, pengaturan manual, gambar lokal terkelola, penghapusan konfigurasi, URL dokumen publik, entri dukungan, dan antarmuka multibahasa lengkap. **Belum diimplementasikan**: login OAuth dan penyimpanan token, sinkronisasi entitlements, perutean model dan model bawaan, pemasangan MCP dinamis, pengiriman skill, dan penerapan visibilitas UI akun. Jangan menganggap kemampuan yang direncanakan ini sudah tersedia dalam rilis ini. Branding antarmuka utama DSH kini diterapkan: logo dan nama sidebar serta ikon layar sesi baru mengikuti konfigurasi aktif; menghapus konfigurasi memulihkan merek resmi DSH.
+Lihat `CHANGELOG.md` di akar repositori untuk fitur terbaru yang diimplementasikan, catatan kompatibilitas, dan status verifikasi. Permukaan akun kini dipilih oleh satu mode akun, bukan sakelar pengaturan akun terpisah.
 
 ## Pengembangan
 

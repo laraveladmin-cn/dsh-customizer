@@ -2,6 +2,7 @@ import {
   API_BASE,
   ASSET_PATH,
   ASSET_REF_PATTERN,
+  ACCOUNT_CHANGED_EVENT,
   CONFIG_CHANGED_EVENT,
 } from '../shared/constants.js'
 
@@ -28,7 +29,7 @@ async function errorFromResponse(response) {
   return new ApiError(error.code || `HTTP_${response.status}`, response.status, error)
 }
 
-async function request(path, { method = 'GET', body, signal } = {}) {
+async function request(path, { method = 'GET', body, signal, headers = {} } = {}) {
   let response
   try {
     response = await fetch(`${API_BASE}${path}`, {
@@ -37,6 +38,7 @@ async function request(path, { method = 'GET', body, signal } = {}) {
       headers: {
         accept: 'application/json',
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
@@ -135,4 +137,34 @@ export function assetUrl(ref) {
 export function notifyConfigChanged() {
   if (typeof window === 'undefined') return
   window.dispatchEvent(new Event(CONFIG_CHANGED_EVENT))
+}
+
+/** Tell the account visibility store that the plugin account state may have changed. */
+export function notifyAccountChanged() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event(ACCOUNT_CHANGED_EVENT))
+}
+
+export function getAccountState(signal) {
+  return request('/api/account/state', { signal })
+}
+
+export function startAccount(locale = '', signal) {
+  return request('/api/account/start', {
+    method: 'POST',
+    signal,
+    headers: typeof locale === 'string' && locale ? { 'accept-language': locale } : {},
+  })
+}
+
+export function cancelAccount() {
+  return request('/api/account/cancel', { method: 'POST' })
+}
+
+export function logoutAccount() {
+  return request('/api/account/logout', { method: 'POST' })
+}
+
+export function syncAccount() {
+  return request('/api/account/sync', { method: 'POST' })
 }

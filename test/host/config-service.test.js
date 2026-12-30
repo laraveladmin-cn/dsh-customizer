@@ -44,16 +44,32 @@ test('state starts unconfigured in manual source and manual save persists brand-
     assert.equal(initial.effective.configured, false)
     assert.equal(initial.effective.error, undefined)
     const manual = manualWithBrand()
-    manual.ui.accountEntry = 'custom'
     await ctx.service.applyManual({ manual })
     assert.equal(ctx.getStored().serviceUrl, '')
-    assert.equal(ctx.getStored().manual.branding.name.default, '星桥 CRM')
+    assert.equal(ctx.getStored().manual.branding.name.default, '星桥')
     const state = await ctx.service.getState()
     assert.equal(state.effective.configured, true)
-    assert.equal(state.effective.config.branding.name.default, '星桥 CRM')
+    assert.equal(state.effective.config.branding.name.default, '星桥')
     assert.equal(state.effective.login.complete, false)
     assert.equal(state.effective.login.missingKeys.length, 6)
     assert.equal(ctx.edits(), 1)
+    assert.equal(state.effective.config.ui.accountEntry, 'dsh')
+  } finally {
+    await ctx.cleanup()
+  }
+})
+
+test('manual save rejects custom account entry when login configuration is incomplete', async () => {
+  const ctx = await setup()
+  try {
+    const manual = manualWithBrand()
+    manual.ui.accountEntry = 'custom'
+    await assert.rejects(ctx.service.applyManual({ manual }), (error) => {
+      assert.equal(error.code, 'VALIDATION_FAILED')
+      assert.equal(error.extra.fieldErrors['ui.accountEntry'], 'ACCOUNT_ENTRY_LOGIN_REQUIRED')
+      return true
+    })
+    assert.equal(ctx.edits(), 0)
   } finally {
     await ctx.cleanup()
   }

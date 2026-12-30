@@ -24,7 +24,24 @@ export function Notice({ tone = 'info', title, children, action }) {
 }
 
 export function Spinner() {
-  return <span className="dc-spinner" aria-hidden="true" />
+  return (
+    <svg
+      className="dc-spinner"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      strokeWidth="1"
+      aria-hidden="true"
+      data-icon="loading-outline"
+    >
+      <path
+        vectorEffect="non-scaling-stroke"
+        d="M12.596 12.596C11.687 13.5049 10.5288 14.1239 9.26798 14.3747C8.00716 14.6255 6.70028 14.4968 5.51261 14.0048C4.32494 13.5129 3.30981 12.6798 2.59557 11.611C1.88134 10.5421 1.50008 9.2855 1.5 7.99998C1.50008 6.71446 1.88134 5.45783 2.59557 4.38898C3.30981 3.32013 4.32494 2.48707 5.51261 1.99513C6.70028 1.50319 8.00716 1.37447 9.26798 1.62524C10.5288 1.87602 11.687 2.49502 12.596 3.40398"
+        stroke="currentColor"
+      />
+    </svg>
+  )
 }
 
 export function Tag({ tone = 'neutral', children }) {

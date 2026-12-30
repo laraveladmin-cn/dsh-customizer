@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 import { Button } from './ui.jsx'
 
@@ -75,6 +76,10 @@ export function SupportPanel({ t, version }) {
     }
   }
 
+  const portal = (node) => (
+    typeof document !== 'undefined' && document.body ? createPortal(node, document.body) : node
+  )
+
   return (
     <section className="dc-support" aria-label={t('support.entry')}>
       <div className="dc-support-bar">
@@ -90,7 +95,7 @@ export function SupportPanel({ t, version }) {
         </Button>
         {version && <span className="dc-support-version">{t('support.version')} {version}</span>}
       </div>
-      {open && (
+      {open && portal(
         <div className="dc-support-overlay" onClick={closeSupport}>
           <div
             ref={dialogRef}
@@ -145,9 +150,9 @@ export function SupportPanel({ t, version }) {
               <a href={NPM_URL} target="_blank" rel="noreferrer noopener">{t('support.npm')}</a>
             </div>
           </div>
-        </div>
+        </div>,
       )}
-      {zoom && (
+      {zoom && portal(
         <div
           ref={zoomRef}
           className="dc-support-zoom"
@@ -165,7 +170,7 @@ export function SupportPanel({ t, version }) {
               </Button>
             </div>
           </div>
-        </div>
+        </div>,
       )}
     </section>
   )

@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**Un centro de configuración visual para DeepSeek Harness: personalice DSH con un nombre de CRM, logotipo, acceso a la cuenta y endpoints opcionales de inicio de sesión y sincronización. Admite configuración gestionada por el servidor, configuración manual local, imágenes locales gestionadas y un documento de integración público que los agentes del servidor pueden leer directamente.**
+**Un centro de configuración visual para DeepSeek Harness: personalice DSH con un nombre de sistema personalizado, logotipo, acceso a la cuenta y endpoints opcionales de inicio de sesión y sincronización. Admite configuración gestionada por el servidor, configuración manual local, imágenes locales gestionadas y un documento de integración público que los agentes del servidor pueden leer directamente.**
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## Vista previa
 
@@ -20,12 +20,12 @@
 
 ## Qué resuelve
 
-Cuando una organización despliega DSH, el branding, el acceso de inicio de sesión y los endpoints de sincronización suelen gestionarse desde el servidor de CRM en lugar de ser introducidos por cada empleado en cada máquina. DSH Customizer añade un centro de configuración en **Plugins → DSH Customizer → Ajustes**. Un administrador de despliegue puede introducir una URL de bootstrap del servidor y previsualizar su configuración, o configurar manualmente la marca y la interfaz cuando no existe servidor. Las dos fuentes son mutuamente excluyentes y nunca se combinan.
+Cuando una organización despliega DSH, el branding, el acceso de inicio de sesión y los endpoints de sincronización suelen gestionarse desde el servidor de sistema personalizado en lugar de ser introducidos por cada empleado en cada máquina. DSH Customizer añade un centro de configuración en **Plugins → DSH Customizer → Ajustes**. Un administrador de despliegue puede introducir una URL de bootstrap del servidor y previsualizar su configuración, o configurar manualmente la marca y la interfaz cuando no existe servidor. Las dos fuentes son mutuamente excluyentes y nunca se combinan.
 
 ## Funciones
 
 - **Configuración gestionada por el servidor**: introduzca la URL de bootstrap completa; el plugin obtiene y valida una respuesta del contrato 1.x, muestra una vista previa y guarda solo tras la confirmación. Los errores muestran el motivo y nunca recurren silenciosamente a la configuración manual.
-- **Configuración manual**: nombre de marca, título de página, logotipo/favicon, acceso a la cuenta en la esquina inferior izquierda, visibilidad de los ajustes de cuenta oficiales, intervalo de sincronización y endpoints opcionales de OAuth/entitlements. La marca y la configuración de la interfaz pueden guardarse aunque los endpoints de inicio de sesión y sincronización estén incompletos.
+- **Configuración manual**: nombre de marca, título de página, titular de nueva sesión, logotipo/favicon, modo de interfaz de cuenta (cuenta nativa de DSH o cuenta del sistema personalizado; elegir esta última requiere completar y validar los ajustes de inicio de sesión y sincronización), intervalo de sincronización y endpoints opcionales de OAuth/entitlements. Los ajustes de inicio de sesión pueden quedar vacíos si solo se aplican marca e interfaz.
 - **Imágenes locales gestionadas**: logotipos PNG/JPEG/WebP y favicons PNG/ICO/SVG estático. El Host comprueba formato, dimensiones y tamaño, almacena el contenido en el directorio de datos del plugin mediante direccionamiento por contenido y guarda en la configuración solo una referencia `asset:<id>`, nunca la ruta local original.
 - **URL pública del documento de integración**: la sección «Documentación de integración con el servidor» muestra una URL de documento publicada públicamente con **Copiar URL de la documentación** y **Abrir documentación**. Un agente del servidor puede leer esa URL para acceder a la guía de integración, al contrato completo y a OpenAPI; la página ya no copia el prompt completo ni rutas relativas de instalación del plugin.
 - **Tema y movimiento**: la página usa los tokens de tema de DSH `--dsw-alias-*` y sigue los temas claro y oscuro de DSH. Las pestañas tienen un estado seleccionado claro con una transición deslizante/de fundido que respeta la preferencia del sistema de movimiento reducido.
@@ -47,22 +47,22 @@ Para un checkout local durante el desarrollo, elija este directorio en **Plugins
 
 ## Uso
 
-1. En **Configuración del servidor**, pegue la URL de bootstrap completa de su servidor de CRM, haga clic en **Verificar y cargar configuración**, revise la vista previa y, a continuación, haga clic en **Aplicar configuración**.
+1. En **Configuración del servidor**, pegue la URL de bootstrap completa de su servidor de sistema personalizado, haga clic en **Verificar y cargar configuración**, revise la vista previa y, a continuación, haga clic en **Aplicar configuración**.
 2. Si no tiene servidor, cambie a **Configuración manual**, introduzca un nombre de marca y guarde. Complete el logotipo, el favicon, el acceso a la cuenta, el intervalo de sincronización y los endpoints de inicio de sesión/sincronización según sea necesario.
 3. En **Documentación de integración con el servidor**, copie la URL pública del documento y envíela a su agente del servidor. El documento enlaza al contrato completo y a OpenAPI.
 4. Para eliminar la configuración, use **Eliminar configuración** en la sección de configuración activa y confirme. La eliminación borra la caché del plugin, las imágenes gestionadas y el estado posterior del plugin sin afectar a las cuentas nativas de DSH.
 
 ## Integración con el servidor
 
-Guía pública de integración (disponible tras publicar `@laraveladmin/dsh-customizer@0.1.2`):
+Guía pública de integración (disponible tras publicar `@laraveladmin/dsh-customizer@0.2.0`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 La guía contiene enlaces públicos fijados a la versión del contrato completo y de OpenAPI. Las implementaciones del servidor no deben depender de rutas locales dentro del directorio de instalación del plugin; el contrato público y OpenAPI son la única fuente de verdad.
 
-## Alcance actual (0.1.x)
+## Alcance actual
 
-Esta versión implementa el centro de configuración, la validación y la vista previa del bootstrap del servidor, la configuración manual, las imágenes locales gestionadas, la eliminación de la configuración, la URL pública de la documentación, la entrada de soporte y la interfaz completamente multilingüe. **Aún no implementado**: inicio de sesión OAuth y almacenamiento de tokens, sincronización de entitlements, enrutamiento de modelos y modelos predeterminados, montaje dinámico de MCP, entrega de skills, aplicación de la visibilidad de la interfaz de cuenta. No considere estas capacidades planificadas como ya disponibles en esta versión. La marca de la interfaz principal de DSH ya se aplica: el logotipo y el nombre de la barra lateral y el símbolo de la pantalla de nueva sesión siguen la configuración activa; al eliminar la configuración se restaura la marca oficial de DSH.
+Consulta `CHANGELOG.md` en la raíz del repositorio para ver las últimas funciones implementadas, las notas de compatibilidad y el estado de verificación. Las superficies de cuenta se eligen con un único modo de cuenta en lugar de un interruptor independiente de ajustes de cuenta.
 
 ## Desarrollo
 

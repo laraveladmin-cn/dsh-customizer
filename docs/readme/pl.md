@@ -1,10 +1,10 @@
 # DSH Customizer · dsh-customizer
 
-**Wizualne centrum konfiguracji dla DeepSeek Harness: dostosuj DSH za pomocą marki CRM, logo, wejścia do konta oraz opcjonalnych punktów końcowych logowania i synchronizacji. Obsługuje konfigurację zarządzaną przez serwer, lokalną konfigurację ręczną, zarządzane obrazy lokalne i publiczną dokumentację integracji, którą agenci serwerowi mogą czytać bezpośrednio.**
+**Wizualne centrum konfiguracji dla DeepSeek Harness: dostosuj DSH za pomocą marki system niestandardowy, logo, wejścia do konta oraz opcjonalnych punktów końcowych logowania i synchronizacji. Obsługuje konfigurację zarządzaną przez serwer, lokalną konfigurację ręczną, zarządzane obrazy lokalne i publiczną dokumentację integracji, którą agenci serwerowi mogą czytać bezpośrednio.**
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.1.2 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.0 · DSH `^0.4.0-rc.1` · MIT
 
 ## Podgląd
 
@@ -20,12 +20,12 @@
 
 ## Co rozwiązuje
 
-Gdy organizacja wdraża DSH, marka, punkt wejścia logowania i punkty końcowe synchronizacji są zwykle zarządzane przez serwer CRM, a nie wprowadzane przez każdego pracownika na każdym komputerze. DSH Customizer dodaje centrum konfiguracji w **Wtyczki → DSH Customizer → Ustawienia**. Administrator wdrożenia może podać adres URL bootstrapu serwera i wyświetlić podgląd konfiguracji lub bez serwera skonfigurować markę i interfejs ręcznie. Te dwa źródła wykluczają się wzajemnie i nigdy nie są łączone.
+Gdy organizacja wdraża DSH, marka, punkt wejścia logowania i punkty końcowe synchronizacji są zwykle zarządzane przez serwer system niestandardowy, a nie wprowadzane przez każdego pracownika na każdym komputerze. DSH Customizer dodaje centrum konfiguracji w **Wtyczki → DSH Customizer → Ustawienia**. Administrator wdrożenia może podać adres URL bootstrapu serwera i wyświetlić podgląd konfiguracji lub bez serwera skonfigurować markę i interfejs ręcznie. Te dwa źródła wykluczają się wzajemnie i nigdy nie są łączone.
 
 ## Funkcje
 
 - **Konfiguracja zarządzana przez serwer**: podaj pełny adres URL bootstrapu; wtyczka pobiera i weryfikuje odpowiedź kontraktu 1.x, pokazuje podgląd i zapisuje dopiero po potwierdzeniu. Błędy pokazują przyczynę i nigdy nie przełączają po cichu na tryb ręczny.
-- **Konfiguracja ręczna**: nazwa marki, tytuł strony, logo/favicon, wejście do konta w lewym dolnym rogu, widoczność oficjalnych ustawień konta, interwał synchronizacji oraz opcjonalne punkty końcowe OAuth/entitlements. Ustawienia marki i interfejsu można zapisać nawet wtedy, gdy punkty końcowe logowania i synchronizacji są niekompletne.
+- **Konfiguracja ręczna**: nazwa marki, tytuł strony, nagłówek nowej sesji, logo/favicon, tryb interfejsu konta (natywne konto DSH lub konto systemu niestandardowego; wybór tego drugiego wymaga pełnych i poprawnych ustawień logowania i synchronizacji), interwał synchronizacji oraz opcjonalne punkty końcowe OAuth/entitlements. Ustawienia logowania mogą pozostać puste, gdy stosowana jest tylko marka i interfejs.
 - **Zarządzane obrazy lokalne**: logotypy PNG/JPEG/WebP oraz favikony PNG/ICO/statyczny SVG. Host sprawdza format, wymiary i rozmiar, zapisuje zawartość w katalogu danych wtyczki według skrótu treści i zapisuje w konfiguracji wyłącznie odwołanie `asset:<id>` — nigdy oryginalną ścieżkę lokalną.
 - **Publiczny adres dokumentacji integracji**: sekcja „Dokumentacja integracji serwera” pokazuje jeden publicznie udostępniony adres dokumentu z przyciskami **Kopiuj adres dokumentacji** i **Otwórz dokumentację**. Agent serwerowy może odczytać ten adres, aby przejść do przewodnika integracji, pełnego kontraktu i OpenAPI; strona nie kopiuje już pełnej treści podpowiedzi ani względnych ścieżek w katalogu instalacji wtyczki.
 - **Motyw i animacje**: strona używa tokenów motywu DSH `--dsw-alias-*` i dostosowuje się do jasnego/ciemnego motywu DSH. Zakładki mają wyraźny stan wybrania z animacją suwaka/przenikania, która respektuje systemowe ustawienie ograniczenia ruchu.
@@ -47,22 +47,22 @@ Dla lokalnego katalogu źródeł podczas rozwoju wybierz ten katalog w **Wtyczki
 
 ## Użycie
 
-1. W **Konfiguracji serwera** wklej pełny adres bootstrapu z serwera CRM, kliknij **Zweryfikuj i wczytaj konfigurację**, przejrzyj podgląd, a następnie kliknij **Zastosuj konfigurację**.
+1. W **Konfiguracji serwera** wklej pełny adres bootstrapu z serwera system niestandardowy, kliknij **Zweryfikuj i wczytaj konfigurację**, przejrzyj podgląd, a następnie kliknij **Zastosuj konfigurację**.
 2. Bez serwera przełącz na **Konfigurację ręczną**, wpisz nazwę marki i zapisz. W razie potrzeby uzupełnij logo, favicon, wejście do konta, interwał synchronizacji oraz kompletne punkty końcowe logowania i synchronizacji.
 3. W **Dokumentacji integracji serwera** skopiuj publiczny adres dokumentu i wyślij go agentowi serwerowemu. Dokument zawiera linki do pełnego kontraktu i OpenAPI.
 4. Aby usunąć konfigurację, użyj **Usuń konfigurację** w sekcji aktywnej konfiguracji i potwierdź. Usunięcie czyści pamięć podręczną wtyczki, zarządzane obrazy i późniejszy stan wtyczki, nie naruszając natywnych kont DSH.
 
 ## Integracja serwera
 
-Publiczny przewodnik integracji (dostępny po opublikowaniu `@laraveladmin/dsh-customizer@0.1.2`):
+Publiczny przewodnik integracji (dostępny po opublikowaniu `@laraveladmin/dsh-customizer@0.2.0`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.1.2/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.0/lib/SERVER_AGENT_GUIDE.md`
 
 Przewodnik zawiera linki publiczne do pełnego kontraktu i OpenAPI z przypiętą wersją. Implementacje serwerowe nie mogą polegać na lokalnych ścieżkach w katalogu instalacji wtyczki; publiczny kontrakt i OpenAPI są jedynym źródłem prawdy.
 
-## Zakres bieżący (0.1.x)
+## Zakres bieżący
 
-To wydanie implementuje centrum konfiguracji, weryfikację i podgląd bootstrapu serwera, konfigurację ręczną, zarządzane obrazy lokalne, usuwanie konfiguracji, publiczny adres dokumentacji, wpis wsparcia i pełny wielojęzyczny interfejs. **Jeszcze nie zaimplementowano**: logowania OAuth i przechowywania tokenów, synchronizacji entitlements, routingu modeli i domyślnych modeli, dynamicznego montowania MCP, dostarczania umiejętności, sterowania widocznością interfejsu konta. Nie traktuj tych planowanych możliwości jako już dostępnych w tym wydaniu. Branding głównego interfejsu DSH jest teraz stosowany: logo i nazwa na pasku bocznym oraz znak ekranu nowej sesji podążają za aktywną konfiguracją; usunięcie konfiguracji przywraca oficjalną markę DSH.
+Najnowsze zaimplementowane funkcje, uwagi o zgodności i status weryfikacji znajdziesz w `CHANGELOG.md` w katalogu głównym repozytorium. Powierzchnie konta są teraz wybierane przez jeden tryb konta zamiast osobnego przełącznika ustawień konta.
 
 ## Rozwój
 

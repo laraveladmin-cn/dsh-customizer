@@ -12,13 +12,13 @@
 | --- | --- |
 | ![Plugin settings page](images/market/config.en.webp) | ![Support dialog](images/market/support.en.webp) |
 
-Personalice DeepSeek Harness con la marca de CRM y la configuración de despliegue: gestione la configuración del servidor o la configuración manual local desde la página de ajustes del plugin y entregue la URL de un documento de integración público directamente a un agente del servidor.
+Personalice DeepSeek Harness con la marca de sistema personalizado y la configuración de despliegue: gestione la configuración del servidor o la configuración manual local desde la página de ajustes del plugin y entregue la URL de un documento de integración público directamente a un agente del servidor.
 
 ## Funciones
 
 - **Centro de configuración**: una página alterna entre **Configuración del servidor** y **Configuración manual**, con un estado seleccionado claro, un marcador deslizante y una transición de fundido del contenido.
 - **Configuración del servidor**: introduzca la URL de bootstrap completa, valídela y previsualícela, y luego aplíquela. Los errores usan códigos de error localizados estables.
-- **Configuración manual**: nombre de marca, título de página, logotipo/favicon, acceso a la cuenta, visibilidad de los ajustes de cuenta oficiales, intervalo de sincronización, texto de inicio de sesión y endpoints de OAuth/sincronización. Los nombres de usuario, las contraseñas y los tokens de modelo/MCP nunca se introducen aquí.
+- **Configuración manual**: nombre de marca, título de página, titular de nueva sesión, logotipo/favicon, modo de interfaz de cuenta (cuenta nativa de DSH o cuenta del sistema personalizado; elegir esta última requiere completar y validar los ajustes de inicio de sesión y sincronización), intervalo de sincronización y endpoints opcionales de OAuth/entitlements. Los ajustes de inicio de sesión pueden quedar vacíos si solo se aplican marca e interfaz.
 - **Imágenes locales**: el Host valida logotipos PNG/JPEG/WebP y favicons PNG/ICO/SVG estático, los almacena mediante direccionamiento por contenido en el directorio de datos del plugin, y la configuración solo conserva referencias gestionadas o URL HTTPS.
 - **Documentación pública de integración**: una URL pública de «Documentación de integración con el servidor» con acciones de copiar y abrir. Ese documento enlaza al contrato completo y a OpenAPI; la página no copia el cuerpo del prompt ni rutas relativas locales.
 - **Tema, idioma y movimiento**: sigue el tema y la configuración regional de DSH, admite 19 idiomas (incluido árabe RTL) y la preferencia de movimiento reducido.
@@ -38,9 +38,9 @@ La sección «Documentación de integración con el servidor» muestra una URL d
 
 Locales admitidos: `zh`, `zh-Hant`, `en`, `ar`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `ru`, `th`, `tr`, `vi`. Algunos locales están integrados en DSH y el resto los proporcionan los paquetes de idioma de DSH; el plugin registra todos los diccionarios. No tiene su propio selector de tema ni de idioma.
 
-## Alcance actual (0.1.x)
+## Alcance actual
 
-Esta versión implementa el centro de configuración, la validación y vista previa del bootstrap del servidor, la configuración manual, las imágenes locales, la URL pública de la documentación, la entrada de soporte y la interfaz en 19 idiomas. **Aún no implementado**: inicio de sesión OAuth + PKCE y credenciales, sincronización de entitlements, enrutamiento de modelos, montaje de MCP, entrega de skills, aplicación de la visibilidad de la interfaz de cuenta. Las versiones posteriores consumirán la misma configuración para esas capacidades. La marca de la interfaz principal de DSH ya se aplica: el logotipo y el nombre de la barra lateral y el símbolo de la pantalla de nueva sesión siguen la configuración activa; al eliminar la configuración se restaura la marca oficial de DSH.
+Consulta `CHANGELOG.md` en la raíz del repositorio para ver las últimas funciones implementadas, las notas de compatibilidad y el estado de verificación. Las superficies de cuenta se eligen con un único modo de cuenta en lugar de un interruptor independiente de ajustes de cuenta.
 
 ## Datos y permisos
 
