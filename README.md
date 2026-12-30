@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.3 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
 
 ## 它解决什么
 
@@ -59,9 +59,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 服务端接入
 
-公开接入指南（发布 `@laraveladmin/dsh-customizer@0.2.3` 后可用）：
+公开接入指南（发布 `@laraveladmin/dsh-customizer@0.2.4` 后可用）：
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
 
 该指南内包含带版本号的完整契约和 OpenAPI 公开链接。服务端实现请不要依赖插件安装目录里的本地路径；以公开契约与 OpenAPI 为唯一事实源。
 

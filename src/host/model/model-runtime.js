@@ -60,6 +60,7 @@ export function createModelRuntime({
   getLlm,
   getDefaultModel,
   credentialStore,
+  getAttachments,
   fetchImpl = fetch,
   now = () => Date.now(),
   logger,
@@ -229,6 +230,7 @@ export function createModelRuntime({
       snapshot,
       generationId,
       readModelRecord: readCurrentModelRecord,
+      getAttachments,
       fetchImpl,
       now,
     })

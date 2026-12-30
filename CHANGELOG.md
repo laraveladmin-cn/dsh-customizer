@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-12-30
+
+- Fix custom DeepSeek models being rejected with "the current model does not support images": advertise image input for official DeepSeek vision models (`deepseek-flash`, legacy `deepseek-v4-flash-vision-exp`, and DeepSeek `vision` IDs) while keeping `deepseek-v4-pro` and unknown models text-only.
+- Read DSH image attachments through the Host attachment service, normalize them to the provider request target, and send OpenAI-compatible `image_url` data URLs for user, system, and tool messages; preserve offloaded image placeholders and fail cleanly when the model or attachment service cannot accept images.
+- Implement image request pricing so DSH token accounting and tool-result spill decisions work for image-capable custom models, and document DeepSeek image support in the contract and integration guide.
+
 ## 0.2.3 — 2026-12-30
 
 - Fix restored custom-system login appearing signed out after a DSH restart: wait for the Host credentials service during plugin startup, do not let a transient credential read failure become a permanent signed-out state, and retry initialization on the next account state read. Retry the client account-presence refresh after transient startup route failures so the account launcher and settings item recover automatically.

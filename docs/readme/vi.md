@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`@laraveladmin/dsh-customizer` · v0.2.3 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
 
 ## Xem trước
 
@@ -54,9 +54,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## Tích hợp máy chủ
 
-Hướng dẫn tích hợp công khai (khả dụng sau khi phát hành `@laraveladmin/dsh-customizer@0.2.3`):
+Hướng dẫn tích hợp công khai (khả dụng sau khi phát hành `@laraveladmin/dsh-customizer@0.2.4`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
 
 Hướng dẫn chứa các liên kết công khai gắn với phiên bản cụ thể tới hợp đồng đầy đủ và OpenAPI. Phần triển khai máy chủ không được dựa vào đường dẫn cục bộ bên trong thư mục cài đặt plugin; hợp đồng công khai và OpenAPI là nguồn sự thật duy nhất.
 

@@ -193,6 +193,7 @@ export async function createAccountHarness(options = {}) {
     onWebRequest: web.onWebRequest,
     credentials,
     getCredentials: options.getCredentials,
+    getAttachments: options.getAttachments,
     getLlm: () => llm,
     getDefaultModel: () => defaults,
     getMcpManager: () => mcpManager,

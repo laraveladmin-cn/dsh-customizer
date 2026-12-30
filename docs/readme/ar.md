@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · **العربية** · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.3 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.4 · DSH `^0.4.0-rc.1` · MIT
 
 ## معاينة
 
@@ -54,9 +54,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## تكامل الخادم
 
-دليل التكامل العام (متاح بعد نشر `@laraveladmin/dsh-customizer@0.2.3`):
+دليل التكامل العام (متاح بعد نشر `@laraveladmin/dsh-customizer@0.2.4`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md`
 
 يتضمن الدليل روابط عامة مثبتة على الإصدار للعقد الكامل وOpenAPI. يجب ألا تعتمد تطبيقات الخادم على مسارات محلية داخل دليل تثبيت الإضافة؛ فالعقد العام وOpenAPI هما المصدر الوحيد للحقيقة.
 

@@ -1,5 +1,7 @@
 /** Translate DSH request/message values into an OpenAI Chat Completions request. */
 
+import { offloadedImageText } from './openai-image.js'
+
 function blocksOf(message) {
   if (typeof message?.content === 'string') return [{ type: 'text', text: message.content }]
   return Array.isArray(message?.content) ? message.content : []
@@ -12,21 +14,61 @@ function textOf(blocks) {
     .join('')
 }
 
-function mapMessages(messages = [], { includeReasoningContent = false } = {}) {
+function imageUrlFor(block, imageUrls) {
+  const id = typeof block?.attachment?.attachmentId === 'string' ? block.attachment.attachmentId : ''
+  const url = id && imageUrls && typeof imageUrls.get === 'function' ? imageUrls.get(id) : undefined
+  if (typeof url !== 'string' || url.length === 0) {
+    throw new Error('the image attachment is missing from the prepared request')
+  }
+  return url
+}
+
+function mapContent(blocks, imageUrls) {
+  const parts = []
+  let plain = ''
+  let hasImage = false
+  for (const block of blocks) {
+    if (block && block.type === 'text' && typeof block.text === 'string') {
+      plain += block.text
+      parts.push({ type: 'text', text: block.text })
+      continue
+    }
+    if (block && block.type === 'image') {
+      if (block.offloaded === true) {
+        const placeholder = offloadedImageText(block.attachment)
+        plain += placeholder
+        parts.push({ type: 'text', text: placeholder })
+        continue
+      }
+      hasImage = true
+      parts.push({
+        type: 'image_url',
+        image_url: { url: imageUrlFor(block, imageUrls) },
+      })
+    }
+  }
+  if (!hasImage) return plain
+  return parts.filter((part) => part.type !== 'text' || part.text.length > 0)
+}
+
+function mapMessages(messages = [], { includeReasoningContent = false, imageUrls } = {}) {
   const out = []
   for (const message of messages) {
     if (!message || typeof message !== 'object') continue
     const blocks = blocksOf(message)
     const role = message.role
     if (role === 'system' || role === 'developer') {
-      out.push({ role: 'system', content: textOf(blocks) })
+      out.push({ role: 'system', content: mapContent(blocks, imageUrls) })
       continue
     }
     if (role === 'user') {
-      out.push({ role: 'user', content: textOf(blocks) })
+      out.push({ role: 'user', content: mapContent(blocks, imageUrls) })
       continue
     }
     if (role === 'assistant') {
+      if (blocks.some((block) => block && block.type === 'image')) {
+        throw new Error('images cannot be sent in assistant messages')
+      }
       const reasoningContent = blocks
         .filter((block) => block && block.type === 'reasoning' && typeof block.text === 'string')
         .map((block) => block.text)
@@ -47,7 +89,11 @@ function mapMessages(messages = [], { includeReasoningContent = false } = {}) {
     }
     if (role === 'tool') {
       const callId = message.toolCallId ?? message.source?.callId ?? ''
-      out.push({ role: 'tool', tool_call_id: String(callId), content: textOf(blocks) })
+      out.push({
+        role: 'tool',
+        tool_call_id: String(callId),
+        content: mapContent(blocks, imageUrls),
+      })
     }
   }
   return out
@@ -83,12 +129,13 @@ export function buildOpenAiChatRequest({
   stop,
   reasoningEffort,
   includeReasoningContent = false,
+  imageUrls,
 } = {}) {
   const mapped = []
   if (typeof system === 'string' && system.length > 0) {
     mapped.push({ role: 'system', content: system })
   }
-  mapped.push(...mapMessages(messages, { includeReasoningContent }))
+  mapped.push(...mapMessages(messages, { includeReasoningContent, imageUrls }))
   const body = {
     model: String(model ?? ''),
     messages: mapped,

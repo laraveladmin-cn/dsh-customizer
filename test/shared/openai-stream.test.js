@@ -199,3 +199,68 @@ test('DeepSeek OpenAI-compatible requests carry thinking controls and reasoning 
   assert.deepEqual(off.thinking, { type: 'disabled' })
   assert.equal('reasoning_effort' in off, false)
 })
+
+test('OpenAI chat requests map retained and offloaded images into supported content parts', () => {
+  const attachment = {
+    attachmentId: 'sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+    mediaType: 'image/png',
+    bytes: 3,
+    width: 640,
+    height: 480,
+    name: 'shot.png',
+  }
+  const dataUrl = 'data:image/png;base64,AQID'
+  const imageUrls = new Map([[attachment.attachmentId, dataUrl]])
+  const body = buildOpenAiChatRequest({
+    model: 'deepseek-flash',
+    imageUrls,
+    messages: [
+      { role: 'system', content: [{ type: 'text', text: 'sys' }, { type: 'image', attachment }] },
+      { role: 'user', content: [{ type: 'text', text: 'see' }, { type: 'image', attachment }] },
+      { role: 'tool', toolCallId: 'call_1', content: [{ type: 'image', attachment }, { type: 'text', text: 'result' }] },
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: 'old ' },
+          { type: 'image', attachment, offloaded: true },
+          { type: 'text', text: ' end' },
+        ],
+      },
+    ],
+  })
+  assert.deepEqual(body.messages[0].content, [
+    { type: 'text', text: 'sys' },
+    { type: 'image_url', image_url: { url: dataUrl } },
+  ])
+  assert.deepEqual(body.messages[1].content, [
+    { type: 'text', text: 'see' },
+    { type: 'image_url', image_url: { url: dataUrl } },
+  ])
+  assert.deepEqual(body.messages[2], {
+    role: 'tool',
+    tool_call_id: 'call_1',
+    content: [
+      { type: 'image_url', image_url: { url: dataUrl } },
+      { type: 'text', text: 'result' },
+    ],
+  })
+  assert.equal(typeof body.messages[3].content, 'string')
+  assert.match(body.messages[3].content, /^old \[image omitted to fit request image limits; "shot\.png" \(sha256:01234567/)
+  assert.match(body.messages[3].content, / end$/)
+
+  assert.throws(
+    () => buildOpenAiChatRequest({
+      model: 'deepseek-flash',
+      messages: [{ role: 'user', content: [{ type: 'image', attachment }] }],
+    }),
+    /missing from the prepared request/,
+  )
+  assert.throws(
+    () => buildOpenAiChatRequest({
+      model: 'deepseek-flash',
+      imageUrls,
+      messages: [{ role: 'assistant', content: [{ type: 'image', attachment }] }],
+    }),
+    /assistant messages/,
+  )
+})

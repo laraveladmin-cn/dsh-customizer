@@ -1,9 +1,21 @@
+import { Buffer } from 'node:buffer'
+
 import { localizedTextDefault } from '../../shared/localize.js'
+import { inputModalitiesFor, isDeepSeekModel } from '../../shared/model-capabilities.js'
+import {
+  estimateVisionTokens,
+  imageRequestTargetFor,
+  offloadedImageText,
+  textOnlyImageText,
+} from '../../shared/openai-image.js'
 import { buildOpenAiChatRequest, chatCompletionsUrl } from '../../shared/openai-request.js'
 import { OpenAiStreamMapper } from '../../shared/openai-stream.js'
 import { createSseParser } from '../../shared/sse.js'
 
 const ATTRIBUTION_USER_AGENT = 'deepseek-harness/0.4.0 (+https://github.com/deepseek-ai/deepseek-harness)'
+const IMAGE_MEDIA_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp'])
+const MAX_REQUEST_IMAGES = 600
+const MAX_REQUEST_IMAGE_BASE64_BYTES = 40 * 1024 * 1024
 
 // Matches the visible official DeepSeek selector levels (the official
 // providers hide "off" in the model menu); the adapter maps to DeepSeek's
@@ -13,13 +25,6 @@ const DEEPSEEK_REASONING_EFFORTS = [
   { id: 'high', name: 'High', description: 'The default balance for most tasks.' },
   { id: 'max', name: 'Max', description: 'Reserve for the hardest quality-first tasks.' },
 ]
-
-function isDeepSeekModel(snapshot, model) {
-  const provider = String(snapshot?.provider || '').toLowerCase()
-  const baseUrl = String(snapshot?.baseUrl || '').toLowerCase()
-  const id = String(model || '').toLowerCase()
-  return provider.includes('deepseek') || baseUrl.includes('deepseek') || id.startsWith('deepseek-')
-}
 
 function reasoningInfoFor(snapshot, model) {
   if (!isDeepSeekModel(snapshot, model)) return undefined
@@ -90,6 +95,7 @@ export class OpenAiCompletionsAdapter {
     readModelRecord,
     fetchImpl = fetch,
     now = () => Date.now(),
+    getAttachments = () => undefined,
   }) {
     const { token: _token, ...safeSnapshot } = snapshot || {}
     this.routeName = routeName
@@ -98,6 +104,7 @@ export class OpenAiCompletionsAdapter {
     this.readModelRecord = readModelRecord
     this.fetchImpl = fetchImpl
     this.now = now
+    this.getAttachments = getAttachments
     this.expiresAtMs = snapshot.expiresAt ? Date.parse(snapshot.expiresAt) : null
   }
 
@@ -110,17 +117,23 @@ export class OpenAiCompletionsAdapter {
     return undefined
   }
 
-  imageRequestPricing() {
-    return undefined
+  imageRequestPricing(_provider, model) {
+    const entry = this.snapshot.models.find((item) => item.id === model)
+    if (!entry) return undefined
+    const imageCapable = inputModalitiesFor(this.snapshot, model).includes('image')
+    return {
+      priceImages: (images) => images.map((block) => {
+        const ref = block?.attachment || {}
+        if (!imageCapable) return { visualTokens: 0, text: textOnlyImageText(ref) }
+        if (block?.offloaded === true) return { visualTokens: 0, text: offloadedImageText(ref) }
+        const target = this.imageRequestTarget(this.routeName, model, ref)
+        return { visualTokens: estimateVisionTokens(target.width, target.height), text: '' }
+      }),
+    }
   }
 
   imageRequestTarget(_provider, _model, image) {
-    return {
-      width: image.width,
-      height: image.height,
-      maxImageBytes: image.bytes,
-      imageTargetBytes: image.bytes,
-    }
+    return imageRequestTargetFor(image)
   }
 
   async listModels() {
@@ -129,7 +142,7 @@ export class OpenAiCompletionsAdapter {
       id: model.id,
       name: localizedTextDefault(model.displayName) || model.id,
       ...(badgeForDsh(model.badge) ? { badge: badgeForDsh(model.badge) } : {}),
-      inputModalities: ['text'],
+      inputModalities: inputModalitiesFor(this.snapshot, model.id),
     }))
   }
 
@@ -140,7 +153,7 @@ export class OpenAiCompletionsAdapter {
       provider,
       id: model,
       name: localizedTextDefault(entry?.displayName) || model,
-      inputModalities: ['text'],
+      inputModalities: inputModalitiesFor(this.snapshot, model),
     }
     if (entry?.contextWindow) resolved.context = { contextWindow: entry.contextWindow }
     if (entry?.maxTokens) resolved.defaultMaxTokens = entry.maxTokens
@@ -155,6 +168,53 @@ export class OpenAiCompletionsAdapter {
       model: resolved,
       stream: (options) => this.stream(options),
     }
+  }
+
+  async prepareImages(messages = [], model, signal) {
+    const blocks = []
+    for (const message of messages) {
+      if (!message || typeof message !== 'object' || !Array.isArray(message.content)) continue
+      for (const block of message.content) {
+        if (!block || block.type !== 'image') continue
+        if (message.role === 'assistant') throw new Error('images cannot be sent in assistant messages')
+        blocks.push(block)
+      }
+    }
+    const retained = blocks.filter((block) => block.offloaded !== true)
+    if (retained.length === 0) return new Map()
+    if (!inputModalitiesFor(this.snapshot, model).includes('image')) {
+      throw new Error('the selected model does not accept images')
+    }
+    if (retained.length > MAX_REQUEST_IMAGES) throw new Error('too many images')
+    const getAttachments = typeof this.getAttachments === 'function' ? this.getAttachments : undefined
+    const attachments = getAttachments ? getAttachments() : undefined
+    if (!attachments || typeof attachments.readImageRequest !== 'function') {
+      throw new Error('image attachments are unavailable')
+    }
+    const urls = new Map()
+    let totalBase64Bytes = 0
+    for (const block of retained) {
+      const ref = block.attachment
+      const id = typeof ref?.attachmentId === 'string' ? ref.attachmentId : ''
+      if (!id) throw new Error('image attachment is invalid')
+      if (urls.has(id)) continue
+      if (signal?.aborted) throw new Error('aborted')
+      const version = await attachments.readImageRequest(
+        ref,
+        this.imageRequestTarget(this.routeName, model, ref),
+        signal,
+      )
+      if (signal?.aborted) throw new Error('aborted')
+      const data = version?.data
+      if (!(data instanceof Uint8Array) || data.length === 0 || !IMAGE_MEDIA_TYPES.has(version?.mediaType)) {
+        throw new Error('request image is invalid')
+      }
+      const encoded = Buffer.from(data).toString('base64')
+      totalBase64Bytes += encoded.length
+      if (totalBase64Bytes > MAX_REQUEST_IMAGE_BASE64_BYTES) throw new Error('request image payload is too large')
+      urls.set(id, `data:${version.mediaType};base64,${encoded}`)
+    }
+    return urls
   }
 
   async *stream(options) {
@@ -191,6 +251,18 @@ export class OpenAiCompletionsAdapter {
       return
     }
 
+    let imageUrls
+    try {
+      imageUrls = await this.prepareImages(options.messages, options.model, signal)
+    } catch {
+      if (signal?.aborted) {
+        yield failureChunk('ABORTED', 'Request aborted', { aborted: true })
+      } else {
+        yield failureChunk('INVALID_REQUEST', 'The model request images could not be prepared')
+      }
+      return
+    }
+
     let body
     const deepSeekReasoning = isDeepSeekModel(this.snapshot, options.model)
     try {
@@ -204,6 +276,7 @@ export class OpenAiCompletionsAdapter {
         stop: options.stop,
         reasoningEffort: deepSeekReasoning ? effectiveReasoningEffort(options.reasoningEffort) : undefined,
         includeReasoningContent: deepSeekReasoning,
+        imageUrls,
       })
     } catch {
       yield failureChunk('INVALID_REQUEST', 'The model request could not be prepared')

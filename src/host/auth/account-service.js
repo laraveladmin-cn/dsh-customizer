@@ -55,6 +55,7 @@ export function createAccountService(options = {}) {
     getLlm: options.getLlm,
     getDefaultModel: options.getDefaultModel,
     credentialStore,
+    getAttachments: options.getAttachments,
     fetchImpl,
     now,
     logger,

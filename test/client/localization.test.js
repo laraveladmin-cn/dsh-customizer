@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { SUPPORTED_LOCALES } from '../../src/shared/constants.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const GUIDE_URL = 'https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/lib/SERVER_AGENT_GUIDE.md'
+const GUIDE_URL = 'https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.4/lib/SERVER_AGENT_GUIDE.md'
 
 test('all 19 locales have metadata, README and localized detail docs', async () => {
   assert.equal(SUPPORTED_LOCALES.length, 19)

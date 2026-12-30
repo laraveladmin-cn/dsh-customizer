@@ -80,6 +80,7 @@ export function apply(ctx, config = {}) {
         typeof scope.on === 'function' ? scope.on('webserver/request', listener) : () => {}
       ),
       getCredentials: () => getService('credentials'),
+      getAttachments,
       getLlm: () => getService('llm'),
       getMcpManager: () => getService('mcpManager'),
       getSkills: () => getService('skills'),

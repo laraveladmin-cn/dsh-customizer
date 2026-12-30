@@ -27,6 +27,29 @@ function snapshotWith(mutate = () => {}) {
   return validated.snapshot
 }
 
+function deepSeekSnapshot() {
+  return snapshotWith((raw) => {
+    raw.model.provider = 'deepseek'
+    raw.model.displayName = { default: 'HyperfAdmin' }
+    raw.model.baseUrl = 'https://api.deepseek.com'
+    raw.model.defaultModel = 'deepseek-flash'
+    raw.model.models = [
+      {
+        id: 'deepseek-flash',
+        displayName: { default: 'DeepSeek-V4.1-Flash' },
+        contextWindow: 1048576,
+        maxTokens: 393216,
+      },
+      {
+        id: 'deepseek-v4-pro',
+        displayName: { default: 'DeepSeek-V4-Pro' },
+        contextWindow: 1048576,
+        maxTokens: 393216,
+      },
+    ]
+  })
+}
+
 function sseResponse(chunks, status = 200) {
   const encoder = new TextEncoder()
   return new Response(new ReadableStream({
@@ -202,6 +225,172 @@ test('DeepSeek models advertise official reasoning levels and send thinking cont
   }
 })
 
+test('DeepSeek Flash advertises image input and sends normalized images to the official API', async () => {
+  const requests = []
+  const reads = []
+  const attachment = {
+    attachmentId: 'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+    mediaType: 'image/png',
+    bytes: 4,
+    width: 8192,
+    height: 4096,
+    name: 'shot.png',
+  }
+  const adapter = new OpenAiCompletionsAdapter({
+    routeName: 'dsh-customizer-deepseek',
+    snapshot: deepSeekSnapshot().model,
+    generationId: 'gen-1',
+    readModelRecord: async () => ({
+      generationId: 'gen-1',
+      token: 'secret',
+      expiresAt: '2030-01-01T00:00:00Z',
+    }),
+    getAttachments: () => ({
+      async readImageRequest(ref, target) {
+        reads.push({ ref, target })
+        return {
+          attachment: ref,
+          mediaType: 'image/png',
+          data: new Uint8Array([1, 2, 3]),
+          bytes: 3,
+          width: target.width,
+          height: target.height,
+        }
+      },
+    }),
+    fetchImpl: async (url, init) => {
+      requests.push({ url, init })
+      return sseResponse([
+        'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\n',
+        'data: [DONE]\n\n',
+      ])
+    },
+  })
+
+  assert.deepEqual(
+    (await adapter.listModels()).map(({ id, inputModalities }) => ({ id, inputModalities })),
+    [
+      { id: 'deepseek-flash', inputModalities: ['text', 'image'] },
+      { id: 'deepseek-v4-pro', inputModalities: ['text'] },
+    ],
+  )
+  const resolved = await adapter.resolveModel('dsh-customizer-deepseek', 'deepseek-flash')
+  assert.deepEqual(resolved.inputModalities, ['text', 'image'])
+  assert.deepEqual(
+    (await adapter.resolveModel('dsh-customizer-deepseek', 'deepseek-v4-pro')).inputModalities,
+    ['text'],
+  )
+  const route = 'dsh-customizer-deepseek'
+  const pricing = adapter.imageRequestPricing(route, 'deepseek-flash')
+  const prices = pricing.priceImages([
+    { type: 'image', attachment },
+    { type: 'image', attachment, offloaded: true },
+  ])
+  assert.ok(prices[0].visualTokens > 0 && prices[0].visualTokens <= 1024)
+  assert.equal(prices[0].text, '')
+  assert.equal(prices[1].visualTokens, 0)
+  assert.match(prices[1].text, /^\[image omitted to fit request image limits; "shot\.png"/)
+  assert.match(
+    adapter.imageRequestPricing(route, 'deepseek-v4-pro').priceImages([{ type: 'image', attachment }])[0].text,
+    /accepts text only/,
+  )
+  assert.equal(adapter.imageRequestPricing(route, 'missing-model'), undefined)
+
+  const chunks = await collect(adapter.stream({
+    model: 'deepseek-flash',
+    messages: [
+      {
+        role: 'user',
+        content: [{ type: 'text', text: 'look' }, { type: 'image', attachment }],
+      },
+      { role: 'assistant', content: [{ type: 'text', text: 'ok' }] },
+      {
+        role: 'tool',
+        toolCallId: 'call_1',
+        content: [{ type: 'image', attachment }, { type: 'text', text: 'result' }],
+      },
+      { role: 'user', content: [{ type: 'image', attachment, offloaded: true }] },
+    ],
+  }))
+  assert.equal(chunks.at(-1).type, 'finish')
+  assert.equal(reads.length, 1)
+  assert.deepEqual(reads[0].target, {
+    width: 4096,
+    height: 2048,
+    maxImageBytes: 32 * 1024 * 1024,
+    imageTargetBytes: 2 * 1024 * 1024,
+  })
+  assert.equal(requests.length, 1)
+  assert.equal(requests[0].url, 'https://api.deepseek.com/chat/completions')
+  const body = JSON.parse(requests[0].init.body)
+  assert.equal(body.model, 'deepseek-flash')
+  assert.deepEqual(body.messages[0].content, [
+    { type: 'text', text: 'look' },
+    { type: 'image_url', image_url: { url: 'data:image/png;base64,AQID' } },
+  ])
+  assert.deepEqual(body.messages[2].content, [
+    { type: 'image_url', image_url: { url: 'data:image/png;base64,AQID' } },
+    { type: 'text', text: 'result' },
+  ])
+  assert.equal(typeof body.messages[3].content, 'string')
+  assert.match(body.messages[3].content, /image omitted to fit request image limits/)
+})
+
+test('image requests fail cleanly without a vision model or attachment service', async () => {
+  const attachment = {
+    attachmentId: 'sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+    mediaType: 'image/jpeg',
+    bytes: 4,
+    width: 100,
+    height: 100,
+  }
+  let fetchCount = 0
+  const make = (options = {}) => new OpenAiCompletionsAdapter({
+    routeName: 'dsh-customizer-deepseek',
+    snapshot: deepSeekSnapshot().model,
+    generationId: 'gen-1',
+    readModelRecord: async () => ({
+      generationId: 'gen-1',
+      token: 'secret',
+      expiresAt: '2030-01-01T00:00:00Z',
+    }),
+    fetchImpl: async () => {
+      fetchCount += 1
+      return sseResponse([
+        'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\n',
+        'data: [DONE]\n\n',
+      ])
+    },
+    ...options,
+  })
+  const imageMessage = [{ role: 'user', content: [{ type: 'image', attachment }] }]
+
+  const missing = await collect(make().stream({ model: 'deepseek-flash', messages: imageMessage }))
+  assert.equal(missing[0].reason.kind, 'error')
+  assert.equal(missing[0].reason.failure.code, 'INVALID_REQUEST')
+  assert.equal(fetchCount, 0)
+
+  const textOnly = await collect(make().stream({ model: 'deepseek-v4-pro', messages: imageMessage }))
+  assert.equal(textOnly[0].reason.failure.code, 'INVALID_REQUEST')
+  assert.equal(fetchCount, 0)
+
+  const assistant = await collect(make({
+    getAttachments: () => ({ readImageRequest: async () => { throw new Error('must not read') } }),
+  }).stream({
+    model: 'deepseek-flash',
+    messages: [{ role: 'assistant', content: [{ type: 'image', attachment }] }],
+  }))
+  assert.equal(assistant[0].reason.failure.code, 'INVALID_REQUEST')
+  assert.equal(fetchCount, 0)
+
+  const offloaded = await collect(make().stream({
+    model: 'deepseek-flash',
+    messages: [{ role: 'user', content: [{ type: 'image', attachment, offloaded: true }] }],
+  }))
+  assert.equal(offloaded.at(-1).type, 'finish')
+  assert.equal(fetchCount, 1)
+})
+
 test('OpenAI completions adapter maps HTTP errors, malformed streams, expiry and cancellation', async () => {
   const base = {
     routeName: 'dsh-customizer-customer-system',
@@ -327,6 +516,77 @@ test('model runtime registers a stable route, saves and restores the default sel
   assert.equal(credentials.getRecord('dsh-customizer/model'), undefined)
   assert.deepEqual(defaults.currentSelection(), { provider: 'deepseek', model: 'native-model' })
   assert.deepEqual(runtime.state(), { available: false, provider: null, model: null })
+})
+
+test('model runtime forwards the attachment provider to the active image-capable adapter', async () => {
+  const credentials = new FakeCredentials()
+  const store = createCredentialStore({ credentials })
+  const llm = new FakeLlm()
+  const defaults = new FakeDefaultModel()
+  const attachment = {
+    attachmentId: 'sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+    mediaType: 'image/png',
+    bytes: 1,
+    width: 32,
+    height: 32,
+  }
+  const requests = []
+  let reads = 0
+  const runtime = createModelRuntime({
+    getLlm: () => llm,
+    getDefaultModel: () => defaults,
+    credentialStore: store,
+    getAttachments: () => ({
+      async readImageRequest(ref, target) {
+        reads += 1
+        return {
+          attachment: ref,
+          mediaType: 'image/png',
+          data: new Uint8Array([1]),
+          bytes: 1,
+          width: target.width,
+          height: target.height,
+        }
+      },
+    }),
+    fetchImpl: async (_url, init) => {
+      requests.push(JSON.parse(init.body))
+      return sseResponse([
+        'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\n',
+        'data: [DONE]\n\n',
+      ])
+    },
+  })
+  const route = modelRouteName('deepseek')
+  const applied = await runtime.apply({
+    snapshot: deepSeekSnapshot(),
+    sessionId: 'sess-image',
+    environmentKey: 'env',
+    revision: 1,
+  })
+  assert.equal(applied.available, true)
+  const router = llm.adapterFor(route)
+  assert.deepEqual(
+    (await router.listModels(route)).map(({ id, inputModalities }) => ({ id, inputModalities })),
+    [
+      { id: 'deepseek-flash', inputModalities: ['text', 'image'] },
+      { id: 'deepseek-v4-pro', inputModalities: ['text'] },
+    ],
+  )
+  const prepared = await router.prepareCall(route, 'deepseek-flash')
+  const chunks = await collect(prepared.stream({
+    provider: route,
+    model: 'deepseek-flash',
+    messages: [{ role: 'user', content: [{ type: 'image', attachment }] }],
+  }))
+  assert.equal(chunks.at(-1).type, 'finish')
+  assert.equal(reads, 1)
+  assert.equal(requests.length, 1)
+  assert.deepEqual(requests[0].messages[0].content, [{
+    type: 'image_url',
+    image_url: { url: 'data:image/png;base64,AQ==' },
+  }])
+  await runtime.dispose()
 })
 
 test('model runtime adopts the authorized model when no default model is selected', async () => {
