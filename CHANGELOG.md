@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 — 2026-12-30
+
+- Fix restored custom-system login appearing signed out after a DSH restart: wait for the Host credentials service during plugin startup, do not let a transient credential read failure become a permanent signed-out state, and retry initialization on the next account state read. Retry the client account-presence refresh after transient startup route failures so the account launcher and settings item recover automatically.
+
 ## 0.2.2 — 2026-12-30
 
 - Add DeepSeek official reasoning levels (Low / High / Max, default High) to custom model metadata so DSH's model picker shows the same reasoning control as official DeepSeek; map selections to DeepSeek's OpenAI-compatible `thinking` and `reasoning_effort` request fields and replay `reasoning_content` in assistant history for tool calls. Other OpenAI-compatible providers remain unaffected.

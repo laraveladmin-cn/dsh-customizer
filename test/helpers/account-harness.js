@@ -192,6 +192,7 @@ export async function createAccountHarness(options = {}) {
     getOrigin: () => options.callbackOrigin || CALLBACK_ORIGIN,
     onWebRequest: web.onWebRequest,
     credentials,
+    getCredentials: options.getCredentials,
     getLlm: () => llm,
     getDefaultModel: () => defaults,
     getMcpManager: () => mcpManager,

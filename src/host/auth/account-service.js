@@ -227,18 +227,23 @@ export function createAccountService(options = {}) {
   async function ensureInitialized() {
     if (initialized) return
     if (!initPromise) {
-      initPromise = initialize().catch((error) => {
-        logCode(error?.code || 'INIT_FAILED')
-        initialized = true
-      })
+      initPromise = initialize()
+        .catch((error) => {
+          // A service may still be mounting during DSH startup (for example
+          // credentials). Do not turn a transient read failure into a
+          // permanent signed-out state; the next state read retries.
+          logCode(error?.code || 'INIT_FAILED')
+        })
+        .finally(() => {
+          initPromise = null
+        })
     }
     await initPromise
   }
 
   async function initialize() {
     const env = environmentKey()
-    let record = null
-    try { record = await credentialStore.readOAuth() } catch { record = null }
+    const record = await credentialStore.readOAuth()
     if (disposed) {
       initialized = true
       return

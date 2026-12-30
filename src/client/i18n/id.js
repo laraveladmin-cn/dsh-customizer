@@ -259,6 +259,7 @@ export const id = {
   "CONTENT_REFUSED": "Kemampuan ini sementara tidak tersedia. Coba lagi nanti.",
   "CONTEXT_WINDOW_EXCEEDED": "Kemampuan ini sementara tidak tersedia. Coba lagi nanti.",
   "CREDENTIAL_REMOVE_FAILED": "Layanan sementara tidak tersedia. Coba lagi nanti.",
+  "CREDENTIALS_UNAVAILABLE": "Layanan sementara tidak tersedia. Coba lagi nanti.",
   "DISPOSED": "Layanan sementara tidak tersedia. Coba lagi nanti.",
   "DISPOSE_FAILED": "Layanan sementara tidak tersedia. Coba lagi nanti.",
   "EMPTY_RESPONSE": "Layanan sementara tidak tersedia. Coba lagi nanti.",

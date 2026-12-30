@@ -7,6 +7,7 @@ import {
   createAccountHarness,
 } from '../helpers/account-harness.js'
 import {
+  FakeCredentials,
   makeRequest,
   makeResponse,
 } from '../helpers/account-fakes.js'
@@ -208,6 +209,39 @@ test('stored credentials restore an authorized session and sync capabilities on 
     assert.deepEqual(h.llm.providers(), ['dsh-customizer-customer-system'])
     assert.equal(h.mcpManager.registrations.size, 1)
     assert.ok(h.skills.provider('dsh-customizer'))
+  } finally {
+    await h.close()
+  }
+})
+
+test('startup retries credential reads while the credentials service is still mounting', async () => {
+  const credentials = new FakeCredentials()
+  let available = false
+  const h = await createAccountHarness({
+    credentials,
+    getCredentials: () => (available ? credentials : undefined),
+  })
+  try {
+    h.state.lastAccessToken = 'restore-access'
+    h.state.lastRefreshToken = 'restore-refresh'
+    h.credentials.records.set('dsh-customizer/oauth', {
+      kind: 'grant',
+      payload: oauthRecordFor(h.server),
+    })
+    const initial = await h.account.getState()
+    assert.equal(initial.phase, 'signed-out')
+    assert.ok(h.credentials.records.has('dsh-customizer/oauth'))
+
+    available = true
+    const restored = await h.account.getState()
+    assert.equal(restored.phase, 'authorized')
+    assert.deepEqual(restored.account, { id: 'u_1001', displayName: '王小明' })
+    const synced = await h.account.sync()
+    assert.equal(synced.sync.status, 'idle')
+    assert.equal(synced.model.available, true)
+    assert.equal(h.state.entitlementRequests.length >= 1, true)
+    assert.equal(h.llm.providers().length, 1)
+    assert.ok(h.credentials.getRef('DSH_CUSTOMIZER_MCP_SYSTEM_TOOLS'))
   } finally {
     await h.close()
   }

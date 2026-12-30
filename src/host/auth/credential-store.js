@@ -37,7 +37,11 @@ export function createCredentialStore({ credentials, getCredentials } = {}) {
 
   async function readGrant(id) {
     const service = current()
-    if (!service) return null
+    if (!service) {
+      const error = new Error('credentials service is unavailable')
+      error.code = 'CREDENTIALS_UNAVAILABLE'
+      throw error
+    }
     const record = await service.readRecord(credentialRecordKey(id))
     return parseGrant(record)
   }

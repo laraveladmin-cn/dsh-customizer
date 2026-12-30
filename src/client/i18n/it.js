@@ -259,6 +259,7 @@ export const it = {
   "CONTENT_REFUSED": "Questa funzionalità è temporaneamente non disponibile. Riprova più tardi.",
   "CONTEXT_WINDOW_EXCEEDED": "Questa funzionalità è temporaneamente non disponibile. Riprova più tardi.",
   "CREDENTIAL_REMOVE_FAILED": "Servizio temporaneamente non disponibile. Riprova più tardi.",
+  "CREDENTIALS_UNAVAILABLE": "Servizio temporaneamente non disponibile. Riprova più tardi.",
   "DISPOSED": "Servizio temporaneamente non disponibile. Riprova più tardi.",
   "DISPOSE_FAILED": "Servizio temporaneamente non disponibile. Riprova più tardi.",
   "EMPTY_RESPONSE": "Servizio temporaneamente non disponibile. Riprova più tardi.",

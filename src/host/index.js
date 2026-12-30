@@ -23,8 +23,9 @@ function environmentKeyFor(rawConfig) {
 }
 
 /**
- * Host half of the bundle. Routes exist only while the WebServer and the
- * profile config editor are available; headless compositions stay untouched.
+ * Host half of the bundle. Routes exist only while the credential store,
+ * WebServer and the profile config editor are available; headless
+ * compositions stay untouched.
  */
 export function apply(ctx, config = {}) {
   const dataDir = resolveDataDir()
@@ -35,7 +36,7 @@ export function apply(ctx, config = {}) {
   const getRawConfig = () => config || {}
 
   if (typeof ctx.inject !== 'function') return
-  ctx.inject(['webServer', 'configEditor'], (scope) => {
+  ctx.inject(['credentials', 'webServer', 'configEditor'], (scope) => {
     const service = createConfigService({
       configEditor: scope.configEditor,
       entry,

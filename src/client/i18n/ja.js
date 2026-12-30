@@ -259,6 +259,7 @@ export const ja = {
   "CONTENT_REFUSED": "この機能は一時的に利用できません。後でもう一度お試しください。",
   "CONTEXT_WINDOW_EXCEEDED": "この機能は一時的に利用できません。後でもう一度お試しください。",
   "CREDENTIAL_REMOVE_FAILED": "サービスは一時的に利用できません。後でもう一度お試しください。",
+  "CREDENTIALS_UNAVAILABLE": "サービスは一時的に利用できません。後でもう一度お試しください。",
   "DISPOSED": "サービスは一時的に利用できません。後でもう一度お試しください。",
   "DISPOSE_FAILED": "サービスは一時的に利用できません。後でもう一度お試しください。",
   "EMPTY_RESPONSE": "サービスは一時的に利用できません。後でもう一度お試しください。",

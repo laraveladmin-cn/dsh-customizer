@@ -259,6 +259,7 @@ export const tr = {
   "CONTENT_REFUSED": "Bu yetenek geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",
   "CONTEXT_WINDOW_EXCEEDED": "Bu yetenek geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",
   "CREDENTIAL_REMOVE_FAILED": "Hizmet geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",
+  "CREDENTIALS_UNAVAILABLE": "Hizmet geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",
   "DISPOSED": "Hizmet geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",
   "DISPOSE_FAILED": "Hizmet geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",
   "EMPTY_RESPONSE": "Hizmet geçici olarak kullanılamıyor. Daha sonra yeniden deneyin.",

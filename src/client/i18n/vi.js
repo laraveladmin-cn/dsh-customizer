@@ -259,6 +259,7 @@ export const vi = {
   "CONTENT_REFUSED": "Khả năng này tạm thời không khả dụng. Hãy thử lại sau.",
   "CONTEXT_WINDOW_EXCEEDED": "Khả năng này tạm thời không khả dụng. Hãy thử lại sau.",
   "CREDENTIAL_REMOVE_FAILED": "Dịch vụ tạm thời không khả dụng. Hãy thử lại sau.",
+  "CREDENTIALS_UNAVAILABLE": "Dịch vụ tạm thời không khả dụng. Hãy thử lại sau.",
   "DISPOSED": "Dịch vụ tạm thời không khả dụng. Hãy thử lại sau.",
   "DISPOSE_FAILED": "Dịch vụ tạm thời không khả dụng. Hãy thử lại sau.",
   "EMPTY_RESPONSE": "Dịch vụ tạm thời không khả dụng. Hãy thử lại sau.",

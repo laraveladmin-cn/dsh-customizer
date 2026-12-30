@@ -259,6 +259,7 @@ export const fr = {
   "CONTENT_REFUSED": "Cette fonctionnalité est temporairement indisponible. Réessayez plus tard.",
   "CONTEXT_WINDOW_EXCEEDED": "Cette fonctionnalité est temporairement indisponible. Réessayez plus tard.",
   "CREDENTIAL_REMOVE_FAILED": "Service temporairement indisponible. Réessayez plus tard.",
+  "CREDENTIALS_UNAVAILABLE": "Service temporairement indisponible. Réessayez plus tard.",
   "DISPOSED": "Service temporairement indisponible. Réessayez plus tard.",
   "DISPOSE_FAILED": "Service temporairement indisponible. Réessayez plus tard.",
   "EMPTY_RESPONSE": "Service temporairement indisponible. Réessayez plus tard.",

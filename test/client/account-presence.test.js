@@ -128,3 +128,36 @@ test('presence store clears a stale signed-in snapshot when the plugin route is 
   assert.equal(store.getSnapshot().account, null)
   store.dispose()
 })
+
+test('presence store retries automatic startup refresh after a transient route failure', async () => {
+  let attempts = 0
+  const timers = []
+  const store = createAccountPresenceStore({
+    loadAccount: async () => {
+      attempts += 1
+      if (attempts === 1) {
+        const error = new Error('HTTP_404')
+        error.status = 404
+        error.code = 'HTTP_404'
+        throw error
+      }
+      return { state: { phase: 'authorized', account: { id: 'u_1', displayName: '王小明' } } }
+    },
+    target: new EventTarget(),
+    setTimeoutImpl: (callback, ms) => {
+      const timer = { callback, ms, cleared: false }
+      timers.push(timer)
+      return timer
+    },
+    clearTimeoutImpl: (timer) => { timer.cleared = true },
+  })
+  await store.start()
+  assert.equal(attempts, 1)
+  assert.equal(store.getSnapshot().ready, false)
+  assert.equal(timers.length, 1)
+  assert.equal(timers[0].ms, 4000)
+  timers[0].callback()
+  await until(() => store.getSnapshot().authorized === true)
+  assert.equal(attempts, 2)
+  store.dispose()
+})

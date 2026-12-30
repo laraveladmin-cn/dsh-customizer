@@ -259,6 +259,7 @@ export const es = {
   "CONTENT_REFUSED": "Esta capacidad no está disponible temporalmente. Inténtalo de nuevo más tarde.",
   "CONTEXT_WINDOW_EXCEEDED": "Esta capacidad no está disponible temporalmente. Inténtalo de nuevo más tarde.",
   "CREDENTIAL_REMOVE_FAILED": "Servicio no disponible temporalmente. Inténtalo de nuevo más tarde.",
+  "CREDENTIALS_UNAVAILABLE": "Servicio no disponible temporalmente. Inténtalo de nuevo más tarde.",
   "DISPOSED": "Servicio no disponible temporalmente. Inténtalo de nuevo más tarde.",
   "DISPOSE_FAILED": "Servicio no disponible temporalmente. Inténtalo de nuevo más tarde.",
   "EMPTY_RESPONSE": "Servicio no disponible temporalmente. Inténtalo de nuevo más tarde.",

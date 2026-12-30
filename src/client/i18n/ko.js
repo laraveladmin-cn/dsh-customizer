@@ -259,6 +259,7 @@ export const ko = {
   "CONTENT_REFUSED": "이 기능을 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "CONTEXT_WINDOW_EXCEEDED": "이 기능을 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "CREDENTIAL_REMOVE_FAILED": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
+  "CREDENTIALS_UNAVAILABLE": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "DISPOSED": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "DISPOSE_FAILED": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
   "EMPTY_RESPONSE": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",

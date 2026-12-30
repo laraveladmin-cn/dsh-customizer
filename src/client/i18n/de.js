@@ -259,6 +259,7 @@ export const de = {
   "CONTENT_REFUSED": "Diese Funktion ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
   "CONTEXT_WINDOW_EXCEEDED": "Diese Funktion ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
   "CREDENTIAL_REMOVE_FAILED": "Dienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
+  "CREDENTIALS_UNAVAILABLE": "Dienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
   "DISPOSED": "Dienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
   "DISPOSE_FAILED": "Dienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
   "EMPTY_RESPONSE": "Dienst vorübergehend nicht verfügbar. Bitte später erneut versuchen.",

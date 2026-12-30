@@ -50,14 +50,18 @@ export function createAccountPresenceStore({
   documentTarget = target?.document,
   eventName = ACCOUNT_CHANGED_EVENT,
   pollMs = 3000,
+  retryMs = 4000,
   setTimer = setInterval,
   clearTimer = clearInterval,
+  setTimeoutImpl = setTimeout,
+  clearTimeoutImpl = clearTimeout,
 } = {}) {
   let started = false
   let disposed = false
   let sequence = 0
   let controller
   let timer
+  let retryTimer
   let snapshot = { ready: false, authorized: false, phase: '', account: null }
   const listeners = new Set()
 
@@ -78,6 +82,21 @@ export function createAccountPresenceStore({
     timer = undefined
   }
 
+  function clearRetry() {
+    if (retryTimer === undefined) return
+    try { clearTimeoutImpl(retryTimer) } catch { /* ignore */ }
+    retryTimer = undefined
+  }
+
+  function scheduleRetry() {
+    if (disposed || retryTimer !== undefined) return
+    retryTimer = setTimeoutImpl(() => {
+      retryTimer = undefined
+      if (!disposed) void refresh()
+    }, retryMs)
+    retryTimer?.unref?.()
+  }
+
   function syncPolling(phase) {
     if (phase === 'authorizing' && timer === undefined && typeof setTimer === 'function') {
       timer = setTimer(() => { void refresh() }, pollMs)
@@ -96,6 +115,7 @@ export function createAccountPresenceStore({
       const response = await loadAccount(request.signal)
       if (disposed || token !== sequence || request.signal.aborted) return
       const phase = phaseOf(response)
+      clearRetry()
       publish({
         ready: true,
         authorized: isAccountAuthorized(response),
@@ -107,6 +127,9 @@ export function createAccountPresenceStore({
       if (disposed || token !== sequence || request.signal.aborted || error?.name === 'AbortError') return
       if (error?.status === 404 || error?.code === 'HTTP_404') {
         publish({ ready: false, authorized: false, phase: '', account: null })
+        scheduleRetry()
+      } else if (!snapshot.ready) {
+        scheduleRetry()
       }
       syncPolling('')
     } finally {
@@ -142,6 +165,7 @@ export function createAccountPresenceStore({
     controller?.abort()
     controller = undefined
     stopPolling()
+    clearRetry()
     target?.removeEventListener(eventName, handleRefresh)
     target?.removeEventListener('focus', handleRefresh)
     target?.removeEventListener('pageshow', handleRefresh)

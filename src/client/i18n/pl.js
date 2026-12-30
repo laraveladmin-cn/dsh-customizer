@@ -259,6 +259,7 @@ export const pl = {
   "CONTENT_REFUSED": "Ta funkcja jest tymczasowo niedostępna. Spróbuj ponownie później.",
   "CONTEXT_WINDOW_EXCEEDED": "Ta funkcja jest tymczasowo niedostępna. Spróbuj ponownie później.",
   "CREDENTIAL_REMOVE_FAILED": "Usługa tymczasowo niedostępna. Spróbuj ponownie później.",
+  "CREDENTIALS_UNAVAILABLE": "Usługa tymczasowo niedostępna. Spróbuj ponownie później.",
   "DISPOSED": "Usługa tymczasowo niedostępna. Spróbuj ponownie później.",
   "DISPOSE_FAILED": "Usługa tymczasowo niedostępna. Spróbuj ponownie później.",
   "EMPTY_RESPONSE": "Usługa tymczasowo niedostępna. Spróbuj ponownie później.",

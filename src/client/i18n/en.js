@@ -259,6 +259,7 @@ export const en = {
   "CONTENT_REFUSED": "This capability is unavailable. Please try again later.",
   "CONTEXT_WINDOW_EXCEEDED": "This capability is unavailable. Please try again later.",
   "CREDENTIAL_REMOVE_FAILED": "Service temporarily unavailable. Please try again later.",
+  "CREDENTIALS_UNAVAILABLE": "Service temporarily unavailable. Please try again later.",
   "DISPOSED": "Service temporarily unavailable. Please try again later.",
   "DISPOSE_FAILED": "Service temporarily unavailable. Please try again later.",
   "EMPTY_RESPONSE": "Service temporarily unavailable. Please try again later.",

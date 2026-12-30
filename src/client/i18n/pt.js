@@ -259,6 +259,7 @@ export const pt = {
   "CONTENT_REFUSED": "Esta capacidade está temporariamente indisponível. Tente novamente mais tarde.",
   "CONTEXT_WINDOW_EXCEEDED": "Esta capacidade está temporariamente indisponível. Tente novamente mais tarde.",
   "CREDENTIAL_REMOVE_FAILED": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
+  "CREDENTIALS_UNAVAILABLE": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
   "DISPOSED": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
   "DISPOSE_FAILED": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
   "EMPTY_RESPONSE": "Serviço temporariamente indisponível. Tente novamente mais tarde.",

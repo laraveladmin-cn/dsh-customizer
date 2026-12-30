@@ -14,6 +14,7 @@ import {
 function createFakeContext(services) {
   const registeredRoutes = []
   const effects = []
+  const injectedDeps = []
   const scope = {
     ...services,
     webServer: {
@@ -35,11 +36,13 @@ function createFakeContext(services) {
   return {
     routes: registeredRoutes,
     effects,
+    injectedDeps,
     ctx: {
       fiber: { entry: { id: 'dsh-customizer' } },
       logger: { warn() {} },
       get(name) { return name === 'attachments' ? undefined : services[name] },
       inject(deps, callback) {
+        injectedDeps.push(deps)
         callback(scope)
       },
     },
@@ -57,6 +60,7 @@ test('Host entry registers config and account routes and disposes account state'
   }
   const fake = createFakeContext(services)
   apply(fake.ctx, { serviceUrl: '', trustedOrigins: [], manual: {} })
+  assert.deepEqual(fake.injectedDeps[0], ['credentials', 'webServer', 'configEditor'])
   const paths = fake.routes.map((route) => route.path)
   for (const path of [
     '/dsh-customizer/api/state',

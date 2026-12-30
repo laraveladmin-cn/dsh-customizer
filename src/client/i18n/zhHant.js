@@ -259,6 +259,7 @@ export const zhHant = {
   "CONTENT_REFUSED": "此能力暫時無法使用，請稍後重試。",
   "CONTEXT_WINDOW_EXCEEDED": "此能力暫時無法使用，請稍後重試。",
   "CREDENTIAL_REMOVE_FAILED": "服務暫時無法使用，請稍後重試。",
+  "CREDENTIALS_UNAVAILABLE": "服務暫時無法使用，請稍後重試。",
   "DISPOSED": "服務暫時無法使用，請稍後重試。",
   "DISPOSE_FAILED": "服務暫時無法使用，請稍後重試。",
   "EMPTY_RESPONSE": "服務暫時無法使用，請稍後重試。",

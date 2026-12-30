@@ -259,6 +259,7 @@ export const zh = {
   "CONTENT_REFUSED": "该能力暂时不可用，请稍后重试。",
   "CONTEXT_WINDOW_EXCEEDED": "该能力暂时不可用，请稍后重试。",
   "CREDENTIAL_REMOVE_FAILED": "服务暂时不可用，请稍后重试。",
+  "CREDENTIALS_UNAVAILABLE": "服务暂时不可用，请稍后重试。",
   "DISPOSED": "服务暂时不可用，请稍后重试。",
   "DISPOSE_FAILED": "服务暂时不可用，请稍后重试。",
   "EMPTY_RESPONSE": "服务暂时不可用，请稍后重试。",

@@ -2,9 +2,9 @@
 
 > 把本页的公开地址发给负责实现定制系统服务端的智能体即可。本指南说明接入范围和验收要求；字段、状态码和 schema 以公开契约与 OpenAPI 为准。
 
-- 接入指南：https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.2/lib/SERVER_AGENT_GUIDE.md
-- 完整契约：https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.2/docs/server-api-contract.md
-- OpenAPI 3.1：https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.2/docs/server-api-openapi.yaml
+- 接入指南：https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/lib/SERVER_AGENT_GUIDE.md
+- 完整契约：https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/docs/server-api-contract.md
+- OpenAPI 3.1：https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.3/docs/server-api-openapi.yaml
 
 你正在为 DSH Customizer 插件实现 **定制系统服务端 v1 标准接口**。请先读取上面的完整契约和 OpenAPI（唯一事实源）；如果链接无法访问，先向用户说明并请其提供文档内容，不要猜测或自行发明字段。
 

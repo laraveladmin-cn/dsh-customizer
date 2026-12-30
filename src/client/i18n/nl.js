@@ -259,6 +259,7 @@ export const nl = {
   "CONTENT_REFUSED": "Deze functie is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
   "CONTEXT_WINDOW_EXCEEDED": "Deze functie is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
   "CREDENTIAL_REMOVE_FAILED": "Dienst tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+  "CREDENTIALS_UNAVAILABLE": "Dienst tijdelijk niet beschikbaar. Probeer het later opnieuw.",
   "DISPOSED": "Dienst tijdelijk niet beschikbaar. Probeer het later opnieuw.",
   "DISPOSE_FAILED": "Dienst tijdelijk niet beschikbaar. Probeer het later opnieuw.",
   "EMPTY_RESPONSE": "Dienst tijdelijk niet beschikbaar. Probeer het later opnieuw.",
