@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.1 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.2 · DSH `^0.4.0-rc.1` · MIT
 
 ## Voorbeeld
 
@@ -54,9 +54,9 @@ Voor een lokale checkout tijdens ontwikkeling kiest u deze map in **Plug-ins →
 
 ## Serverintegratie
 
-Openbare integratiegids (beschikbaar na publicatie van `@laraveladmin/dsh-customizer@0.2.1`):
+Openbare integratiegids (beschikbaar na publicatie van `@laraveladmin/dsh-customizer@0.2.2`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.1/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.2/lib/SERVER_AGENT_GUIDE.md`
 
 De gids bevat openbare links met vastgezette versie naar het volledige contract en OpenAPI. Serverimplementaties mogen niet vertrouwen op lokale paden in de plug-ininstallatiemap; het openbare contract en OpenAPI zijn de enige bron van waarheid.
 

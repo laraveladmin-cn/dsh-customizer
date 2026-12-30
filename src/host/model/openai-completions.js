@@ -5,6 +5,34 @@ import { createSseParser } from '../../shared/sse.js'
 
 const ATTRIBUTION_USER_AGENT = 'deepseek-harness/0.4.0 (+https://github.com/deepseek-ai/deepseek-harness)'
 
+// Matches the visible official DeepSeek selector levels (the official
+// providers hide "off" in the model menu); the adapter maps to DeepSeek's
+// OpenAI-compatible `thinking` + `reasoning_effort` controls.
+const DEEPSEEK_REASONING_EFFORTS = [
+  { id: 'low', name: 'Low', description: 'Prefer for routine or latency-sensitive tasks.' },
+  { id: 'high', name: 'High', description: 'The default balance for most tasks.' },
+  { id: 'max', name: 'Max', description: 'Reserve for the hardest quality-first tasks.' },
+]
+
+function isDeepSeekModel(snapshot, model) {
+  const provider = String(snapshot?.provider || '').toLowerCase()
+  const baseUrl = String(snapshot?.baseUrl || '').toLowerCase()
+  const id = String(model || '').toLowerCase()
+  return provider.includes('deepseek') || baseUrl.includes('deepseek') || id.startsWith('deepseek-')
+}
+
+function reasoningInfoFor(snapshot, model) {
+  if (!isDeepSeekModel(snapshot, model)) return undefined
+  return {
+    efforts: DEEPSEEK_REASONING_EFFORTS.map((effort) => ({ ...effort })),
+    defaultEffort: 'high',
+  }
+}
+
+function effectiveReasoningEffort(value) {
+  return value === 'off' || value === 'low' || value === 'high' || value === 'max' ? value : 'high'
+}
+
 /**
  * DSH's selector badge expects `string | { en, [locale]: string }`,
  * while the server contract delivers `LocalizedText({ default, translations })`.
@@ -116,6 +144,8 @@ export class OpenAiCompletionsAdapter {
     }
     if (entry?.contextWindow) resolved.context = { contextWindow: entry.contextWindow }
     if (entry?.maxTokens) resolved.defaultMaxTokens = entry.maxTokens
+    const reasoning = reasoningInfoFor(this.snapshot, model)
+    if (reasoning) resolved.reasoning = reasoning
     return resolved
   }
 
@@ -162,6 +192,7 @@ export class OpenAiCompletionsAdapter {
     }
 
     let body
+    const deepSeekReasoning = isDeepSeekModel(this.snapshot, options.model)
     try {
       body = buildOpenAiChatRequest({
         model: options.model,
@@ -171,6 +202,8 @@ export class OpenAiCompletionsAdapter {
         temperature: options.temperature,
         maxTokens: options.maxTokens,
         stop: options.stop,
+        reasoningEffort: deepSeekReasoning ? effectiveReasoningEffort(options.reasoningEffort) : undefined,
+        includeReasoningContent: deepSeekReasoning,
       })
     } catch {
       yield failureChunk('INVALID_REQUEST', 'The model request could not be prepared')

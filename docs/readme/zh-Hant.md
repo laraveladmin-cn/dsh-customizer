@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.1 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.2 · DSH `^0.4.0-rc.1` · MIT
 
 ## 效果預覽
 
@@ -54,9 +54,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 伺服器串接
 
-公開串接指南（發布 `@laraveladmin/dsh-customizer@0.2.1` 後可用）：
+公開串接指南（發布 `@laraveladmin/dsh-customizer@0.2.2` 後可用）：
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.1/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.2/lib/SERVER_AGENT_GUIDE.md`
 
 這份指南包含帶版本號的公開連結，指向完整契約與 OpenAPI。伺服器實作不得依賴外掛安裝目錄中的本機路徑；公開契約與 OpenAPI 是唯一事實來源。
 

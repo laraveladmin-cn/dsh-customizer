@@ -80,6 +80,7 @@ test('OpenAI completions adapter streams text/reasoning/tool calls/usage from cr
   const resolved = await adapter.resolveModel('dsh-customizer-customer-system', 'system-chat')
   assert.equal(resolved.provider, 'dsh-customizer-customer-system')
   assert.equal(resolved.id, 'system-chat')
+  assert.equal(resolved.reasoning, undefined)
   assert.deepEqual(resolved.context, { contextWindow: 128000 })
   assert.equal(resolved.defaultMaxTokens, 8192)
   const prepared = await adapter.prepareCall('dsh-customizer-customer-system', 'system-chat')
@@ -101,6 +102,8 @@ test('OpenAI completions adapter streams text/reasoning/tool calls/usage from cr
   assert.equal(body.model, 'system-chat')
   assert.equal(body.stream, true)
   assert.equal(body.max_tokens, 128)
+  assert.equal(body.thinking, undefined)
+  assert.equal(body.reasoning_effort, undefined)
   assert.equal(body.tools[0].function.name, 'search')
   assert.equal(chunks.filter((c) => c.type === 'text-delta').map((c) => c.text).join(''), 'Hello')
   assert.equal(chunks.filter((c) => c.type === 'reasoning-delta').map((c) => c.text).join(''), 'think ')
@@ -127,6 +130,76 @@ test('OpenAI completions adapter streams text/reasoning/tool calls/usage from cr
   }))
   assert.equal(requests.length, before)
   assert.equal(stale[0].reason.failure.code, 'MISSING_CREDENTIAL')
+})
+
+test('DeepSeek models advertise official reasoning levels and send thinking controls', async () => {
+  const requests = []
+  const adapter = new OpenAiCompletionsAdapter({
+    routeName: 'dsh-customizer-deepseek',
+    snapshot: {
+      provider: 'deepseek',
+      displayName: { default: 'HyperfAdmin' },
+      protocol: 'openai-completions',
+      baseUrl: 'https://api.deepseek.com',
+      defaultModel: 'deepseek-flash',
+      models: [
+        {
+          id: 'deepseek-flash',
+          displayName: 'DeepSeek-V4.1-Flash',
+          badge: { text: '1214', tone: 'info' },
+          contextWindow: 1000000,
+          maxTokens: 384000,
+        },
+      ],
+    },
+    generationId: 'gen-1',
+    readModelRecord: async () => ({ generationId: 'gen-1', token: 'secret', expiresAt: '2030-01-01T00:00:00Z' }),
+    fetchImpl: async (url, init) => {
+      requests.push({ url, init })
+      return sseResponse([
+        'data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\n',
+        'data: [DONE]\n\n',
+      ])
+    },
+  })
+
+  const resolved = await adapter.resolveModel('dsh-customizer-deepseek', 'deepseek-flash')
+  assert.deepEqual(resolved.reasoning, {
+    efforts: [
+      { id: 'low', name: 'Low', description: 'Prefer for routine or latency-sensitive tasks.' },
+      { id: 'high', name: 'High', description: 'The default balance for most tasks.' },
+      { id: 'max', name: 'Max', description: 'Reserve for the hardest quality-first tasks.' },
+    ],
+    defaultEffort: 'high',
+  })
+
+  const messages = [
+    { role: 'user', content: [{ type: 'text', text: 'hi' }] },
+    {
+      role: 'assistant',
+      content: [
+        { type: 'reasoning', text: 'check the tool first' },
+        { type: 'text', text: 'calling search' },
+        { type: 'tool-call', id: 'call_1', name: 'search', arguments: '{}' },
+      ],
+    },
+    { role: 'tool', toolCallId: 'call_1', content: [{ type: 'text', text: 'result' }] },
+  ]
+  const tools = [{ name: 'search', description: 'search things', parameters: { type: 'object' } }]
+  for (const [requested, expectedEffort] of [[undefined, 'high'], ['low', 'low'], ['high', 'high'], ['max', 'max']]) {
+    requests.length = 0
+    await collect(adapter.stream({
+      model: 'deepseek-flash',
+      messages,
+      tools,
+      ...(requested === undefined ? {} : { reasoningEffort: requested }),
+    }))
+    assert.equal(requests.length, 1)
+    const body = JSON.parse(requests[0].init.body)
+    assert.deepEqual(body.thinking, { type: 'enabled' })
+    assert.equal(body.reasoning_effort, expectedEffort)
+    assert.equal(body.messages[1].reasoning_content, 'check the tool first')
+  }
 })
 
 test('OpenAI completions adapter maps HTTP errors, malformed streams, expiry and cancellation', async () => {

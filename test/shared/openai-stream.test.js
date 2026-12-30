@@ -163,3 +163,39 @@ test('OpenAI chat request maps system, user, assistant tool calls, tool results 
   assert.equal(chatCompletionsUrl('https://model.example.com/v1/'), 'https://model.example.com/v1/chat/completions')
   assert.equal('tools' in buildOpenAiChatRequest({ model: 'm', messages: [] }), false)
 })
+
+test('DeepSeek OpenAI-compatible requests carry thinking controls and reasoning history', () => {
+  const messages = [
+    {
+      role: 'assistant',
+      content: [
+        { type: 'reasoning', text: 'think first' },
+        { type: 'text', text: 'calling' },
+        { type: 'tool-call', id: 'call_1', name: 'search', arguments: '{}' },
+      ],
+    },
+    { role: 'tool', toolCallId: 'call_1', content: [{ type: 'text', text: 'done' }] },
+  ]
+  const high = buildOpenAiChatRequest({
+    model: 'deepseek-flash',
+    messages,
+    tools: [{ name: 'search', parameters: { type: 'object' } }],
+    reasoningEffort: 'high',
+    includeReasoningContent: true,
+  })
+  assert.deepEqual(high.thinking, { type: 'enabled' })
+  assert.equal(high.reasoning_effort, 'high')
+  assert.equal(high.messages[0].reasoning_content, 'think first')
+
+  const low = buildOpenAiChatRequest({ model: 'deepseek-flash', reasoningEffort: 'low' })
+  assert.deepEqual(low.thinking, { type: 'enabled' })
+  assert.equal(low.reasoning_effort, 'low')
+
+  const max = buildOpenAiChatRequest({ model: 'deepseek-flash', reasoningEffort: 'max' })
+  assert.deepEqual(max.thinking, { type: 'enabled' })
+  assert.equal(max.reasoning_effort, 'max')
+
+  const off = buildOpenAiChatRequest({ model: 'deepseek-flash', reasoningEffort: 'off' })
+  assert.deepEqual(off.thinking, { type: 'disabled' })
+  assert.equal('reasoning_effort' in off, false)
+})

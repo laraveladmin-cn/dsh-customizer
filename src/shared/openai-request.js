@@ -12,7 +12,7 @@ function textOf(blocks) {
     .join('')
 }
 
-function mapMessages(messages = []) {
+function mapMessages(messages = [], { includeReasoningContent = false } = {}) {
   const out = []
   for (const message of messages) {
     if (!message || typeof message !== 'object') continue
@@ -27,6 +27,10 @@ function mapMessages(messages = []) {
       continue
     }
     if (role === 'assistant') {
+      const reasoningContent = blocks
+        .filter((block) => block && block.type === 'reasoning' && typeof block.text === 'string')
+        .map((block) => block.text)
+        .join('')
       const toolCalls = blocks
         .filter((block) => block && block.type === 'tool-call')
         .map((block) => ({
@@ -36,6 +40,7 @@ function mapMessages(messages = []) {
         }))
       const text = textOf(blocks)
       const entry = { role: 'assistant', content: text.length > 0 ? text : (toolCalls.length > 0 ? null : '') }
+      if (includeReasoningContent) entry.reasoning_content = reasoningContent
       if (toolCalls.length > 0) entry.tool_calls = toolCalls
       out.push(entry)
       continue
@@ -76,12 +81,14 @@ export function buildOpenAiChatRequest({
   temperature,
   maxTokens,
   stop,
+  reasoningEffort,
+  includeReasoningContent = false,
 } = {}) {
   const mapped = []
   if (typeof system === 'string' && system.length > 0) {
     mapped.push({ role: 'system', content: system })
   }
-  mapped.push(...mapMessages(messages))
+  mapped.push(...mapMessages(messages, { includeReasoningContent }))
   const body = {
     model: String(model ?? ''),
     messages: mapped,
@@ -95,6 +102,12 @@ export function buildOpenAiChatRequest({
   }
   const toolList = mapTools(tools)
   if (toolList.length > 0) body.tools = toolList
+  if (reasoningEffort === 'off') {
+    body.thinking = { type: 'disabled' }
+  } else if (reasoningEffort === 'low' || reasoningEffort === 'high' || reasoningEffort === 'max') {
+    body.thinking = { type: 'enabled' }
+    body.reasoning_effort = reasoningEffort
+  }
   return body
 }
 

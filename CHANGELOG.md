@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — 2026-12-30
+
+- Add DeepSeek official reasoning levels (Low / High / Max, default High) to custom model metadata so DSH's model picker shows the same reasoning control as official DeepSeek; map selections to DeepSeek's OpenAI-compatible `thinking` and `reasoning_effort` request fields and replay `reasoning_content` in assistant history for tool calls. Other OpenAI-compatible providers remain unaffected.
+- Document DeepSeek reasoning-level support in the server integration guide and contract.
+
 ## 0.2.1 — 2026-12-30
 
 - Clarify in the server integration guide and contract that branding (name, page title, logo, favicon) must follow the current system's configured application name and logo, and remove CRM/customer-specific example names and wording from public documentation.
