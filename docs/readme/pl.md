@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.6 · DSH `^0.4.0-rc.1` · MIT
 
 ## Podgląd
 
@@ -56,9 +56,9 @@ Dla lokalnego katalogu źródeł podczas rozwoju wybierz ten katalog w **Wtyczki
 
 ## Integracja serwera
 
-Publiczny przewodnik integracji (dostępny po opublikowaniu `@laraveladmin/dsh-customizer@0.2.5`):
+Publiczny przewodnik integracji (dostępny po opublikowaniu `@laraveladmin/dsh-customizer@0.2.6`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.6/lib/SERVER_AGENT_GUIDE.md`
 
 Przewodnik zawiera linki publiczne do pełnego kontraktu i OpenAPI z przypiętą wersją. Implementacje serwerowe nie mogą polegać na lokalnych ścieżkach w katalogu instalacji wtyczki; publiczny kontrakt i OpenAPI są jedynym źródłem prawdy.
 

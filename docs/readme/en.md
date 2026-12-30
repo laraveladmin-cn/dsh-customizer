@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.6 · DSH `^0.4.0-rc.1` · MIT
 
 ## What it solves
 
@@ -27,7 +27,7 @@ When an organization deploys DSH, branding, the login entry, and sync endpoints 
 
 ## Preview
 
-Screenshots from a real DSH session with the demo brand “Xingqiao” and a locally uploaded logo. The first image is the applied DSH main interface after saving: the sidebar brand mark and name, the new-session hero brand mark, and the custom hero headline all come from the plugin. The remaining images show English/dark themes, the plugin settings page, and the support dialog.
+The images below are HyperfAdmin-branded effect previews showing the applied DSH main interface, plugin settings page, and support dialog; the actual UI follows your custom-system configuration, theme, and language.
 
 ![Applied DSH main interface: custom sidebar brand mark and name, new-session hero mark, and custom hero headline](../images/market/applied.en.webp)
 
@@ -61,9 +61,9 @@ For a local checkout during development, choose this directory in **Plugins → 
 
 ## Server integration
 
-Public integration guide (available after publishing `@laraveladmin/dsh-customizer@0.2.5`):
+Public integration guide (available after publishing `@laraveladmin/dsh-customizer@0.2.6`):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.6/lib/SERVER_AGENT_GUIDE.md`
 
 The guide contains version-pinned public links to the full contract and OpenAPI. Server implementations must not rely on local paths inside the plugin installation directory; the public contract and OpenAPI are the single source of truth.
 

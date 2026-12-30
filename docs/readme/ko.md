@@ -4,7 +4,7 @@
 
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · **한국어** · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.6 · DSH `^0.4.0-rc.1` · MIT
 
 ## 미리보기
 
@@ -56,9 +56,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 서버 연동
 
-공개 연동 가이드(`@laraveladmin/dsh-customizer@0.2.5` 게시 후 사용 가능):
+공개 연동 가이드(`@laraveladmin/dsh-customizer@0.2.6` 게시 후 사용 가능):
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.6/lib/SERVER_AGENT_GUIDE.md`
 
 이 가이드에는 버전이 고정된 전체 계약과 OpenAPI 공개 링크가 포함되어 있습니다. 서버 구현은 플러그인 설치 디렉터리의 로컬 경로에 의존하지 말고, 공개 계약과 OpenAPI를 유일한 정보 소스로 삼아야 합니다.
 

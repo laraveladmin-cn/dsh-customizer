@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`@laraveladmin/dsh-customizer` · v0.2.5 · DSH `^0.4.0-rc.1` · MIT
+`@laraveladmin/dsh-customizer` · v0.2.6 · DSH `^0.4.0-rc.1` · MIT
 
 ## 它解决什么
 
@@ -27,7 +27,7 @@
 
 ## 效果预览
 
-以下截图来自真实 DSH（演示品牌“星桥”与本机上传 Logo）。首图是配置生效后的 DSH 主界面：侧边栏品牌图形、品牌名称、新会话首屏品牌图形与首屏文案均已替换；其余图片展示英文/暗色界面、插件设置页与支持项目弹窗。
+以下图片为 HyperfAdmin 品牌效果预览，展示插件应用后的 DSH 主界面、插件设置页与支持项目弹窗；实际界面会随定制系统配置、主题与语言变化。
 
 ![应用品牌与首屏文案后的 DSH 主界面：侧边栏品牌图形、品牌名称、新会话首屏品牌图形与自定义首屏文案](docs/images/market/applied.zh.webp)
 
@@ -61,9 +61,9 @@ plugin_manager action: install_bundle target: @laraveladmin/dsh-customizer
 
 ## 服务端接入
 
-公开接入指南（发布 `@laraveladmin/dsh-customizer@0.2.5` 后可用）：
+公开接入指南（发布 `@laraveladmin/dsh-customizer@0.2.6` 后可用）：
 
-`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.5/lib/SERVER_AGENT_GUIDE.md`
+`https://fastly.jsdelivr.net/npm/@laraveladmin/dsh-customizer@0.2.6/lib/SERVER_AGENT_GUIDE.md`
 
 该指南内包含带版本号的完整契约和 OpenAPI 公开链接。服务端实现请不要依赖插件安装目录里的本地路径；以公开契约与 OpenAPI 为唯一事实源。
 

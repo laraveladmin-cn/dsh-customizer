@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 — 2026-12-31
+
+- Refresh the marketplace preview images with HyperfAdmin branding: light and dark Chinese/English applied DSH main interfaces, the DSH Customizer settings page, and the support dialog. Update README/DETAIL preview captions to describe them as HyperfAdmin-branded effect previews; runtime behavior is unchanged.
+
 ## 0.2.5 — 2026-12-30
 
 - Add the opt-in desktop application icon compatibility mode for DSH Desktop on macOS (Apple silicon and Intel), Windows x64, and Linux x64 AppImage: the settings page can apply the active brand Logo after DSH quits, with pending-state cancellation, backup/rollback, "Restore default icon", and an offline recovery script (`scripts/restore-desktop-icon.mjs`) for when the settings page cannot be opened. macOS rewrites `icon.icns`/`icon.png` and ad-hoc re-signs the outer bundle; Windows patches the installed executable's icon resources and `resources/icon.png`/`tray.ico`; Linux rewrites only the current user's `deepseek-harness.desktop` launcher entry and pixmap. Includes platform-specific probes, PNG/ICO generation, PE icon patching, helper tests, routes, 19-language copy, and documentation of limitations and real-machine verification gaps in `docs/desktop-icon-compat.md`. Adds the upstream RFC draft `docs/upstream-desktop-app-icon-rfc.md`. Windows/Linux paths remain unverified end-to-end until tested on real machines.
